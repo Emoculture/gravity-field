@@ -1,130 +1,88 @@
 # Gravity Field
 
-Экспериментальная дизайн-система для веба. У двух стеклянных поверхностей есть инерция: если подтянуть одну к другой, между ними возникает перемычка. Разведите их, и она растянется и разорвётся. Всплеск меняет преломление света, а не только цвет стекла.
+**RU** · Библиотека для живых поверхностей в веб-интерфейсе. Две кнопки притягиваются, образуют перемычку и расходятся с инерцией. Клик пускает волну, которая изгибает линии фона. При этом надписи, фокус и обработчики остаются у настоящих HTML-элементов.
 
-**English.** An experimental, standalone web playground for magnetic glass. Drag two lenses together, tune the spring response and refraction, or reuse the physics without the demo. This is not a QuietMix update.
+**EN** · A material engine for native HTML controls. Bring two buttons together to form a liquid bridge, let go to transfer momentum, or send a ripple through the refracted background. Labels, keyboard focus and interactions stay in the DOM.
 
-[Интерактивная лаборатория](https://gravity-field.emoculture144.chatgpt.site/)
+[Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
 
-## Запуск
+## 0.2.0 · Material Engine
 
-Нужен Python 3. Из корня проекта запустите статический сервер, установка пакетов не нужна:
+Вместо специальной сцены с двумя линзами теперь можно подключать элементы своей страницы к общему холсту. У **Glass** хорошо видна оптика, у **Ferrofluid** шире перемычка и сильнее притяжение, а **Elastic Gel** дольше колеблется после отпускания. Сменить материал можно во время движения.
+
+Version 0.2 replaces the two-lens constraint with a shared canvas for multiple UI surfaces. **Glass** emphasizes refraction, **Ferrofluid** pulls neighbors together more strongly, and **Elastic Gel** rebounds with less damping. Switch presets mid-motion. The original 0.1 renderer and physics remain available under `gravity-field/legacy/*`.
+
+### Запуск / Run locally
+
+Нужны Node.js, npm и Python 3. Для лаборатории не требуется установка зависимостей. / Use Node.js, npm and Python 3. No runtime packages or API keys required.
 
 ```sh
 npm start
-# или напрямую без npm:
-python3 -m http.server 4173 --bind 127.0.0.1
+# http://127.0.0.1:4173/
+# http://127.0.0.1:4173/examples/vanilla/
 ```
 
-Откройте [localhost:4173](http://localhost:4173/). Запускайте по HTTP, а не двойным щелчком по HTML: браузеру нужно загрузить ES-модули.
+1. **Поле** → **Ferrofluid** → **Свести**. Нажмите **Импульс** и разведите линзы. Перемещать их можно и стрелками после Tab.
+2. **Компоненты** → смените форму, подвигайте амплитуду, откройте окно. Сравните с **Elastic Gel**.
+3. **Код** → скопируйте пример подключения или скачайте JSON. Для автоматической реакции на голос отдельно включите микрофон на HTTPS или localhost.
 
-Попробуйте пресет **«Феррожидкость»**. Перетащите B к A (или нажмите «Слияние»), нажмите **«Импульс»**, затем резко отведите B. Сравните с **«Штилем»**. Управление без мыши: Tab для выбора образца, стрелки для перемещения и пробел для импульса.
+On the Russian-language lab, open **Поле** (Field), choose Ferrofluid, then **Свести** (Bring together) and **Импульс** (Pulse). Drag the lenses apart or focus one and use the arrow keys. **Компоненты** opens the component gallery. **Код** exports a snippet or JSON. Microphone input is off by default; the engine itself only accepts a normalized level.
 
-## Как устроен материал
+### Подключение / Integrate
 
-База — [движок из QuietMix 1.0.2](https://github.com/Emoculture/QuietMix/blob/b7b983de2f8e17abf4f2a705273a21024f0e174e/ui/vendor/engine.ts). В [файле UPSTREAM микшера](https://github.com/Emoculture/QuietMix/blob/b7b983de2f8e17abf4f2a705273a21024f0e174e/ui/vendor/UPSTREAM) зафиксирован [bilalgursen/liquid-glass, ревизия 03e26e0](https://github.com/bilalgursen/liquid-glass/tree/03e26e0836357ade7931f55cb4a11cfe9c92076c), MIT, © 2026 Bilal Abdullah Gürşen. Это WebGL2 и GLSL, а не размытие CSS. Windows-приложение и его аудиодвижок для работы не нужны.
+Пакет локальный, не опубликован в npm. Из корня репозитория запустите `npm pack`, затем установите архив в своём проекте. / This package is local and unpublished. Run `npm pack` here, then install the tarball in the consuming app:
 
-[lib/liquid-glass.js](lib/liquid-glass.js) содержит исходные тексты шейдеров `VERTEX` и `FRAGMENT` без изменений. [lib/renderer.js](lib/renderer.js) расширяет фрагментный шейдер перед компиляцией для плавного объединения линз и волн. Стекло преломляет текстуру фона сцены, а не произвольный DOM под холстом. Для своего фона измените `paintSubstrate()` в адаптере. При переносе сохраните [уведомление MIT](third-party/BilalGursen-LiquidGlass-LICENSE.txt).
-
-## Компоненты
-
-Базовые стили лежат в `components.css`: подключайте его отдельно, проектные цвета можно переопределить токенами `--gf-*`. `field.css` оформляет только лабораторию.
-
-Подключите [field.css](field.css) и задайте `data-theme="dark"` или `data-theme="light"` на `<html>`. В таблице стилей есть глобальные правила для страницы: при встраивании в существующее приложение перенесите переменные темы и только нужные селекторы.
+```sh
+npm install /path/to/gravity-field-0.2.0.tgz
+```
 
 ```html
-<article class="gf-card specimen-card">
-  <button type="button" class="gf-button">Импульс</button>
-  <button type="button" class="gf-switch" role="switch"
-          aria-checked="false" aria-label="Щадящий режим"><span></span></button>
-  <input class="gf-range" type="range" min="0" max="100" value="50"
-         aria-label="Вязкость">
-  <details class="gf-menu">
-    <summary class="gf-button">Пресеты</summary>
-    <div class="menu-items"><button type="button">Штиль</button></div>
-  </details>
-</article>
+<section id="stage" style="display:grid;place-items:center;height:260px;overflow:hidden">
+  <button id="sample" style="background:transparent;color:white;border:0;padding:16px 36px">
+    Pulse
+  </button>
+</section>
 ```
-
-Классы отвечают за внешний вид, не за логику. При нажатии переключателя меняйте `aria-checked`, при событии `input` ползунка обновляйте `--fill` в процентах. Для физики делите значение на 100. Привязка событий к сцене показана в [app.js](app.js). Не подключайте весь файл к странице без соответствующей разметки.
-
-## Физика без интерфейса
-
-Скопируйте [lib/physics.js](lib/physics.js). Модуль не зависит от DOM. Создавайте пружины один раз, а не на каждом кадре.
 
 ```js
-import { Spring, FieldPair } from './lib/physics.js';
+import { MaterialEngine } from 'gravity-field/engine';
+import { button } from 'gravity-field/components';
 
-const size = new Spring(48);
-const pair = new FieldPair();
-size.target = 72;
+const root = document.querySelector('#stage');
+const field = new MaterialEngine({ root, material: 'glass', quality: 'auto' });
+const detach = button(field, root.querySelector('#sample'), { shape: 'capsule' });
+field.setPhysics({ elasticity: 0.8 });
+field.pulse(root.clientWidth / 2, root.clientHeight / 2);
 
-function update(dt, a, b, pointer = null, dragging = null) {
-  const elasticity = 0.6, viscosity = 0.45;
-  const radius = size.step(dt, elasticity, viscosity);
-  const state = pair.step(dt, {
-    a, b, pointer, dragging, radius, attraction: 0.8, elasticity, viscosity
-  });
-  return { ...state, radius };
-}
+// On unmount:
+// detach();
+// field.destroy();
 ```
 
-- `dt` — время между кадрами в секундах. Для мгновенного перехода `size.snap(72)` сбрасывает скорость.
-- `a`, `b` — целевые центры в формате `[x, y]` в CSS-пикселях от левого верхнего угла сцены. Передавайте именно цели, а не результат предыдущего кадра, иначе притяжение накопится.
-- При перетаскивании обновляйте соответствующую цель и передавайте `dragging: 0` или `1`. При отпускании верните `null`. `pointer` отвечает за притяжение к курсору.
-- `step` возвращает текущие центры и `bond` от 0 до 1 — степень соединения. Притяжение определяет силу сближения, вязкость гасит колебания, упругость ускоряет возврат. Все три параметра в диапазоне 0…1. Преломление меняет оптику, а не траекторию.
+Без сборщика используйте относительные пути `./lib/engine.js` и `./lib/components.js`, как в примере Vanilla. / Without a bundler, use the relative ES module paths in the Vanilla example. The React example imports your application's existing React, not a second bundled copy.
 
-## Своя сцена
+### Границы технологии / Limits
 
-Поместите в HTML `<canvas id="sample" style="width:100%;height:280px"></canvas>`. Добавьте этот код в тот же ES-модуль, что и `update` выше. В примере B движется к указателю; при уходе курсора линза возвращается на пружине.
+- Оптика WebGL2 преломляет **явно заданную текстуру** или встроенный фон, а не произвольную страницу. Передавайте чистый локальный canvas либо изображение с разрешённым CORS. Анимированный источник обновляйте через `setBackdrop`. / WebGL2 samples the provided image or canvas, not arbitrary DOM pixels. A changing texture needs a new revision. Cross-origin content requires permission.
+- Режимы Ultra, Balanced, Eco и Static задают бюджет отрисовки. Авто переключается между Balanced и Eco. `prefers-reduced-motion` выбирает Static. Упрощённая графика Canvas 2D не повторяет все эффекты шейдера. / Four quality budgets, automatic Balanced/Eco selection and reduced-motion support. The Canvas 2D fallback does not reproduce full shader optics.
+- Прямоугольники со скруглениями, капсулы, круги и выпуклые многоугольники. Это визуальная модель с пружинами, не гидродинамический расчёт. / Supports rounded boxes, capsules, circles and convex polygons. This is a spring-based visual model, not a fluid dynamics solver.
 
-```js
-import { GravityRenderer } from './lib/renderer.js';
+### Проверки и сборка / Checks and build
 
-const canvas = document.querySelector('#sample');
-const renderer = new GravityRenderer(canvas);
-let pointer = null, last = performance.now(), frame;
-
-canvas.onpointermove = e => {
-  const box = canvas.getBoundingClientRect();
-  pointer = [e.clientX - box.left, e.clientY - box.top];
-};
-canvas.onpointerleave = () => { pointer = null; };
-
-function draw(now) {
-  const width = canvas.clientWidth, height = canvas.clientHeight;
-  const a = [width * 0.32, height / 2];
-  const b = pointer ?? [width * 0.68, height / 2];
-  const state = update((now - last) / 1000, a, b, pointer, pointer ? 1 : null);
-  last = now;
-  renderer.draw({
-    ...state, width, height, dpr: window.devicePixelRatio || 1,
-    time: now / 1000, theme: 'dark', quality: 'eco', refraction: 0.76,
-    pointer, wave: null, sound: 0, pressure: [0, 0], grow: [1, 1]
-  });
-  frame = requestAnimationFrame(draw);
-}
-frame = requestAnimationFrame(draw);
-
-function unmount() {
-  cancelAnimationFrame(frame);
-  canvas.onpointermove = canvas.onpointerleave = null;
-  renderer.destroy();
-}
+```sh
+npm test                        # Node unit tests
+npm run build                   # static laboratory in dist/
+npm pack --dry-run              # inspect package contents
+# Optional browser suite, from a development checkout:
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+npm run test:browser
 ```
 
-При удалении компонента вызовите `unmount()`. Для тач-интерфейса с захватом указателя используйте обработчики из демо. В реальном приложении останавливайте цикл в покое. `wave` принимает `[x, y, возрастВСекундах]`, `sound` — нормализованную амплитуду 0…1. Источник сигнала выбирает приложение. Для каждой линзы задайте силу нажатия в `pressure` (0…1) и множитель размера в `grow` (1 — обычный размер). Если `draw()` вернул `false`, проверьте размеры и доступность холста.
+Проверки Node не измеряют скорость GPU. Показываемый FPS относится к отрисованным кадрам; в покое отрисовка останавливается. / Node tests do not benchmark the GPU. The lab reports rendered frames while active; at rest the loop sleeps.
 
-## Нагрузка и приватность
+### Происхождение / Attribution
 
-- `renderer.mode` показывает фактический режим: `webgl2` или `canvas2d`. Без WebGL2 доступен упрощённый рисунок Canvas 2D, не эквивалентный GLSL по качеству оптики. Если и он недоступен, демо переключается на схему SVG. Режим указан в верхнем углу камеры.
-- В демо **«Щадящий режим»** снижает разрешение и частоту отрисовки. При системном `prefers-reduced-motion: reduce` демо стартует с уменьшенной нагрузкой и без притяжения к курсору. Встраивая модули отдельно, задайте режим и расписание кадров самостоятельно.
-- **«Реакция на звук»** по умолчанию выключена. Доступ к микрофону запрашивается только после включения на HTTPS или localhost. Web Audio вычисляет уровень сигнала локально, без сохранения и отправки звука. При отключении, скрытии вкладки или уходе со страницы захват прекращается. **«Импульс»** работает и без микрофона.
+Оригинальные `VERTEX` и `FRAGMENT` взяты из [QuietMix 1.0.2](https://github.com/Emoculture/QuietMix/blob/b7b983de2f8e17abf4f2a705273a21024f0e174e/ui/vendor/engine.ts), upstream [bilalgursen/liquid-glass @ 03e26e0](https://github.com/bilalgursen/liquid-glass/tree/03e26e0836357ade7931f55cb4a11cfe9c92076c). Исходные строки остаются в [lib/liquid-glass.js](lib/liquid-glass.js); адаптация GLSL для групп поверхностей вынесена в [отдельный модуль](lib/material-renderer-shader.js). Микшер не требуется.
 
-## Как проверить
-
-`npm test` запускает тесты физики через Node.js. Они не проверяют графику и разрешения браузера. Для ручной проверки:
-
-1. Сведите и разведите линзы. Меняйте вязкость и упругость по отдельности, наблюдая за возвратом после отпускания.
-2. Сравните преломление при 0 и 100 в WebGL2. Измените размер B, переключите тему и режим нагрузки. Повторите без WebGL2, проверив, что управление осталось доступным.
-3. Отклоните запрос микрофона и проверьте «Импульс». При разрешённом доступе проверьте реакцию на голос, затем отключите переключатель и убедитесь, что браузер прекратил захват.
+Liquid Glass © 2026 Bilal Abdullah Gürşen, MIT. Keep the [upstream license notice](third-party/BilalGursen-LiquidGlass-LICENSE.txt) with redistributed shader code. It covers the upstream work; no separate distribution license for Gravity Field itself is implied.

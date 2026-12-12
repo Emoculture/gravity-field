@@ -1,0 +1,61 @@
+import type { Material, Optics, MaterialId, Quality, RenderQuality, Theme } from './materials.js';
+import type { PhysicsOptions, Point } from './material-physics.js';
+import type { RendererMode, RendererStats } from './material-renderer.js';
+export type { MaterialId, Quality, RenderQuality, Theme, PhysicsOptions, RendererMode };
+export type Disposer = () => void;
+export interface SurfaceOptions {
+  id?: string;
+  group?: number;
+  radius?: number;
+  shape?: 'rect' | 'circle' | 'capsule' | 'polygon';
+  rotation?: number;
+  vertices?: Point[] | undefined;
+  draggable?: boolean;
+  onDetach?: () => void;
+}
+export interface EngineStats {
+  fps: number;
+  mode: RendererMode;
+  renderer: RendererMode;
+  rendererStats: RendererStats | null;
+  requestedQuality: Quality;
+  visible: number;
+  omitted?: number;
+  frames: number;
+  active: boolean;
+  quality: RenderQuality;
+}
+export interface EngineOptions {
+  root: HTMLElement;
+  canvas?: HTMLCanvasElement;
+  backdrop?: CanvasImageSource | null;
+  material?: MaterialId;
+  quality?: Quality;
+  theme?: Theme;
+  physics?: PhysicsOptions;
+  onStats?: (stats: EngineStats) => void;
+}
+export declare class MaterialEngine {
+  constructor(options: EngineOptions);
+  readonly stats: EngineStats;
+  readonly root: HTMLElement;
+  readonly canvas: HTMLCanvasElement;
+  readonly material: MaterialId;
+  readonly theme: Theme;
+  readonly requestedQuality: Quality;
+  readonly current: Material;
+  attach(element: HTMLElement, options?: SurfaceOptions): Disposer;
+  setMaterial(id: MaterialId): void;
+  setQuality(id: Quality): void;
+  setTheme(id: Theme): void;
+  setPhysics(options: PhysicsOptions): void;
+  setOptics(options: Partial<Optics>): void;
+  move(id: string, offset: Point): void;
+  update(id: string, options: Omit<SurfaceOptions, "id" | "onDetach">): boolean;
+  pulse(x: number, y: number, strength?: number): void;
+  setAudioLevel(level: number): void;
+  setBackdrop(source?: CanvasImageSource | null, revision?: number): void;
+  invalidate(): void;
+  reset(): void;
+  destroy(): void;
+}
