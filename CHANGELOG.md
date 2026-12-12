@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 · Licensing Infrastructure · Unreleased
+
+- **RU:** локальные Gravity Account и Admin, подписанные активации и отзыв,
+  короткие токены скачивания, тестовые планы и заказы, резервное восстановление.
+- **EN:** adds a loopback-only license issuer, account and admin consoles,
+  private package registry, signed artifacts, sandbox plans and encrypted backup.
+- No production rollout, public registry, price, release, or payment integration.
+
 ## 0.6.0 · Open Core & Licensing · Unreleased
 
 - **RU:** раздельные сборки Free и Pro, экспорт бесплатного набора по списку разрешённых файлов, черновики лицензий и отчёт о происхождении кода.

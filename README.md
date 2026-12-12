@@ -6,6 +6,15 @@
 
 [Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [Motion](examples/motion/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
 
+## 0.7.0 · Licensing Infrastructure · только локальный стенд / local pilot
+
+Отдельные Gravity Account и Gravity Admin, выдача и отзыв индивидуальных и
+командных лицензий, локальный реестр с подписанными пакетами, TOTP и
+шифрованное восстановление. Цены не заданы; тестовые заказы не подключены к оплате.
+Юридическая приёмка и Gravity Desktop: **NOT VERIFIED**.
+
+[Запуск / Run locally](docs/LICENSING-INFRA-07.md) · [Отчёт безопасности / Security report](docs/SECURITY-07.md)
+
 ## 0.6.0 · Open Core & Licensing · ветка разработки / development branch
 
 Gravity Field Free и Pro используют общее ядро. Free собирается отдельно и не

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Локальная консоль лицензирования Gravity Field.">
+  <title>Gravity Field: Кабинет разработчика</title>
+  <link rel="stylesheet" href="/console/style.css">
+  <script type="module" src="/console/console.mjs"></script>
+</head>
+<body data-console="account">
+  <main class="shell">
+    <header class="header">
+      <a class="brand" href="/account/">
+        <svg aria-hidden="true" viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="8" ry="13" transform="rotate(32 15 15)"/><ellipse cx="15" cy="15" rx="13" ry="7" transform="rotate(-16 15 15)"/><ellipse cx="15" cy="15" rx="12" ry="7" transform="rotate(39 15 15)"/></svg>
+        Gravity Field
+      </a>
+      <div class="head-tools"><button type="button" id="theme">Светлая тема</button></div>
+    </header>
+    <div class="intro"><h1>Кабинет разработчика</h1><p>Лицензии, устройства и сборки Gravity Field. Локальный стенд, без оплаты.</p></div>
+    <p id="status" class="status" role="status" aria-atomic="true"></p>
+    <section class="auth" id="auth" aria-label="Вход">
+      <div class="panel" id="auth-card" data-gravity-window="auth">
+        <h2>Вход</h2>
+        <p>Проверяю состояние сессии…</p>
+        <noscript>Для выполнения действий требуется JavaScript.</noscript>
+      </div>
+      <div class="auth-note"><p>Используйте тестовые данные. Платёжная инфраструктура не подключена.</p><a id="auth-link" href="/admin/" hidden>Панель администратора</a></div>
+    </section>
+    <section id="workspace" hidden aria-label="Кабинет разработчика">
+      <div class="identity"><p id="identity"></p><div class="actions"><a class="button" id="switch-view" href="/admin/" hidden>Панель администратора</a><button type="button" id="logout">Выйти</button></div></div>
+      <div class="console-grid">
+        <nav class="rail" id="rail" aria-label="Разделы"></nav>
+        <div id="view" tabindex="-1"></div>
+      </div>
+    </section>
+    <footer>Gravity Field 0.7. Экспериментальная инфраструктура.</footer>
+  </main>
+</body>
+</html>

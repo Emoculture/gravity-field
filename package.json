@@ -1,6 +1,6 @@
 {
   "name": "gravity-field",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "description": "Magnetic UI materials for DOM elements. WebGL2 optics, spring physics, no runtime dependencies.",
   "license": "UNLICENSED",
@@ -260,7 +260,9 @@
     "build:free": "node scripts/open-core-build.mjs free",
     "build:pro": "node scripts/open-core-build.mjs pro",
     "export:free": "node scripts/open-core-export.mjs",
-    "test:editions-ui": "node tests/editions-browser.mjs"
+    "test:editions-ui": "node tests/editions-browser.mjs",
+    "license:local": "node server/cli.mjs",
+    "test:licensing-browser": "node tests/console-07-browser.mjs"
   },
   "peerDependencies": {
     "react": ">=18"
