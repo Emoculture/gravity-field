@@ -1,7 +1,7 @@
 import {
   MaterialEngine, MATERIALS, createGravityWindows, createGravityCards, createGravityTooltip,
   createMagneticDock, createLiquidSwitch, createMorphingMenu, createLiquidContextMenu,
-  createLiquidNotifications, createElasticScrollbar, sampleWave, createMotion, magneticTabs,
+  createLiquidNotifications, createElasticScrollbar, WAVES, createMotion, magneticTabs,
   elasticSlider, setMotionQuality, bindMotionOptics, bloomDialog, createGravityIdle
 } from '../lib/index.js';
 
@@ -160,11 +160,53 @@ for(const [glyph,text] of [
   ['code','Скопируйте код или сохраните параметры в JSON.']
 ])entry(text,glyph);
 
+// Consume the engine's throttled samples; opening the panel never starts a clock.
+const panel=$('diagnostics'), meter=$('metrics');
+const ms=value=>Number.isFinite(value)&&value>=0?value.toFixed(2).replace('.',',')+' мс':'N/A';
+function report(id,text){
+  const el=$(id);
+  if(el.textContent!==text)el.textContent=text;
+}
+function showStats(stats){
+  const gl=stats.renderer==='webgl2';
+  const backend=gl?'WebGL2':stats.renderer==='canvas2d'?'Canvas 2D':'Static';
+  const mode=backend+' / '+stats.quality;
+  const fps=stats.active?(stats.fps>0?String(Math.round(stats.fps)):'N/A'):'0';
+  report('renderer',mode);
+  report('fps',stats.active?fps+' FPS':'Покой');
+  if(panel.hidden)return;
+  const gpu=gl?stats.rendererStats:null;
+  const load=Number.isFinite(stats.cpuMs)?Math.round(stats.cpuMs*6):null;
+  report('diag-renderer',mode);
+  report('diag-state',stats.active?'В работе':'Покой');
+  report('diag-fps',fps);
+  report('diag-frame',stats.frameMs>0?ms(stats.frameMs):'N/A');
+  report('diag-p95',stats.p95Ms>0?ms(stats.p95Ms):'N/A');
+  report('diag-cpu',ms(stats.cpuMs));
+  report('diag-load',load===null?'N/A':load+'%');
+  report('diag-gpu',ms(gpu?.gpuMs));
+  report('diag-draws',String(gpu?.drawCalls??'N/A'));
+  report('diag-visible',String(stats.visible??'N/A'));
+  report('diag-scale',gl&&stats.resolutionScale>0?Math.round(stats.resolutionScale*100)+'%':'N/A');
+  panel.style.setProperty('--load',clamp(load??0,0,100)+'%');
+}
+function showDiagnostics(open){
+  panel.hidden=!open;
+  meter.setAttribute('aria-expanded',String(open));
+  if(open)showStats(engine.stats);
+  else meter.focus({preventScroll:true});
+}
+listen(meter,'click',()=>showDiagnostics(panel.hidden));
+listen($('diagnostics-close'),'click',()=>showDiagnostics(false));
+listen(document,'keydown',event=>{
+  if(event.key==='Escape'&&!panel.hidden&&!event.defaultPrevented&&
+      !$('export-modal').open&&$('more-panel').hidden&&$('context-panel').hidden){
+    event.preventDefault();showDiagnostics(false);
+  }
+});
+
 titlebars();arrange();wallpaper();previews();
-export const engine=new MaterialEngine({root:stage,backdrop,quality,theme,material,onStats(stats){
-  $('renderer').textContent=(stats.renderer==='webgl2'?'WebGL2':stats.renderer==='canvas2d'?'Canvas 2D':'Static')+' / '+stats.quality;
-  $('fps').textContent=stats.active?Math.round(stats.fps)+' FPS':'Покой';
-}});
+export const engine=new MaterialEngine({root:stage,backdrop,quality,theme,material,onStats:showStats});
 
 const names={mixer:'Генератор',journal:'Журнал',settings:'Физика'};
 const actions={show:'открыто',close:'закрыто',minimize:'свёрнуто',maximize:'на весь экран',restore:'исходный размер',move:'перемещено',resize:'новый размер'};
@@ -221,8 +263,10 @@ function sendPulse(){
 }
 let lastCycle=0;
 const motion=createMotion(frame=>{
-  if(phase>frame.phase && frame.time-lastCycle>.45){lastCycle=frame.time;sendPulse();}
-  phase=frame.phase;signal();
+  const wrapped=phase>frame.phase && frame.time-lastCycle>.45;
+  phase=frame.phase;
+  if(wrapped){lastCycle=frame.time;sendPulse();}
+  else signal();
 },{waveform,autoplay:false,frequency:1,amplitude:60});
 function signal(){
   const cv=$('signal'),w=cv.clientWidth,h=cv.clientHeight;
@@ -238,13 +282,14 @@ function signal(){
   const tint=c.createLinearGradient(0,0,w,0);
   ['--accent','--amber','--sage','--chart'].forEach((color,i)=>tint.addColorStop(i/3,style.getPropertyValue(color)));
   c.strokeStyle=tint;c.lineJoin='round';
+  const sample=WAVES[waveform]??WAVES.sine;
   for(let line=0;line<21;line++){
     const t=line/20;
     c.globalAlpha=line===0?1:.48-.35*t;c.lineWidth=line===0?1.9:.82;
     c.beginPath();
     for(let x=0;x<=w;x+=2){
       const u=x/w;
-      const dy=sampleWave(waveform,2*u+phase+.3*t)*(.95-.48*t)*amplitude;
+      const dy=sample(2*u+phase+.3*t)*(.95-.48*t)*amplitude;
       c.lineTo(x,h*(.5-.48*dy));
     }
     c.stroke();

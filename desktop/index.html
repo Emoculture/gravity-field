@@ -33,19 +33,40 @@
       <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M4 16V6q0-3 3-3h9"/></symbol>
       <symbol id="diamond" viewBox="0 0 24 24"><path d="M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z"/></symbol>
       <symbol id="desk" viewBox="0 0 24 24"><path d="M4 10a6 6 0 1 0 10 4 6 6 0 0 0-10-4Z"/><circle cx="16" cy="10" r="6"/></symbol>
+      <symbol id="scope" viewBox="0 0 24 24"><path d="M2 14h4l3-9 5 14 3-9 2 4h3"/></symbol>
     </defs>
   </svg>
   <main id="desktop" tabindex="-1" aria-label="Рабочий стол">
     <header id="topbar">
       <h1><svg aria-hidden="true"><use href="#orbit"/></svg>Gravity Field<small>0.3</small></h1>
-      <div id="metrics"><span id="renderer">Подготовка поля</span><output id="fps" aria-live="off"></output></div>
       <div class="tools">
         <a href="../" aria-label="Лаборатория" data-gf-tooltip="Открыть лабораторию"><svg aria-hidden="true"><use href="#desk"/></svg><span>Лаборатория</span></a>
+        <button id="metrics" type="button" aria-label="Диагностика" title="Диагностика" aria-expanded="false" aria-controls="diagnostics">
+          <svg aria-hidden="true"><use href="#scope"/></svg><span id="renderer">Подготовка поля</span><span id="fps"></span>
+        </button>
         <button id="theme" aria-label="Светлая тема" data-gf-tooltip="Сменить тему"><svg aria-hidden="true"><use href="#sun"/></svg></button>
         <button id="reset" aria-label="Вернуть исходное расположение" data-gf-tooltip="Вернуть окна и карточки"><svg aria-hidden="true"><use href="#reset-icon"/></svg></button>
         <button id="more" aria-controls="more-panel" aria-expanded="false" aria-label="Меню рабочего стола"><svg aria-hidden="true"><use href="#dots"/></svg></button>
       </div>
     </header>
+    <aside id="diagnostics" aria-labelledby="diag-heading" hidden>
+      <header>
+        <h2 id="diag-heading">Диагностика</h2><span id="diag-state"></span>
+        <button type="button" id="diagnostics-close" aria-label="Закрыть диагностику"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <div class="diag-mode"><span id="diag-renderer"></span><span>Масштаб <b id="diag-scale"></b></span></div>
+      <dl>
+        <div><dt>FPS</dt><dd id="diag-fps"></dd></div>
+        <div><dt>Интервал</dt><dd id="diag-frame"></dd></div>
+        <div><dt>Кадр p95</dt><dd id="diag-p95"></dd></div>
+        <div><dt>CPU движка</dt><dd id="diag-cpu"></dd></div>
+        <div><dt>GPU WebGL</dt><dd id="diag-gpu"></dd></div>
+        <div><dt>Вызовы GL</dt><dd id="diag-draws"></dd></div>
+      </dl>
+      <div class="diag-budget"><span>CPU от 16,67 мс</span><span id="diag-load"></span><i aria-hidden="true"></i></div>
+      <div class="diag-mode"><span>Видимых поверхностей</span><b id="diag-visible"></b></div>
+      <p>Процент от бюджета кадра, не загрузка системы. Для видеокарты учтена только отрисовка. N/A: нет замера.</p>
+    </aside>
     <div id="deck" aria-label="Образцы материалов" role="group">
       <button data-gf-card id="glass" aria-label="Glass" aria-pressed="true" tabindex="0"><canvas width="240" height="156" aria-hidden="true"></canvas>Glass</button>
       <button data-gf-card id="ferrofluid" aria-label="Ferrofluid" aria-pressed="false" tabindex="0"><canvas width="240" height="156" aria-hidden="true"></canvas>Ferrofluid</button>

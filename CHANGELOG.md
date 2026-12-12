@@ -59,3 +59,9 @@
 **RU.** Генератор получил внутреннюю прокрутку и видимую нижнюю панель с «Повтором» и «Импульсом», в том числе в коротком горизонтальном окне. При вводе окно темнеет и уменьшает деформацию; через 30 секунд покоя оно за 2,5 секунды возвращает свойства выбранного материала. Таймеры независимы, время и плотность меняются в настройках.
 
 **EN.** The generator body scrolls independently while Repeat and Pulse stay inside the window. Each window has its own interaction deadline and a Gravity Motion transition into or out of the selected material's working state. The original Glass, Ferrofluid or Elastic Gel preset is never replaced. Idle delay and working density are adjustable.
+
+### 0.3 preview · Performance & Fluid Motion
+
+**RU.** Один JavaScript-кадр на окно браузера, без отдельного цикла в покое. Геометрия обновляется локально; оптика ограничивает работу областью стеклянных поверхностей. Balanced и Ultra больше не упираются в программный лимит 60 Гц. Диагностика показывает интервалы кадров, работу движка и доступные GPU-метрики. Реальные измерения и ограничения в [отчёте](docs/PERFORMANCE.md).
+
+**EN.** The stage, motion bindings and optical overlay share one demand-driven JavaScript frame queue. The renderer avoids unrelated geometry and glass-free pixels, and reports GPU timing only when supported. Balanced and Ultra follow the host display cadence without a hard 60 Hz cap. See the [benchmark report](docs/PERFORMANCE.md) for what was and was not verified.

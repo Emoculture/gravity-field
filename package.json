@@ -142,7 +142,9 @@
     "docs/INTERACTIVE.md",
     "examples/interactive/index.html",
     "lib/gravity-idle.js",
-    "lib/gravity-idle.d.ts"
+    "lib/gravity-idle.d.ts",
+    "lib/frame-clock.js",
+    "lib/frame-clock.d.ts"
   ],
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
@@ -151,6 +153,7 @@
     "test:browser": "node tests/browser.mjs",
     "build": "node scripts/build.mjs",
     "test:desktop": "node tests/desktop-browser.mjs",
-    "test:idle": "node tests/idle-browser.mjs"
+    "test:idle": "node tests/idle-browser.mjs",
+    "test:perf": "node tests/perf-browser.mjs"
   }
 }

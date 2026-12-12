@@ -16,18 +16,10 @@ for (const name of new Set(assets)) {
   await mkdir(dirname(target), { recursive: true });
   await copyFile(join(root, name), target);
 }
-try {
-  await copyFile(join(root, 'docs/TEST-REPORT.md'), join(root, 'dist/docs/TEST-REPORT.md'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-try {
-  await copyFile(join(root, 'docs/TEST-03.md'), join(root, 'dist/docs/TEST-03.md'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
-}
-try {
-  await copyFile(join(root, 'docs/TEST-IDLE.md'), join(root, 'dist/docs/TEST-IDLE.md'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
+for (const report of ['TEST-REPORT.md', 'TEST-03.md', 'TEST-IDLE.md', 'PERFORMANCE.md']) {
+  try {
+    await copyFile(join(root, 'docs', report), join(root, 'dist', 'docs', report));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
 }
