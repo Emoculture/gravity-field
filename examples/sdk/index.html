@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'">
+  <title>Gravity SDK · Surface test</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <main>
+    <header><span>Gravity SDK</span><output id="status">Starting</output></header>
+    <section id="stage" aria-label="Two magnetic controls">
+      <button id="join" aria-pressed="false">Bring closer</button>
+      <button id="pulse">Pulse</button>
+    </section>
+    <footer>
+      <label>Material
+        <select id="material">
+          <option value="glass">Glass</option>
+          <option value="ferrofluid">Ferrofluid</option>
+          <option value="elastic-gel">Elastic gel</option>
+        </select>
+      </label>
+      <button id="toggle">Unmount</button>
+    </footer>
+  </main>
+</body>
+</html>

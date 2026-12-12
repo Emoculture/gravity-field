@@ -1,0 +1,30 @@
+/* Hallmark Custom v2 | workbench | signature: actual optical, hit and lens geometry | palette: chemiluminescent green and cyan on graphite */
+/* Critique: the outline contrast is real and the idle meter reads Idle, never an invented FPS. */
+:root{--gfi-black:#0d0f0d;--gfi-perimeter:#3b4e43;--gfi-stroke:#bdd8ac;--gfi-float:#233226cf;--gfi-work-bg:#141a15;--gfi-wide:min(1160px,100% - 36px)}
+html,body{overflow-x:clip;margin:0;background:var(--gfi-black);color:var(--gfi-ink);font-family:var(--gfi-font)}
+body{min-height:100vh}
+main{width:var(--gfi-wide);margin-inline:auto;padding-bottom:48px}
+.gfi-mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:24px;border-bottom:1px solid var(--gfi-bound)}
+a{color:var(--gfi-green);text-underline-offset:.2em}
+h1{font-size:clamp(2.6rem,6.6vw,5.25rem);line-height:1;letter-spacing:-.06em;text-wrap:balance;margin:28px 0 8px;min-width:0;overflow-wrap:break-word}
+.gfi-intro,.gfi-hint,.gfi-status{color:var(--gfi-low)}
+.gfi-intro{margin:0 0 24px;font-size:clamp(1rem,2.1vw,1.25rem)}
+.gfi-workbench{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.gfi-specimen{min-width:0;border-bottom:1px solid var(--gfi-bound);padding-bottom:16px}
+.gfi-stage{position:relative;overflow:clip;min-height:clamp(218px,31vw,322px);background:var(--gfi-work-bg);border:1px solid var(--gfi-perimeter)}
+.gfi-lens{position:absolute;z-index:2;top:calc(50% - 34px);width:min(27%,127px);min-height:64px;border:1px solid var(--gfi-perimeter);background:var(--gfi-float);color:var(--gfi-ink);font:600 clamp(.85rem,2vw,1rem) var(--gfi-font);border-radius:16px;cursor:grab}
+.gfi-lens[data-gf-drawn]{background:transparent}
+.gfi-lens-a{left:16%}.gfi-lens-b{right:16%}.gfi-lens:active{cursor:grabbing}
+.gfi-hint{margin:.65rem 0;font-size:.88rem}
+.gfi-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem}
+.gfi-legend span:first-child{color:var(--gfi-green)}
+.gfi-legend span:last-child{color:var(--gfi-blue)}
+.gfi-tactile{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.gfi-tactile button{background:var(--gfi-work-bg);color:var(--gfi-ink);border:1px solid var(--gfi-bound);font:500 .9rem var(--gfi-font);padding:.55em .8em;border-radius:4px;cursor:pointer}
+.gfi-tactile button[aria-checked=true]{border-color:var(--gfi-green);color:var(--gfi-green)}
+.gfi-tactile label{display:flex;align-items:center;gap:8px}
+.gfi-tactile input{accent-color:var(--gfi-green);max-width:140px}
+.gfi-status{flex-basis:100%}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gfi-green);outline-offset:3px}
+.gfi-tactile :disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:750px){.gfi-workbench{grid-template-columns:minmax(0,1fr)}}

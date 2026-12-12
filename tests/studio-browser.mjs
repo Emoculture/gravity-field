@@ -59,8 +59,10 @@ async function fixture(fallback){
     await click('theme');await click('reset');
     for(const width of [960,390,320]){
       await p.setViewportSize({width,height:810});
-      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&
-        [...document.querySelectorAll('header button,#quality,#presets button')].every(e=>e.getBoundingClientRect().right<=innerWidth+1)));
+      // A compositor resize can deliver its viewport before the CSS layout.
+      // Polling in RAF measures the visible layout, not the stale prepaint box.
+      await p.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth&&
+        [...document.querySelectorAll('header button,#quality,#presets button')].every(e=>e.getBoundingClientRect().right<=innerWidth+1),{},{timeout:1300});
     }
   }else{
     await click('theme');await p.locator('[data-material=ferrofluid]').click();await range('mass','3');

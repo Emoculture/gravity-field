@@ -298,3 +298,24 @@ See [optical API and examples](OPTICAL.md) for Depth, Light, Ripple, Fusion,
 Morph and Audio. These are independently opt-in additions; the pre-0.4 paths
 remain available. Native Gravity Desktop is a separate
 [Windows 11 experiment](DESKTOP-OPTICAL.md), not a WebGL or QuietMix dependency.
+
+## 0.5 Developer Experience
+
+- [SDK and host integrations](SDK.md): minimal import, TypeScript, React,
+  Electron, Tauri and WebView2, ownership and teardown.
+- [Themes](THEMES.md), [Free & Pro contracts](TIERS.md), [Particles](PARTICLES.md)
+  and [Inspector & Haptics](../developer/README.md).
+- [Windows test build and boundaries](DESKTOP-05.md).
+- `MaterialEngine.subscribe(fn,{everyFrame:true})` attaches a passive listener;
+  it does not keep the engine awake. Without this option it reports with the
+  standard diagnostic cadence. Dispose with the returned closure.
+- `engine.setSurfaceTheme(idOrElement,{tint,opacity,refraction})` sends bounded
+  overrides to the renderer. Pass `null` to restore global values.
+- `engine.setParticles({enabled:true,density:.6})` activates a bounded,
+  optional WebGL2 instance pass. `engine.setParticles(false)` disables it.
+- `gravity-contact`: non-bubbling DOM event on the engine root for accepted
+  Fusion contacts. Detail contains stage-local CSS pixel x/y and strength.
+- `measureDisplayCadence()` is a short, cancellable measure of the foreground
+  browser's requestAnimationFrame cadence **not** physical scan-out. Engine
+  cycles, successful renderer submissions and WebGL draw calls are counted
+  separately in diagnostic samples.

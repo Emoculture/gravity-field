@@ -1,8 +1,13 @@
 import type { MaterialId, Optics, RenderQuality, Theme } from './materials.js';
 import type { Bounds, Point } from './material-physics.js';
 import type { OpticalPhysics } from './optical-physics.js';
+import type { ParticleSprite } from './gravity-particles.js';
 export type RendererMode = 'webgl2' | 'canvas2d' | 'static';
+export interface SurfaceTheme {tint?:readonly [number,number,number];opacity?:number;refraction?:number}
 export interface RenderShape extends Bounds {
+  surfaceTheme?:SurfaceTheme;
+  /** Stable owner id for optional particle sprites. */
+  id?:string|number;
   radius: number;
   /** 0 = unmodified preset (default), 1 = dense work optics. */
   workActivity?: number;
@@ -22,6 +27,7 @@ export interface Frame {
   material: Optics;
   materialId?: MaterialId;
   opticalPhysics?: OpticalPhysics;
+  particles?: readonly ParticleSprite[];
   pointer?: { x: number; y: number } | null;
   waves?: { x: number; y: number; age: number; strength: number }[];
   time: number;
@@ -52,6 +58,11 @@ export interface RendererStats {
   gpuMs: number | null;
   gpuTimer: boolean;
   gpuSamples: number;
+  /** GPU sprite pass; absent in Canvas2D fallback. */
+  particles: number;
+  particleDraws: number;
+  particleProgram: number;
+  particleStatus: 'idle'|'webgl2'|'unavailable';
 }
 export declare class MaterialRenderer {
   constructor(canvas: HTMLCanvasElement, options?: RendererOptions);

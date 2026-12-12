@@ -1,6 +1,6 @@
 {
   "name": "gravity-field",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Magnetic UI materials for DOM elements. WebGL2 optics, spring physics, no runtime dependencies.",
   "license": "UNLICENSED",
@@ -108,6 +108,38 @@
     "./gravity-audio": {
       "types": "./lib/gravity-audio.d.ts",
       "import": "./lib/gravity-audio.js"
+    },
+    "./gravity-telemetry": {
+      "types": "./lib/gravity-telemetry.d.ts",
+      "import": "./lib/gravity-telemetry.js"
+    },
+    "./gravity-particles": {
+      "types": "./lib/gravity-particles.d.ts",
+      "import": "./lib/gravity-particles.js"
+    },
+    "./gravity-themes": {
+      "types": "./lib/gravity-themes.d.ts",
+      "import": "./lib/gravity-themes.js"
+    },
+    "./gravity-entitlements": {
+      "types": "./lib/gravity-entitlements.d.ts",
+      "import": "./lib/gravity-entitlements.js"
+    },
+    "./gravity-inspector": {
+      "types": "./lib/gravity-inspector.d.ts",
+      "import": "./lib/gravity-inspector.js"
+    },
+    "./gravity-haptics": {
+      "types": "./lib/gravity-haptics.d.ts",
+      "import": "./lib/gravity-haptics.js"
+    },
+    "./sdk": {
+      "types": "./sdk/index.d.ts",
+      "import": "./sdk/index.js"
+    },
+    "./sdk/react": {
+      "types": "./sdk/react.d.ts",
+      "import": "./sdk/react.js"
     }
   },
   "files": [
@@ -175,7 +207,35 @@
     "docs/OPTICAL-USE.md",
     "examples/morph/index.html",
     "docs/OPTICAL-PERFORMANCE.md",
-    "docs/optics-perf-software.json"
+    "docs/optics-perf-software.json",
+    "lib/gravity-telemetry.js",
+    "lib/gravity-telemetry.d.ts",
+    "lib/gravity-particles.js",
+    "lib/gravity-particles.d.ts",
+    "lib/gravity-themes.js",
+    "lib/gravity-themes.d.ts",
+    "lib/gravity-entitlements.js",
+    "lib/gravity-entitlements.d.ts",
+    "lib/gravity-inspector.js",
+    "lib/gravity-inspector.d.ts",
+    "lib/gravity-haptics.js",
+    "lib/gravity-haptics.d.ts",
+    "sdk/index.js",
+    "sdk/index.d.ts",
+    "sdk/react.js",
+    "sdk/react.d.ts",
+    "lib/material-particle-pass.js",
+    "examples/sdk",
+    "docs/SDK.md",
+    "docs/LICENSES-05.md",
+    "docs/THEMES.md",
+    "docs/TIERS.md",
+    "docs/DESKTOP-05.md",
+    "docs/TEST-05.md",
+    "docs/PARTICLES.md",
+    "developer/README.md",
+    "developer/inspector.css",
+    "docs/studio-perf-software.json"
   ],
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
@@ -190,6 +250,20 @@
     "test:optics-perf": "node tests/optics-perf.mjs",
     "test:audio": "node tests/audio-browser.mjs",
     "test:fusion": "node tests/fusion-browser.mjs",
-    "test:studio": "node tests/studio-browser.mjs"
+    "test:studio": "node tests/studio-browser.mjs",
+    "test:particles": "node tests/particles-browser.mjs",
+    "test:sdk": "node sdk/lifecycle-browser.mjs",
+    "test:studio05": "node tests/studio-native-browser.mjs",
+    "test:themes": "node tests/themes-browser.mjs",
+    "test:developer": "node tests/developer-browser.mjs",
+    "test:portal": "node tests/portal-browser.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }
