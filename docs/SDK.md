@@ -1,4 +1,4 @@
-# Gravity SDK · 0.5
+# Gravity SDK · 0.6
 
 **Одна сцена, один владелец.** SDK связывает обычные DOM-элементы с Material Engine. Текст, обработчики, фокус и доступность остаются у приложения. Для работы не нужны Studio, Portal, React, сеть, микрофон или доступ к экрану.
 
@@ -8,7 +8,17 @@
 
 В корне исходников: `npm start`, затем [открыть пример](http://127.0.0.1:4173/examples/sdk/). Нажмите **Bring closer**, **Pulse**, смените материал и нажмите **Unmount**. Оба холста исчезнут. **Mount** создаст новую сессию в том же контейнере. Не используйте `file://` для ES-модулей.
 
-The package is private. From the repository run `npm pack --ignore-scripts`. In an authorized consumer, use `npm install /path/to/gravity-field-0.5.0.tgz`. Nothing here requires or performs an npm publication. With a bundler use the imports below; without one use the relative ES modules in [main.js](../examples/sdk/main.js). The [example CSS](../examples/sdk/style.css) is not mandatory.
+For an app that only needs the Free SDK, build it in a fresh directory, pack that directory, and install the resulting local archive. Never use a package from the monorepo root as a Free export. Existing pre-0.6 integrations may keep the legacy import path. Pro uses the same SDK via `@gravity-field/pro/sdk`.
+
+```sh
+out="$(mktemp -d)"
+npm run build:free -- "$out/free"
+(cd "$out/free" && npm pack --ignore-scripts)
+# In the consumer, install the archive emitted under "$out/free".
+# Import createGravity from '@gravity-field/free/sdk'.
+```
+
+This stages a private MIT candidate; it does not publish to npm. Without a bundler use the relative ES modules in [main.js](../examples/sdk/main.js). See [edition boundaries](OPEN-CORE-06.md).
 
 ```html
 <section id="panel" style="height:260px;display:grid;place-items:center;overflow:hidden">

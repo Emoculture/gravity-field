@@ -1,0 +1,9 @@
+{
+  "name": "@gravity-field/licensing",
+  "version": "0.6.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {".": {"types": "./index.d.ts", "import": "./index.js"}},
+  "files": ["index.js", "index.d.ts"]
+}

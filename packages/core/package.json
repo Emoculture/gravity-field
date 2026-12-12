@@ -1,0 +1,1 @@
+{"name":"@gravity-field/core-workspace","private":true,"type":"module","description":"Canonical shared code manifest, linked from lib/ in both distributions","exports":{".":"./edition.mjs"}}

@@ -1,0 +1,1 @@
+{"name":"@gravity-field/desktop-workspace","private":true,"type":"module","description":"Experimental Windows Graphics Capture native source manifest","exports":{".":"./edition.mjs"}}

@@ -6,6 +6,19 @@
 
 [Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [Motion](examples/motion/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
 
+## 0.6.0 · Open Core & Licensing · ветка разработки / development branch
+
+Gravity Field Free и Pro используют общее ядро. Free собирается отдельно и не
+загружает коммерческие расширения. В приватной Studio есть сравнение версий,
+статус лицензии и предпросмотр Pro без активации. QuietMix не изменялся.
+
+Free staging is designed for MIT distribution; Pro commercial terms remain
+drafts. No packages, public repository, payments, or releases have been published.
+
+- [Архитектура, таблица версий и сборки / Open Core](docs/OPEN-CORE-06.md)
+- [Аудит лицензий / Provenance audit](LICENSE_AUDIT.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+- [Лицензирование / Licensing security](docs/LICENSING-SECURITY-06.md) · [Приёмка / Verification](docs/TEST-06.md)
+
 ## 0.5.0 · Developer Experience · ветка разработки / development branch
 
 Gravity Studio теперь использует Gravity Field не только на холсте. Свой материал

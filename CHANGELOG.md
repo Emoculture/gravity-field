@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 · Open Core & Licensing · Unreleased
+
+- **RU:** раздельные сборки Free и Pro, экспорт бесплатного набора по списку разрешённых файлов, черновики лицензий и отчёт о происхождении кода.
+- **EN:** adds separately staged Free and Pro editions, a clean Free export, and draft licensing and provenance documentation.
+- Studio compares editions and offers Pro preview without billing or activation; a separate offline verifier supports signed grants and revocations. Windows Desktop remains experimental. QuietMix stays unchanged.
+
 ## 0.5.0 · Developer Experience · Unreleased
 
 - **RU:** SDK и примеры для Vanilla JS/TS, React, Electron, Tauri и WebView2. Темы с независимым оформлением поверхностей; Inspector, опциональные частицы и тактильная отдача.

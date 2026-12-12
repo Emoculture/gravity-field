@@ -1,0 +1,48 @@
+[
+  {
+    "viewport": [
+      1280,
+      850
+    ],
+    "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "canvas": [
+      388,
+      283
+    ],
+    "spanMs": 4216.6,
+    "rafHz": 57.15505383484324,
+    "completedEnginePerSecond": 29.170421666745717,
+    "webGLRendersPerSecond": 29.170421666745717,
+    "framesP95": 16.700000000000728,
+    "cpuSubmitP95": 14.700000001117587,
+    "renderMode": [
+      "webgl2"
+    ],
+    "quality": [
+      "eco"
+    ]
+  },
+  {
+    "viewport": [
+      390,
+      790
+    ],
+    "driver": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "canvas": [
+      388,
+      348
+    ],
+    "spanMs": 4199.9,
+    "rafHz": 56.66801590514061,
+    "completedEnginePerSecond": 56.42991499797615,
+    "webGLRendersPerSecond": 56.42991499797615,
+    "framesP95": 16.800000000000182,
+    "cpuSubmitP95": 19.40000000037253,
+    "renderMode": [
+      "webgl2"
+    ],
+    "quality": [
+      "balanced"
+    ]
+  }
+]
