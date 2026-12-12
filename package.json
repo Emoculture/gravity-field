@@ -1,6 +1,6 @@
 {
   "name": "gravity-field",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Magnetic UI materials for DOM elements. WebGL2 optics, spring physics, no runtime dependencies.",
   "license": "UNLICENSED",
@@ -92,6 +92,22 @@
     "./gravity-idle": {
       "types": "./lib/gravity-idle.d.ts",
       "import": "./lib/gravity-idle.js"
+    },
+    "./gravity-fusion": {
+      "types": "./lib/gravity-fusion.d.ts",
+      "import": "./lib/gravity-fusion.js"
+    },
+    "./optical-physics": {
+      "types": "./lib/optical-physics.d.ts",
+      "import": "./lib/optical-physics.js"
+    },
+    "./gravity-morph": {
+      "types": "./lib/gravity-morph.d.ts",
+      "import": "./lib/gravity-morph.js"
+    },
+    "./gravity-audio": {
+      "types": "./lib/gravity-audio.d.ts",
+      "import": "./lib/gravity-audio.js"
     }
   },
   "files": [
@@ -144,7 +160,22 @@
     "lib/gravity-idle.js",
     "lib/gravity-idle.d.ts",
     "lib/frame-clock.js",
-    "lib/frame-clock.d.ts"
+    "lib/frame-clock.d.ts",
+    "lib/gravity-fusion.js",
+    "lib/gravity-fusion.d.ts",
+    "lib/optical-physics.js",
+    "lib/optical-physics.d.ts",
+    "lib/gravity-morph.js",
+    "lib/gravity-morph.d.ts",
+    "lib/gravity-audio.js",
+    "lib/gravity-audio.d.ts",
+    "docs/OPTICAL.md",
+    "docs/DESKTOP-OPTICAL.md",
+    "docs/TEST-04.md",
+    "docs/OPTICAL-USE.md",
+    "examples/morph/index.html",
+    "docs/OPTICAL-PERFORMANCE.md",
+    "docs/optics-perf-software.json"
   ],
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
@@ -154,6 +185,11 @@
     "build": "node scripts/build.mjs",
     "test:desktop": "node tests/desktop-browser.mjs",
     "test:idle": "node tests/idle-browser.mjs",
-    "test:perf": "node tests/perf-browser.mjs"
+    "test:perf": "node tests/perf-browser.mjs",
+    "test:optics": "node tests/optics-browser.mjs",
+    "test:optics-perf": "node tests/optics-perf.mjs",
+    "test:audio": "node tests/audio-browser.mjs",
+    "test:fusion": "node tests/fusion-browser.mjs",
+    "test:studio": "node tests/studio-browser.mjs"
   }
 }

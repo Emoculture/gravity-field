@@ -6,6 +6,15 @@
 
 [Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [Motion](examples/motion/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
 
+## 0.4.0 · Optical Physics · ветка разработки / development branch
+
+Gravity Studio позволяет собрать собственный материал: меняйте слои стекла, освещение, натяжение перемычки, движение и отклик на звук, затем сохраните пресет или экспортируйте его. Внешний вид и физика настраиваются отдельно. Аудиоанализ по умолчанию выключен; старая лаборатория и браузерный рабочий стол остаются доступны.
+
+Gravity Studio is the material editor for 0.4. Tune layered optics, light, fusion, ripples and motion in an interactive scene, then export presets or integration code. The optional audio adapter accepts explicit local inputs or host-provided metrics. The Windows capture work is a separate technical prototype, not part of QuietMix.
+
+- [Gravity Studio: исходники / source](studio/index.html), локально / locally: `npm start` → `http://127.0.0.1:4173/studio/`.
+- [Optical modules / оптика и API](docs/OPTICAL.md) · [Gravity Desktop: ограничения / limits](docs/DESKTOP-OPTICAL.md) · [Приёмка / verification](docs/TEST-04.md).
+
 ## 0.3.0 · Interactive Physics · в разработке / preview
 
 [Онлайн-рабочий стол / Live desktop (приватный)](https://gravity-field-lab.emoculture144.chatgpt.site/desktop/) · [Исходники демо / Desktop source](desktop/index.html) · [Интеграция и API / Guide](docs/INTERACTIVE.md) · [Минимальный пример / Example](examples/interactive/index.html) · [Проверки 0.3 / Verification](docs/TEST-03.md)
@@ -47,6 +56,7 @@ const bob = createMotion(document.querySelector('#indicator'), {
 npm start
 # http://127.0.0.1:4173/
 # http://127.0.0.1:4173/desktop/
+# http://127.0.0.1:4173/studio/
 # http://127.0.0.1:4173/examples/interactive/
 # http://127.0.0.1:4173/examples/vanilla/
 # http://127.0.0.1:4173/examples/motion/
@@ -63,7 +73,7 @@ On the Russian-language lab, open **Поле** (Field), choose Ferrofluid, then 
 Пакет локальный, не опубликован в npm. Из корня репозитория запустите `npm pack`, затем установите архив в своём проекте. / This package is local and unpublished. Run `npm pack` here, then install the tarball in the consuming app:
 
 ```sh
-npm install /path/to/gravity-field-0.3.0.tgz
+npm install /path/to/gravity-field-0.4.0.tgz
 ```
 
 ```html

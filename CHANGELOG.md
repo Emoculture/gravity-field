@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 · Optical Physics · Unreleased
+
+- **RU:** добавлены Gravity Fusion, Depth, Light, Ripple, Morph и Audio. Эффекты можно включать отдельно. Прежние импорты и Gravity Idle сохранены. Gravity Studio редактирует оптику и физику в реальном времени. Нативный Gravity Desktop доступен как отдельный экспериментальный прототип; аудиодвижок QuietMix не изменялся.
+- **EN:** adds independent Fusion, Depth, Light, Ripple, Morph and Audio APIs plus Gravity Studio. Previous imports and Gravity Idle remain available. Native Gravity Desktop is a separate experimental prototype; QuietMix's audio engine is unchanged.
+- [API](docs/OPTICAL.md) · [Проверки / Verification](docs/TEST-04.md)
+
 ## 0.3.0 · Interactive Physics · Unreleased
 
 **RU**

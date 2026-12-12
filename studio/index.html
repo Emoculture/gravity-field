@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Соберите материал из света, глубины и магнитных линз, настройте его движение и сохраните код.">
+  <title>Gravity Studio: редактор материалов</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="studio.css">
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true">
+    <defs>
+      <symbol id="orbit" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="8" ry="15" transform="rotate(32 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="7" transform="rotate(-16 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="9" transform="rotate(39 16 16)"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11 11.3Z"/></symbol>
+      <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5m-4-5h11a5 5 0 0 1 0 10h-4"/></symbol>
+      <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v4h16v-4M7 9l5-5 5 5m-5-5v11"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M4 15v4h16v-4M7 10l5 5 5-5m-5 5V3"/></symbol>
+      <symbol id="add" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></symbol>
+      <symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h2c3 0 3-8 5-8s3 16 6 16c2.5 0 2.5-8 5-8h2"/></symbol>
+      <symbol id="shape" viewBox="0 0 24 24"><circle cx="9" cy="9" r="6"/><path d="M11 16v4h9v-9h-4"/></symbol>
+      <symbol id="layers-icon" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <h1><svg aria-hidden="true"><use href="#orbit"/></svg>Gravity Studio<small>0.4</small></h1>
+      <div class="history">
+        <button id="undo" aria-label="Отменить" title="Отменить (Ctrl+Z)" disabled><svg><use href="#undo-icon"/></svg></button>
+        <button id="redo" aria-label="Повторить" title="Повторить (Ctrl+Shift+Z)" disabled><svg><use href="#undo-icon"/></svg></button>
+      </div>
+      <div class="actions">
+        <button id="theme" title="Светлая тема" aria-label="Светлая тема"><svg><use href="#sun"/></svg></button>
+        <button id="import" title="Импорт JSON" aria-label="Импорт JSON"><svg><use href="#upload"/></svg><span>Импорт</span></button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button id="export" class="primary"><svg aria-hidden="true"><use href="#download"/></svg>Экспорт</button>
+      </div>
+    </header>
+    <section class="library" aria-label="Библиотека">
+      <div class="panel-heading"><h2>Материалы</h2><button id="save" aria-label="Сохранить материал" title="Сохранить материал"><svg><use href="#add"/></svg></button></div>
+      <div id="presets"></div>
+      <div class="custom">
+        <label for="saved">Мои материалы</label>
+        <div><select id="saved"><option value="">Не сохранено</option></select><button id="delete" disabled aria-label="Удалить материал" title="Удалить материал"><svg><use href="#close"/></svg></button></div>
+      </div>
+      <section class="light-booth">
+        <h2><svg aria-hidden="true"><use href="#sun"/></svg>Свет</h2>
+        <label class="check"><input id="light-enabled" type="checkbox">Освещение</label>
+        <div id="lights" class="group" role="group" aria-label="Источники света"></div>
+        <div id="lighting"></div>
+        <label class="check"><input id="follow" type="checkbox">За курсором</label>
+      </section>
+      <footer><a href="../desktop/">Рабочий стол</a><a href="../">Лаборатория</a></footer>
+    </section>
+    <section class="workspace" aria-label="Предпросмотр">
+      <div class="info">
+        <strong id="material">Glass</strong>
+        <output id="stats" aria-live="off"></output>
+        <select id="quality" aria-label="Качество">
+          <option value="auto">Авто</option><option value="ultra">Ultra</option><option value="balanced">Balanced</option><option value="eco">Eco</option><option value="static">Static</option>
+        </select>
+      </div>
+      <div id="stage">
+        <div tabindex="0" role="group" id="lens" class="sample" aria-label="Центральная линза" aria-describedby="hint">
+          <svg class="rosette" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        </div>
+        <div tabindex="0" role="group" id="satellite" class="sample" aria-label="Верхняя линза" aria-describedby="hint"></div>
+        <div tabindex="0" role="group" id="drop" class="sample" aria-label="Нижняя линза" aria-describedby="hint"></div>
+        <div class="tools">
+          <button id="ripple" title="Пустить волну" aria-label="Пустить волну"><svg><use href="#wave"/></svg></button>
+          <button id="morph" title="Изменить форму" aria-label="Изменить форму" aria-pressed="false"><svg><use href="#shape"/></svg></button>
+          <button id="reset" title="Вернуть линзы" aria-label="Вернуть линзы"><svg><use href="#reset-icon"/></svg></button>
+        </div>
+        <p id="hint">Перемещайте линзы мышью или стрелками</p>
+      </div>
+      <section class="timeline" aria-label="Анимация сближения">
+        <div class="transport">
+          <button id="playback" class="primary" aria-label="Воспроизвести" aria-pressed="false"><svg><use href="#play"/></svg></button>
+          <output id="clock" aria-live="off">0,00 с</output>
+          <label for="duration">Длина</label><select id="duration"><option value="2">2 с</option><option value="4" selected>4 с</option><option value="8">8 с</option><option value="12">12 с</option></select>
+          <button id="add-key" title="Добавить ключ" aria-label="Добавить ключ"><svg><use href="#add"/></svg>Ключ</button>
+          <button id="remove-key" title="Удалить ключ" aria-label="Удалить ключ"><svg><use href="#close"/></svg></button>
+        </div>
+        <div class="graph">
+          <svg id="curve" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg>
+          <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция анимации">
+          <div id="keys"></div>
+        </div>
+        <label class="proximity">Сближение<input id="approach" type="range" min="0" max="100"><output id="distance"></output></label>
+      </section>
+    </section>
+    <aside aria-label="Свойства">
+      <div class="panel-heading"><h2>Свойства</h2><button id="revert" title="Сбросить материал" aria-label="Сбросить материал"><svg><use href="#reset-icon"/></svg></button></div>
+      <section class="inspector"><h3>Физика</h3><div id="physics"></div>
+        <label class="check"><input id="fusion" type="checkbox">Слияние линз</label>
+      </section>
+      <section class="inspector"><h3>Оптика</h3><div class="enable-row"><label class="check"><input id="depth-enabled" type="checkbox">Глубина</label><label class="check"><input id="ripple-enabled" type="checkbox">Волны</label></div><div id="optics"></div></section>
+      <details class="inspector" id="layers-section"><summary><svg><use href="#layers-icon"/></svg>Слои</summary>
+        <div class="group" id="layers" role="group" aria-label="Глубина слоёв"></div>
+        <div id="depth-fields"></div>
+      </details>
+      <details class="inspector"><summary><svg><use href="#wave"/></svg>Волны</summary><div id="waves"></div></details>
+      <details class="inspector"><summary><svg><use href="#mic"/></svg>Реакция на звук</summary>
+        <div id="sound"></div>
+        <div class="audio"><button id="listen" aria-pressed="false">Включить микрофон</button><button id="test-tone">Тестовый сигнал</button></div>
+        <button id="open-track">Открыть аудиофайл</button><input id="track" type="file" accept="audio/*" hidden><audio id="music" controls hidden></audio>
+        <meter id="meter" min="0" max="1" value="0" aria-label="Уровень звука"></meter>
+      </details>
+    </aside>
+  </main>
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <form id="store"><div class="panel-heading"><h2 id="save-title">Сохранить в браузере</h2><button type="button" class="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+      <label>Название<input id="name" type="text" required maxlength="44" autocomplete="off"></label>
+      <button class="primary" type="submit">Сохранить</button>
+    </form>
+  </dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title">
+    <div class="panel-heading"><h2 id="export-title">Экспорт материала</h2><button class="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+    <div class="group" id="formats" role="group" aria-label="Формат"></div>
+    <p id="export-note"></p>
+    <textarea id="code" aria-label="Экспорт материала" readonly spellcheck="false"></textarea>
+    <div class="dialog-actions"><button id="copy">Копировать</button><button id="download-file" class="primary">Скачать</button></div>
+  </dialog>
+  <output id="notice" role="status" hidden></output>
+</body>
+</html>

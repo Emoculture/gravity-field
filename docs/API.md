@@ -291,3 +291,10 @@ optics.refresh();
 ```
 
 This adapter **does** load the renderer. It discovers generated tab capsules and thumbs on mount, or accepts `controls: [{ control, thumb }]` explicitly. Pass `engine` for controls within an existing material stage. It samples the stage layers and reconstructs the rails into a small texture atlas rather than capturing the DOM. One shared renderer processes the group; each optical surface has a small presentation canvas. Rebind if the set of controls changes. Without this optional adapter the bindings keep their native interaction and spring motion.
+
+## 0.4: Optical Physics / новые эффекты
+
+See [optical API and examples](OPTICAL.md) for Depth, Light, Ripple, Fusion,
+Morph and Audio. These are independently opt-in additions; the pre-0.4 paths
+remain available. Native Gravity Desktop is a separate
+[Windows 11 experiment](DESKTOP-OPTICAL.md), not a WebGL or QuietMix dependency.
