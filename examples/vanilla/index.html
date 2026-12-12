@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Field / Vanilla JS</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center;
+         font: 16px/1.5 system-ui,sans-serif; background: #101218; color: #fff }
+  main { width: min(94vw, 680px); padding: 18px 0 }
+  h1 { font-size: clamp(24px, 5vw, 40px); font-weight: 500; letter-spacing: -.05em; margin: 0 }
+  p { color: #c1c6d6; margin: 6px 0 20px }
+  section { isolation: isolate; position: relative; overflow: hidden; border-radius: 28px;
+            display: flex; justify-content: center; align-items: center; gap: 20px; height: 280px }
+  canvas { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none }
+  button { position: relative; z-index: 2; background: transparent; color: white; font: inherit;
+           text-shadow: 0 1px 5px #000; border: 0; font-weight: 600; cursor: grab; border-radius: 36px;
+           width: min(34%, 130px); height: 72px; touch-action: none }
+  button:focus-visible { outline: 2px solid white; outline-offset: 3px }
+  label { display: flex; gap: 12px; align-items: center; margin: 20px 0 }
+  select { font: inherit; background: #232836; color: white; border-radius: 8px; padding: 8px }
+</style>
+<main>
+  <h1>Gravity Field / Vanilla JS</h1>
+  <p>Drag the buttons together. Press either one to send a wave.</p>
+  <section aria-label="Interactive surfaces">
+    <canvas aria-hidden="true"></canvas>
+    <button type="button">Echo</button>
+    <button type="button">Pulse</button>
+  </section>
+  <label>Material
+    <select>
+      <option value="glass">Glass</option>
+      <option value="ferrofluid">Ferrofluid</option>
+      <option value="elastic-gel">Elastic Gel</option>
+    </select>
+  </label>
+</main>
+<script type="module">
+  import { MaterialEngine } from '../../lib/engine.js';
+  import { button } from '../../lib/components.js';
+
+  // An explicit texture is predictable; no screenshot or DOM cloning required.
+  const source = document.createElement('canvas');
+  source.width = 1200;
+  source.height = 600;
+  const brush = source.getContext('2d');
+  const gradient = brush.createLinearGradient(180, 0, 900, 600);
+  gradient.addColorStop(0, '#151c43');
+  gradient.addColorStop(.52, '#42518f');
+  gradient.addColorStop(1, '#702543');
+  brush.fillStyle = gradient;
+  brush.fillRect(0, 0, 1200, 600);
+  for (let x = -300; x < 1500; x += 24) {
+    brush.strokeStyle = x < 560 ? '#b7efec80' : '#fabb967d';
+    brush.lineWidth = 3;
+    brush.beginPath();
+    brush.moveTo(x, 0);
+    brush.bezierCurveTo(x + 240, 220, x - 200, 400, x + 120, 600);
+    brush.stroke();
+  }
+
+  const root = document.querySelector('section');
+  const select = document.querySelector('select');
+  const field = new MaterialEngine({
+    root, canvas: root.querySelector('canvas'), backdrop: source, material: select.value
+  });
+  const cleanups = Array.from(root.querySelectorAll('button'), node => {
+    const detach = button(field, node, { group: 1, draggable: true, radius: 36 });
+    node.onclick = () => {
+      const area = root.getBoundingClientRect();
+      const bounds = node.getBoundingClientRect();
+      field.pulse(bounds.left + bounds.width / 2 - area.left,
+                  bounds.top + bounds.height / 2 - area.top);
+    };
+    return detach;
+  });
+  select.onchange = () => field.setMaterial(select.value);
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return; // Keep a back/forward-cache entry usable.
+    cleanups.forEach(detach => detach());
+    field.destroy();
+  });
+</script>
+</html>
