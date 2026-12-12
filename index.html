@@ -7,6 +7,7 @@
   <title>Gravity Field 0.2 | Лаборатория материалов</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./field.css">
+  <link rel="stylesheet" href="./motion-controls.css">
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" width="0" height="0"><defs>
@@ -26,12 +27,19 @@
     <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M10 2v3m4-3v3m-4 14v3m4-3v3M2 10h3m-3 4h3m14-4h3m-3 4h3"/></symbol>
     <symbol id="orbit" viewBox="0 0 40 40"><ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate(-32 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate(-65 20 20)"/><ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate(1 20 20)"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><circle cx="17.5" cy="6.5" r="3.5"/><rect x="14" y="14" width="7" height="7" rx="2"/><circle cx="6.5" cy="17.5" r="3.5"/></symbol>
+    <symbol id="ico-sine" viewBox="0 0 24 24"><path d="M2 12C5 1 9 1 12 12S19 23 22 12"/></symbol>
+    <symbol id="ico-saw" viewBox="0 0 24 24"><path d="M2 19 12 5v14L22 5"/></symbol>
+    <symbol id="ico-triangle" viewBox="0 0 24 24"><path d="M2 12 7 5l10 14 5-7"/></symbol>
+    <symbol id="ico-pulse" viewBox="0 0 24 24"><path d="M2 19h6V5h8v14h6"/></symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="ico-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
   </defs></svg>
   <header class="mast shell">
     <h1><svg class="icon" aria-hidden="true"><use href="#orbit"/></svg>Gravity Field <span>0.2</span></h1>
-    <nav aria-label="Режим лаборатории">
-      <button id="show-field" aria-pressed="true" aria-controls="specimens"><svg class="icon" aria-hidden="true"><use href="#join"/></svg>Поле</button>
-      <button id="show-components" aria-pressed="false" aria-controls="components"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Компоненты</button>
+    <nav id="view-nav" aria-label="Режим лаборатории">
+      <button id="show-field" data-motion-tab="field" aria-pressed="true" aria-controls="specimens"><svg class="icon" aria-hidden="true"><use href="#join"/></svg>Поле</button>
+      <button id="show-components" data-motion-tab="components" aria-pressed="false" aria-controls="components"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Компоненты</button>
+      <button id="show-motion" data-motion-tab="motion" aria-pressed="false" aria-controls="motion-lab"><svg class="icon" aria-hidden="true"><use href="#ico-sine"/></svg>Движение</button>
     </nav>
     <div class="actions">
       <button class="round" id="theme" aria-label="Светлая тема" title="Светлая тема"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg></button>
@@ -52,8 +60,11 @@
           <button id="spec-c" aria-label="Малая линза" aria-describedby="gesture" class="specimen"><span class="etch"></span></button>
         </div>
         <section id="components" aria-label="Галерея компонентов" hidden>
-          <nav id="demo-nav" class="sample" aria-label="Сигнал">
-            <button aria-pressed="true">Синус</button><button aria-pressed="false">Пила</button><button aria-pressed="false">Меандр</button>
+          <nav id="demo-nav" class="sample wave-nav" aria-label="Форма сигнала">
+            <button data-motion-tab="sine" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#ico-sine"/></svg>Синус</button>
+            <button data-motion-tab="saw" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-saw"/></svg>Пила</button>
+            <button data-motion-tab="triangle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-triangle"/></svg>Треугольник</button>
+            <button data-motion-tab="pulse" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-pulse"/></svg>Импульс</button>
           </nav>
           <article id="demo-card" class="sample">
             <div class="pair"><span id="demo-name">Синус</span><output for="demo-slider" id="demo-value">60%</output></div>
@@ -63,7 +74,7 @@
             <button id="demo-shape" class="sample" aria-label="Импульс от многоугольника"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg></button>
             <button id="demo-switch" class="sample" role="switch" aria-checked="true" aria-label="Показывать сигнал"><i></i></button>
           </div>
-          <div id="demo-track" class="sample"><input type="range" min="0" max="100" value="60" aria-label="Амплитуда" id="demo-slider"></div>
+          <div id="demo-track" class="sample"><span class="motion-slider"><input type="range" min="0" max="100" value="60" aria-label="Амплитуда" id="demo-slider"></span></div>
           <div class="dropdown">
             <button class="sample" id="demo-menu" aria-expanded="false" aria-controls="demo-options"><span>Шестиугольник</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
             <div id="demo-options" class="sample" hidden>
@@ -71,6 +82,26 @@
             </div>
           </div>
           <button id="demo-open" class="sample" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>Окно</button>
+        </section>
+        <section id="motion-lab" hidden aria-label="Редактор движения">
+          <nav id="motion-nav" class="sample wave-nav" aria-label="Форма сигнала">
+            <button data-motion-tab="sine" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#ico-sine"/></svg>Синус</button>
+            <button data-motion-tab="saw" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-saw"/></svg>Пила</button>
+            <button data-motion-tab="triangle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-triangle"/></svg>Треугольник</button>
+            <button data-motion-tab="pulse" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-pulse"/></svg>Импульс</button>
+          </nav>
+          <div class="scope">
+            <svg id="plot" viewBox="0 -114 480 228" preserveAspectRatio="none" aria-hidden="true">
+              <path class="baseline" d="M0 0H480M120 -114v228M240 -114v228M360 -114v228"/>
+              <path id="motion-curve"/>
+            </svg>
+            <div id="motion-lens" aria-hidden="true"><span class="etch"></span></div>
+          </div>
+          <div class="playback">
+            <button class="solid" id="motion-play" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#ico-play"/></svg><span>Запустить</span></button>
+            <span id="motion-readout">0 px</span>
+            <button id="motion-code"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Код</button>
+          </div>
         </section>
         <div id="transport">
           <button id="merge" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#join"/></svg><span>Свести</span></button>
@@ -93,17 +124,27 @@
       </section>
       <section id="physics">
         <div class="pair"><h2>Свойства</h2><button class="inline" id="defaults"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>Сбросить</button></div>
-        <label>Притяжение<output id="out-attraction" for="attraction"></output><input type="range" id="attraction" min="0" max="100"></label>
-        <label>Вязкость<output id="out-viscosity" for="viscosity"></output><input type="range" id="viscosity" min="0" max="100"></label>
-        <label>Упругость<output id="out-elasticity" for="elasticity"></output><input type="range" id="elasticity" min="0" max="100"></label>
-        <label>Преломление<output id="out-refraction" for="refraction"></output><input type="range" id="refraction" min="0" max="100"></label>
+        <label>Притяжение<output id="out-attraction" for="attraction"></output><span class="motion-slider"><input type="range" id="attraction" min="0" max="100"></span></label>
+        <label>Вязкость<output id="out-viscosity" for="viscosity"></output><span class="motion-slider"><input type="range" id="viscosity" min="0" max="100"></span></label>
+        <label>Упругость<output id="out-elasticity" for="elasticity"></output><span class="motion-slider"><input type="range" id="elasticity" min="0" max="100"></span></label>
+        <label>Преломление<output id="out-refraction" for="refraction"></output><span class="motion-slider"><input type="range" id="refraction" min="0" max="100"></span></label>
+      </section>
+      <section id="motion-editor" hidden>
+        <div class="pair"><h2>Движение</h2><button class="inline" id="motion-defaults"><svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>Сбросить</button></div>
+        <label>Частота<output id="out-frequency" for="frequency"></output><span class="motion-slider"><input type="range" id="frequency" min="0.1" max="8" value="1" step="0.1"></span></label>
+        <label>Амплитуда<output id="out-amplitude" for="amplitude"></output><span class="motion-slider"><input type="range" id="amplitude" min="0" max="100" value="60"></span></label>
+        <label>Вязкость<output id="out-motion-viscosity" for="motion-viscosity"></output><span class="motion-slider"><input type="range" id="motion-viscosity" min="0" max="1" step="0.01" value="0.55"></span></label>
+        <label>Упругость<output id="out-motion-elasticity" for="motion-elasticity"></output><span class="motion-slider"><input type="range" id="motion-elasticity" min="0" max="1" step="0.01" value="0.65"></span></label>
       </section>
       <section class="settings">
-        <label class="pair"><span><svg class="icon" aria-hidden="true"><use href="#chip"/></svg>Качество</span>
-          <span class="select"><select id="quality" aria-label="Качество рендеринга">
+        <div class="pair"><span id="quality-title"><svg class="icon" aria-hidden="true"><use href="#chip"/></svg>Качество</span>
+          <span class="select"><select id="quality" tabindex="-1" aria-hidden="true">
             <option value="auto">Авто</option><option value="ultra">Ultra</option><option value="balanced">Balanced</option><option value="eco">Eco</option><option value="static">Static</option>
-          </select><svg class="icon" aria-hidden="true"><use href="#down"/></svg></span>
-        </label>
+          </select>
+            <button id="quality-button" aria-expanded="false" aria-controls="quality-list" aria-labelledby="quality-title quality-current"><span id="quality-current">Авто</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+            <span id="quality-list" hidden role="group" aria-labelledby="quality-title"></span>
+          </span>
+        </div>
         <div class="pair"><span id="mic-title"><svg class="icon" aria-hidden="true"><use href="#mic-icon"/></svg>От микрофона</span>
           <button id="mic" role="switch" aria-checked="false" aria-labelledby="mic-title"><i></i></button>
         </div>
@@ -123,7 +164,7 @@
   </dialog>
   <dialog id="export-modal" aria-labelledby="code-title">
     <div class="pair"><h2 id="code-title">Подключить материал</h2><button class="round" id="export-close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
-    <p>Пример для локального пакета gravity-field с текущими настройками.</p>
+    <p id="snippet-info">Пример для локального пакета gravity-field с текущими настройками.</p>
     <pre tabindex="0"><code id="snippet"></code></pre>
     <div class="actions">
       <button id="copy-code" class="solid"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg>Скопировать код</button>

@@ -4,13 +4,28 @@
 
 **EN** · A material engine for native HTML controls. Bring two buttons together to form a liquid bridge, let go to transfer momentum, or send a ripple through the refracted background. Labels, keyboard focus and interactions stay in the DOM.
 
-[Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
+[Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [Motion](examples/motion/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
 
 ## 0.2.0 · Material Engine
 
 Вместо специальной сцены с двумя линзами теперь можно подключать элементы своей страницы к общему холсту. У **Glass** хорошо видна оптика, у **Ferrofluid** шире перемычка и сильнее притяжение, а **Elastic Gel** дольше колеблется после отпускания. Сменить материал можно во время движения.
 
 Version 0.2 replaces the two-lens constraint with a shared canvas for multiple UI surfaces. **Glass** emphasizes refraction, **Ferrofluid** pulls neighbors together more strongly, and **Elastic Gel** rebounds with less damping. Switch presets mid-motion. The original 0.1 renderer and physics remain available under `gravity-field/legacy/*`.
+
+### Gravity Motion
+
+Нужны только анимации? Импортируйте `gravity-field/motion`. Этот модуль не загружает WebGL или GLSL. В разделе **Движение** выберите форму сигнала, задайте частоту и амплитуду, затем нажмите **Запустить**. В [отдельном примере](examples/motion/index.html) видно, как пружина догоняет цель.
+
+For motion without a renderer, import `gravity-field/motion`. The [standalone example](examples/motion/index.html) plots the target and spring response. For animated tabs, sliders, switches, layout and dialogs use `gravity-field/motion-controls` with its stylesheet. Thumb optics are a separate, optional adapter.
+
+```js
+import { createMotion } from 'gravity-field/motion';
+
+const bob = createMotion(document.querySelector('#indicator'), {
+  waveform: 'sine', amplitude: 18, frequency: 0.6
+});
+// On unmount: bob.destroy();
+```
 
 ### Запуск / Run locally
 
@@ -20,6 +35,7 @@ Version 0.2 replaces the two-lens constraint with a shared canvas for multiple U
 npm start
 # http://127.0.0.1:4173/
 # http://127.0.0.1:4173/examples/vanilla/
+# http://127.0.0.1:4173/examples/motion/
 ```
 
 1. **Поле** → **Ferrofluid** → **Свести**. Нажмите **Импульс** и разведите линзы. Перемещать их можно и стрелками после Tab.
@@ -77,6 +93,7 @@ npm pack --dry-run              # inspect package contents
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 npm run test:browser
+npm run test:motion
 ```
 
 Проверки Node не измеряют скорость GPU. Показываемый FPS относится к отрисованным кадрам; в покое отрисовка останавливается. / Node tests do not benchmark the GPU. The lab reports rendered frames while active; at rest the loop sleeps.

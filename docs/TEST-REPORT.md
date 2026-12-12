@@ -47,3 +47,22 @@ npm run test:browser
 ```
 
 The [browser harness](../tests/browser.mjs) intercepts a local test origin and serves checkout files without starting a public server. Choose a compatible Chromium with `CHROMIUM_PATH`; set `GF_SCREENSHOTS` to an output directory for PNGs. To repeat only the timing sample, set `GF_TEST=benchmark`. Packed consumer and React checks were separate from this harness.
+
+## 0.2 follow-up · Gravity Motion
+
+**RU.** После добавления Motion прошли 29 модульных тестов и семь новых браузерных сценариев. Вкладки проверены с клавиатуры и после изменения ширины окна. Для бегунка и тумблера измерялись промежуточные положения, а не только начало и конец перехода. В редакторе проверены предпросмотр, пауза, четыре параметра, экспорт JSON и запуск скопированного кода с локальной версией модуля. При отключённом WebGL отдельному модулю движения понадобились только `motion.js` и `physics.js`. Замеры FPS выше относятся к исходной проверке Material Engine, не к обновлённому редактору.
+
+**EN.** The updated checkout passed 29 Node tests and all seven [Motion browser scenarios](../tests/motion-browser.mjs) in Chromium 158. Run `npm run test:motion` after installing the browser test dependencies above.
+
+| Scenario | Observed result |
+| --- | --- |
+| Standalone | Intercepted WebGL access: zero attempts. Only motion.js and physics.js loaded. Callback start, pause, reconfiguration, Eco and destroy worked; the element binding restored its original translate. |
+| Control lifecycle | Bound tabs, native range and switch. A layout change produced an active animation. Destroy removed generated parts, restored tab attributes and cancelled the animation. |
+| Component gallery | Arrow keys moved focus and selection through four signals. The indicator moved through intermediate positions, changing width by about 38 px and height by 2.75 px in this run. Checked alignment after resizing from 1440 to 1060 and back. Home/End moved the thumb 460 px; Space moved the switch 30 px. Menu and dialog returned focus on Escape. |
+| Motion editor | Four waveform tabs, keyboard quality selection, Eco, four sliders, changed SVG trace, lens movement and pause. Copied snippet matched displayed text; imported it with the unpublished module name resolved locally. Downloaded JSON matched all four input values, waveform, axis and quality. |
+| Reduced motion | System preference disabled playback and quality selection. Removing it allowed playback; explicit Static stopped it. |
+| Mobile 390 and mobile 320 | Two Chromium touch viewports, 844 px high. Switched views and signals, started/stopped playback, opened and closed the dialog. No document-level horizontal overflow in tested views. |
+
+Additional package checks: the updated tarball exposed 12 importable ESM entries. Strict NodeNext TypeScript consumer and React TSX checks passed. The packed Motion example ran at 360 × 740 with pause/resume, four signals, frequency, viscosity and reduced motion. No npm publish.
+
+These are functional checks, not a new speed benchmark. In particular, the FPS table above predates the Motion extension. Motion screenshots and any fixed-step visual recording illustrate behavior, not a guaranteed frame rate.

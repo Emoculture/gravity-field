@@ -6,7 +6,7 @@
   "license": "UNLICENSED",
   "repository": { "type": "git", "url": "https://github.com/Emoculture/gravity-field.git" },
   "type": "module",
-  "sideEffects": ["./components.css"],
+  "sideEffects": ["./components.css", "./motion-controls.css"],
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "exports": {
@@ -16,6 +16,10 @@
     "./materials": { "types": "./lib/materials.d.ts", "import": "./lib/materials.js" },
     "./renderer": { "types": "./lib/material-renderer.d.ts", "import": "./lib/material-renderer.js" },
     "./components": { "types": "./lib/components.d.ts", "import": "./lib/components.js" },
+    "./motion": { "types": "./lib/motion.d.ts", "import": "./lib/motion.js" },
+    "./motion-controls": { "types": "./lib/motion-controls.d.ts", "import": "./lib/motion-controls.js" },
+    "./motion-optics": { "types": "./lib/motion-optics.d.ts", "import": "./lib/motion-optics.js" },
+    "./motion-controls.css": "./motion-controls.css",
     "./legacy/physics": { "types": "./lib/physics.d.ts", "import": "./lib/physics.js" },
     "./legacy/renderer": { "types": "./lib/renderer.d.ts", "import": "./lib/renderer.js" },
     "./shaders": { "types": "./lib/liquid-glass.d.ts", "import": "./lib/liquid-glass.js" },
@@ -23,6 +27,9 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "lib/motion.d.ts", "lib/motion-controls.d.ts", "lib/motion-optics.d.ts",
+    "lib/motion.js", "lib/motion-controls.js", "lib/motion-optics.js",
+    "motion-controls.css", "examples/motion/index.html",
     "lib/index.d.ts", "lib/engine.d.ts", "lib/components.d.ts", "lib/materials.d.ts",
     "lib/material-physics.d.ts", "lib/material-renderer.d.ts", "lib/physics.d.ts",
     "lib/renderer.d.ts", "lib/liquid-glass.d.ts",
@@ -34,6 +41,7 @@
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
     "test": "node --test",
+    "test:motion": "node tests/motion-browser.mjs",
     "test:browser": "node tests/browser.mjs",
     "build": "node scripts/build.mjs"
   }

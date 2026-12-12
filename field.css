@@ -110,10 +110,10 @@ aside section+section {margin-top:22px;border-top:1px solid var(--line);padding-
 .pair {justify-content:space-between;gap:10px}
 .inline {gap:5px;min-height:36px;margin-block:-6px;padding:0;font-size:13px;font-weight:450;color:var(--muted)}
 .inline .icon {width:15px;height:15px}
-#physics label {display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:13px;font-size:14px}
-#physics label:first-of-type {margin-top:19px}
+:is(#physics,#motion-editor) label {display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:13px;font-size:14px}
+:is(#physics,#motion-editor) label:first-of-type {margin-top:19px}
 output {font:13px var(--mono);font-variant-numeric:tabular-nums}
-#physics output {color:var(--accent)}
+:is(#physics,#motion-editor) output {color:var(--accent)}
 input[type=range] {
   --fill:50%;--track:linear-gradient(to right,var(--accent) 0 var(--fill),var(--rail) var(--fill) 100%);
   grid-column:1/-1;width:100%;height:28px;appearance:none;background:transparent;accent-color:var(--accent);
@@ -135,7 +135,7 @@ select {min-height:36px;font-weight:500;border-radius:12px;background:var(--rais
 #mic[aria-checked=true]::before {background:var(--accent)}
 #mic-note {font-size:13px;color:var(--muted);margin-top:5px}
 #components {
-  width:min(80cqw,430px);left:50%;top:54%;transform:translate(-50%,-50%);
+  width:min(85cqw,520px);left:50%;top:54%;transform:translate(-50%,-50%);
   display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:18px;
 }
 .sample {
@@ -143,8 +143,8 @@ select {min-height:36px;font-weight:500;border-radius:12px;background:var(--rais
   text-shadow:0 0 6px var(--paper);border-radius:24px;
 }
 #demo-nav,#demo-track {grid-column:1/-1;display:flex;align-items:center;padding:5px}
-#demo-nav button {flex:1;padding:0;min-height:38px;color:inherit}
-#demo-nav button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.wave-nav button {flex:1 1 auto;padding:0 10px;min-height:44px;color:inherit;gap:6px;white-space:nowrap}
+.wave-nav {--gm-ink:var(--paper);--gm-panel:var(--ink)}
 #demo-card {display:grid;align-content:space-between;padding:20px;border-radius:22px}
 #demo-card svg {margin-top:12px;width:100%;height:70px}
 #curve {stroke:currentColor;fill:none;stroke-width:2}
@@ -177,13 +177,13 @@ dialog::backdrop {background:var(--shade)}
   button.solid:hover,#transport button:hover {background:var(--accent);color:var(--accent-ink)}
   #materials button:hover {border-color:var(--rim)}
 }
-@media(max-width:930px) {
+@media(max-width:1000px) {
   .mast {grid-template-columns:1fr auto;gap:18px;padding:18px 0}
   .mast nav {grid-row:2;grid-column:1/-1;justify-self:start}
   main.shell {grid-template-columns:minmax(0,1fr)}
   .bench {grid-template-rows:clamp(435px,69svh,645px) auto}
   aside {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:30px}
-  #physics {grid-column:2;grid-row:1/3;border:0;margin:0;padding:0}
+  :is(#physics,#motion-editor) {grid-column:2;grid-row:1/3;border:0;margin:0;padding:0}
   .readout {padding-block:14px}
 }
 @media(max-width:660px) {
@@ -194,7 +194,7 @@ dialog::backdrop {background:var(--shade)}
   .actions {gap:8px}
   .actions .solid {padding:0 14px}
   .mast nav {justify-self:stretch}
-  .mast nav button {flex:1;min-height:38px}
+  .mast nav button {flex:1 1 auto;min-height:38px;padding-inline:8px;font-size:13px}
   .bench {grid-template-rows:clamp(346px,48svh,476px) auto}
   #field {--inset:18px}
   .viewport, aside {border-radius:22px}
@@ -210,11 +210,11 @@ dialog::backdrop {background:var(--shade)}
   .readout {font-size:12px;padding:10px 0 0;gap:8px}
   .telemetry {font-size:11px;flex-direction:column;align-items:flex-end;gap:3px}
   aside {display:block}
-  #physics {margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+  :is(#physics,#motion-editor) {margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
   #materials button {padding:12px 0}
   #components {top:57%;width:90cqw;grid-template-columns:minmax(0,1fr) 83px;gap:12px}
   #field:has(#components:not([hidden])) .title-row h2 {font-size:29px}
-  #demo-nav button {min-height:33px;font-size:13px}
+
   #demo-shape {width:60px}
   #demo-card {padding:14px}
   #demo-card svg {height:52px}
@@ -223,12 +223,69 @@ dialog::backdrop {background:var(--shade)}
   #demo-menu,#demo-open {font-size:13px;padding:0 10px;min-height:42px}
   #demo-open .icon {display:none}
 }
+@media(max-width:430px) {
+  #view-nav .icon {display:none}
+}
 @media(max-width:365px) {
   h1 span {display:none}
-  .mast nav button,#transport button {padding-inline:9px}
+  .mast nav button,#transport button {padding-inline:7px;font-size:12px}
   #export {padding-inline:12px}
   #demo-menu {font-size:11px;padding-inline:7px}
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important;animation:none!important}
+}
+
+/* Motion bench. The optical source is the stage, never a CSS backdrop filter. */
+.motion-slider {grid-column:1/-1}
+aside .motion-slider {height:32px}
+#mic.gm-toggle {width:52px;min-height:30px}
+#mic.gm-toggle::before {inset:0}
+#demo-switch.gm-toggle {min-height:34px}
+#quality {position:absolute;inset:0 auto auto 0;width:1px;height:1px;min-height:1px;opacity:0;pointer-events:none;padding:0}
+#quality-button {min-width:106px;min-height:38px;justify-content:space-between;padding-inline:13px 10px;border-radius:14px;background:var(--raised)}
+#quality-button .icon {position:static}
+#quality-button[aria-expanded=true] .icon,#demo-menu[aria-expanded=true] .icon {transform:rotate(180deg)}
+#quality-list {display:grid;gap:2px;position:absolute;z-index:5;inset:auto 0 calc(100% + 9px) auto;padding:7px;background:var(--raised);border:1px solid var(--rim);border-radius:20px;box-shadow:0 7px 22px var(--shade)}
+#quality-list button {justify-content:start;padding:0 20px;min-width:138px;font-weight:450}
+#quality-list [aria-pressed=true] {color:var(--accent);background:var(--soft)}
+#quality-list [aria-pressed=true]::after {content:"";width:11px;height:6px;transform:rotate(-45deg);border-bottom:2px solid currentColor;border-left:2px solid currentColor;margin-left:auto}
+#motion-lab {inset:0;--breath:clamp(20px,7cqw,95px);--lens:clamp(50px,min(14cqw,19cqh),120px)}
+#motion-nav {display:flex;position:absolute;left:50%;top:24%;width:min(90cqw,536px);padding:5px;transform:translate(-50%,-50%);border-radius:28px}
+.scope {position:absolute;left:var(--breath);right:var(--breath);height:clamp(100px,40cqh,228px);top:56%;transform:translateY(-50%)}
+#plot {position:absolute;width:calc(100% - var(--lens)*.5);height:100%;overflow:visible}
+#plot path {vector-effect:non-scaling-stroke;stroke-width:2;fill:none;stroke:var(--accent)}
+#plot .baseline {stroke-width:1;stroke-dasharray:3 6;stroke:var(--ink);opacity:.43}
+#motion-lens {position:absolute;display:grid;place-items:center;right:0;top:50%;margin-top:calc(-.5 * var(--lens));width:var(--lens);height:var(--lens);border-radius:50%}
+#motion-lens .etch {width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.playback {position:absolute;display:flex;align-items:center;gap:18px;left:var(--inset);right:var(--inset);bottom:var(--inset)}
+#motion-readout {font:14px var(--mono);font-variant-numeric:tabular-nums}
+#motion-code {margin-left:auto;background:var(--fog)}
+#motion-play {min-width:138px}
+#motion-play:disabled {background:var(--plate)}
+@container(max-width:620px) {
+  #demo-nav button,#motion-nav button {flex-direction:column;gap:4px;padding:4px 6px;font-size:12px;font-weight:500;min-height:44px}
+  .wave-nav .icon {width:17px;height:17px}
+}
+@container(max-width:390px) {
+  #demo-nav button,#motion-nav button {font-size:11px;padding-inline:3px}
+  .playback {gap:10px}
+  .playback button {padding-inline:12px;gap:6px;font-size:13px}
+  #motion-play {min-width:112px}
+  #motion-readout {font-size:12px}
+}
+@container(max-width:315px) {
+  #demo-nav button,#motion-nav button {font-size:10px;padding-inline:2px}
+  #motion-code .icon {display:none}
+  #components {top:56%}
+  #demo-card svg {height:44px}
+  #demo-card {padding:10px}
+}
+@container(max-height:500px) {
+  #motion-nav {top:25%}
+  .scope {top:57%}
+  #motion-lab {--lens:clamp(42px,12cqw,60px)}
+}
+@container(max-height:385px) {
+  .scope {height:34cqh}
 }

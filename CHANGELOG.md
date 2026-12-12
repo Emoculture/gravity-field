@@ -22,6 +22,12 @@
 
 **Migration.** Keep an existing two-lens integration on `gravity-field/legacy/physics` and `gravity-field/legacy/renderer`, or replace its draw loop with `MaterialEngine` and attach each element. The new renderer consumes a shape array, not the old `a` and `b` pair.
 
+### 0.2 follow-up · Gravity Motion
+
+**RU.** Добавлен отдельный модуль анимации без WebGL: четыре формы сигнала, контроль частоты и амплитуды, вязкости и упругости. Движение можно применять к элементу или получать параметры каждого кадра. Новые привязки управляют индикатором вкладок, ползунками, тумблерами, меню, диалогами и переходами между раскладками. Оптика бегунков подключается отдельно. Добавлены редактор движения и [самостоятельный пример](examples/motion/index.html).
+
+**EN.** Standalone waveform motion runs without importing a renderer. Drive a DOM element or consume frame data, tune the spring in the new lab view and inspect lag in the standalone example. Added bindings for tabs, ranges, switches, menus, dialogs and layout transitions. The optical thumb adapter is optional.
+
 ## 0.1.0 · Magnetic glass
 
 Первая сцена с двумя линзами, пружинами, волнами и упрощённой отрисовкой без WebGL2. / Original two-lens playground with springs, ripples and a software fallback.

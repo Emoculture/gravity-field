@@ -11,6 +11,8 @@ export interface SurfaceOptions {
   rotation?: number;
   vertices?: Point[] | undefined;
   draggable?: boolean;
+  /** Keep move() offsets exact; useful when another oscillator owns position. */
+  direct?: boolean;
   onDetach?: () => void;
 }
 export interface EngineStats {

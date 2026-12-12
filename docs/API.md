@@ -8,6 +8,9 @@
 | Import | Use |
 | --- | --- |
 | `gravity-field` | Public exports for the current engine, presets, solver, renderer and component bindings. |
+| `gravity-field/motion` | Independent waveform driver, spring and controller. No GLSL imports. |
+| `gravity-field/motion-controls` + `gravity-field/motion-controls.css` | Spring bindings for tabs, sliders, toggles, layout, menus and dialogs. |
+| `gravity-field/motion-optics` | Optional optical overlay for motion controls; imports the renderer. |
 | `gravity-field/engine` | One `MaterialEngine` per shared surface. Creates its layers and schedules frames. |
 | `gravity-field/components` | Import just the binding functions you need. No renderer or CSS is imported by this module. |
 | `gravity-field/materials` | Preset data and pure interpolation helpers. |
@@ -96,6 +99,7 @@ function unmount() {
 | `vertices` | Ordered convex polygon, 3–12 pairs normalized to the element box, from [0,0] to [1,1]. Takes priority over the rounded rectangle. Use consistently ordered vertices for smooth morphs. No holes, self-intersections or arbitrary SVG paths. |
 | `rotation` | Radians about the center. |
 | `draggable` | Opt-in pointer capture and placement. Do not enable on native range controls or where it would block scrolling. |
+| `direct` | Opt in to exact `move()` positions when an external oscillator already owns position. Size and other body properties still use the material engine. |
 | `onDetach` | Optional cleanup when the surface is removed or the engine is destroyed. |
 
 All helpers in `gravity-field/components` take `(field, element, options?)` and return a disposer. They are bindings, **not replacements for HTML semantics**. The host owns focus, dialog state, values and ARIA. `button`, `card`, `switchControl`, `slider`, `menu`, `navigation`, `modal` and `container` set default radii of 24, 22, 22, 16, 18, 24, 26 and 16 px respectively. Switch, range, menu and modal bindings invalidate layout on change, input, toggle and close respectively when those events reach the bound element. For a native modal in the browser top layer, create a separate stage **inside** the dialog. For an open dropdown, attach its expanded panel as a separate surface; invalidate after changing visibility.
@@ -181,3 +185,107 @@ function draw(dt, time, backdrop) {
 `sync` receives the complete set of **target centers** on each layout change. Keep ids stable. Never feed an animated sample back as a new layout anchor. `step(dtSeconds, options)` accepts physics overrides plus `pointer` (hover point or null), `pressed` and `dragging` (id or null) and a bounding rectangle with top-left x/y. During drag, update the current target in `sync`. `kick(id,vx,vy)` uses CSS pixels per second. `world.active` indicates unsettled motion. Polygon coupling uses envelope approximations, not exact polygon collision tests.
 
 The low-level renderer draws a transparent overlay. The host must also paint the matching background behind the canvas. `render(frame)` returns false if no suitable context or dimensions are available. Wave items use `{ x, y, age, strength }` with age in seconds; pointer is `{x,y}` or null. Supply `onInvalidate` in the optional second constructor argument to schedule a repaint after context restoration. Resource counters in `renderer.stats` track this instance's allocations, not total browser GPU memory.
+
+## Gravity Motion / Движение отдельно от стекла
+
+[Standalone example](../examples/motion/index.html) · [Types](../lib/motion.d.ts)
+
+**RU.** Для движения без стекла импортируйте именно `gravity-field/motion`. Модуль зависит только от пружины из `physics.js`: не загружает шейдер, не создаёт canvas и не запрашивает микрофон. Оранжевая точка в примере показывает цель, зелёная — отстающую от неё пружину. Сравните синус и прямоугольный импульс при одинаковой вязкости.
+
+**EN.** The Motion subpath depends only on the scalar physics module. Use the specific subpath instead of the aggregate package entry if you want no renderer in the module graph.
+
+```js
+import { createMotion, sampleWave } from 'gravity-field/motion';
+
+const bob = createMotion(document.querySelector('#indicator'), {
+  waveform: 'sine', frequency: 0.6, amplitude: 18, axis: 'y',
+  viscosity: 0.55, elasticity: 0.65, quality: 'auto'
+});
+bob.set({ waveform: 'triangle' }); // Retains phase, position and velocity.
+bob.pause();
+bob.start();
+const peak = sampleWave('sine', 0.25); // 1
+// bob.destroy(); // On unmount
+```
+
+`createMotion(elementOrCallback, options?)` starts immediately unless `autoplay: false`. It returns a controller with a `settings` snapshot, `set(partial)`, `start()`, `pause()` and `destroy()`. A paused controller holds its last frame. An element target uses the individual CSS `translate` property, not the whole `transform`. Use an inner child if `MaterialEngine` already owns the same element's translation. Destroy releases the observers and restores the previous translation if still owned by Motion.
+
+| Setting | Range | Default |
+| --- | --- | --- |
+| `waveform` | `sine`, `saw`, `triangle`, `pulse` (50% duty) | `sine` |
+| `frequency` | 0.1–8 cycles per second | 1 |
+| `amplitude` | 0–100 CSS px of target excursion; the spring can overshoot | 24 |
+| `viscosity` / `elasticity` | 0–1 | 0.55 / 0.65 |
+| `axis` | `x` or `y` for an element | `y` |
+| `quality` | `auto`, `full`, `eco`, `static` | `auto` |
+
+`normalizeMotion(options)` returns bounded settings. `WAVES` and `sampleWave(name, cycle)` take cycles, not radians or elapsed time. The frame callback receives `{value, velocity, target, phase, time, dt, quality}`: position and target in CSS px, velocity in px/s, phase in [0,1), elapsed active time and step in seconds, and effective quality. Browser reduced motion forces a neutral static frame. Eco limits frame cadence; Auto can fall back to Eco. Element targets observe intersection. For a callback, call `pause()` if your own drawing area is hidden inside a still-visible document.
+
+### Control bindings / Интерактивные элементы
+
+For a bundler, import `gravity-field/motion-controls.css` once. For a static page, link `motion-controls.css` and import from `./lib/motion-controls.js`. No WebGL is required for these bindings.
+
+```html
+<div id="controls">
+  <nav aria-label="Wave">
+    <button type="button" data-motion-tab="sine" aria-pressed="true">Sine</button>
+    <button type="button" data-motion-tab="pulse" aria-pressed="false">Pulse</button>
+  </nav>
+  <label>Amplitude
+    <span class="motion-slider"><input type="range" min="0" max="100" value="18"></span>
+  </label>
+  <button type="button" role="switch" aria-label="Run" aria-checked="true"
+          style="width:48px;height:26px;border-radius:20px"></button>
+</div>
+```
+
+```js
+import 'gravity-field/motion-controls.css';
+import {
+  magneticTabs, elasticSlider, fluidToggle, setMotionQuality
+} from 'gravity-field/motion-controls';
+
+// Reuse the controller from the previous snippet.
+const controls = document.querySelector('#controls');
+const input = controls.querySelector('input');
+const toggle = controls.querySelector('[role=switch]');
+setMotionQuality(controls, 'auto');
+const tabs = magneticTabs(controls.querySelector('nav'), {
+  onChange: waveform => bob.set({ waveform })
+});
+const slider = elasticSlider(input);
+const enabled = fluidToggle(toggle);
+input.oninput = () => bob.set({ amplitude: input.valueAsNumber });
+toggle.onclick = () => {
+  const running = toggle.getAttribute('aria-checked') !== 'true';
+  toggle.setAttribute('aria-checked', String(running));
+  if (running) bob.start(); else bob.pause();
+};
+function disposeControls() {
+  input.oninput = toggle.onclick = null;
+  enabled.destroy();
+  slider.destroy();
+  tabs.destroy();
+  bob.destroy();
+}
+```
+
+- `magneticTabs(root, {onChange, quality}?)` expects unique `data-motion-tab` buttons. Click, arrow keys, Home and End select enabled buttons. `select(value, {notify: false})` changes state silently and returns false for a missing/disabled value. Use `aria-pressed` for a segmented control, or supply a complete `role="tablist"` with tabs, labels and associated panels. The host displays the selected content.
+- `elasticSlider(range, {onFrame}?)` preserves a native range and wraps it if no `.motion-slider` is present. Use `refresh()` after assigning `input.value` from code. `fluidToggle(button)` follows `aria-checked`; it does not install a second click handler. Both expose `thumb`, `refresh()` and `destroy()`.
+- `growingMenu(trigger, panel)` exposes `open()` and `close({ hide: true })`. Without `hide` the host is responsible for hiding the panel after exit. The host also owns `aria-expanded`, keyboard behavior and focus management.
+- `bloomDialog(dialog, trigger?)` uses native `showModal()` via `open(source?)`. `close(returnValue?)` returns focus to the source if possible. Escape follows the close path. Destroy the binding on teardown.
+- `animateLayout(root, selector)` measures descendants and animates the change between layouts. Call `refresh()` after reordering. `setMotionQuality(root, quality)` controls descendant bindings; `balanced` and `ultra` map to `full`. This does not change independent `createMotion` controllers.
+- Call `destroy()` on each binding before removing the associated DOM.
+
+### Optional thumb optics / Оптика ползунков
+
+```js
+import { bindMotionOptics } from 'gravity-field/motion-optics';
+
+// Call after elasticSlider and fluidToggle.
+const optics = bindMotionOptics({ root: controls });
+optics.refresh();
+// On teardown, call optics.destroy() before disposeControls().
+```
+
+This adapter **does** load the renderer. It discovers generated thumbs on mount, or accepts `controls: [{ control, thumb }]` explicitly. Pass `engine` for controls within an existing material stage. It samples the stage layers and reconstructs the rails into a small texture atlas rather than capturing the DOM. One shared renderer processes the group; each thumb has a small presentation canvas. Rebind if the set of controls changes. Without this optional adapter the bindings keep their native interaction and spring motion.
