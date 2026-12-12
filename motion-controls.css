@@ -1,16 +1,32 @@
-/* Hallmark Custom: tactile surfaces driven by native semantics and opt-in motion. */
+/* Hallmark Custom. Optical hosts are ordinary accessible controls, with
+   explicit surface paint for static, no-WebGL and forced-colour contexts. */
 :root {
-  --gm-ink-fallback:#f3efe8; --gm-accent-fallback:#e7ad89; --gm-panel-fallback:#262923;
-  --gm-rail-fallback:#464a43; --gm-seam-fallback:#ffffff43; --gm-depth-fallback:#0005;
-  --gm-clear-fallback:transparent; --gm-shine-fallback:#ffffff26; --gm-outline-fallback:#14151426;
+  --gm-ink-fallback:#f3efe8; --gm-accent-fallback:#e7ad89; --gm-panel-fallback:#343631;
+  --gm-rail-fallback:#484b46;  --gm-depth-fallback:#0003;
+  --gm-glint:#ffffff17;
+  --gm-edge:#fff4;
+  --gm-rim:#fff2;
+  --gm-crease:#0001;
+  --gm-soft:#fff1;
+  --gm-specular:#fff9;
+  --gm-contact:#0002;
+  --gm-lip:#fff6;
+  --gm-border:#8882;
+  --gm-porcelain:#f0efeb;
+  --gm-glint-white:white;
 }
 .gm-tabs {position:relative; isolation:isolate}
+.gm-indicator,.gm-thumb,.gm-fluid-thumb,.gm-track,.gm-fill,.gm-switch-rail {
+  box-sizing:border-box;pointer-events:none;position:absolute;display:block;
+  border-radius:999px;
+}
 .gm-indicator {
-  display:block;position:absolute;z-index:0;left:0;top:0;width:96px;height:36px;border-radius:20px;
-  pointer-events:none;transform-origin:top left;
-  background:linear-gradient(160deg,var(--gm-shine-fallback),var(--gm-clear-fallback)),var(--gm-panel,var(--raised,var(--gm-panel-fallback)));
-  box-shadow:inset 0 1px 0 var(--gm-seam-fallback),0 4px 8px var(--gm-depth-fallback);
-  border:1px solid var(--gm-outline-fallback);
+  z-index:0;top:0;
+  /* The viewport can shrink before ResizeObserver delivers new targets. */
+  width:min(var(--gm-overflow,100%),var(--gm-width,0px));
+  left:clamp(0px,var(--gm-left,0px),var(--gm-overflow,100%) - var(--gm-width,0px));
+  background:linear-gradient(164deg,var(--gm-glint),transparent 58%),var(--gm-panel,var(--raised,var(--gm-panel-fallback)));
+  box-shadow:inset 0 1px 0 var(--gm-edge),inset 0 0 0 1px var(--gm-rim),0 2px 6px var(--gm-depth-fallback);
 }
 .gm-indicator[hidden]{display:none}
 .gm-tabs [data-motion-tab]{position:relative;z-index:1;isolation:isolate}
@@ -21,36 +37,62 @@
   outline:2px solid var(--gm-accent,var(--accent,var(--gm-accent-fallback)));outline-offset:3px;
 }
 .motion-slider{
-  display:block;position:relative;isolation:isolate;width:100%;height:28px;border-radius:18px;
+  --gm-knob-width:31px;--gm-knob-height:23px;--gm-rail-height:7px;
+  display:block;position:relative;isolation:isolate;width:100%;height:36px;border-radius:20px;
 }
 .js.motion-slider .gm-native-range{
-  position:absolute;inset:0!important;margin:0!important;width:100%!important;height:100%!important;
-  z-index:3;opacity:0;cursor:ew-resize;touch-action:pan-y;
+  position:absolute;box-sizing:border-box;inset:0!important;margin:0!important;padding:0;border:0;
+  width:100%!important;height:100%!important;appearance:none;
+  z-index:3;opacity:0;cursor:grab;touch-action:pan-y;
+}
+.js.motion-slider .gm-native-range:active{cursor:grabbing}
+.gm-native-range::-webkit-slider-thumb{
+  appearance:none;width:var(--gm-knob-width);height:var(--gm-knob-height);border:0;
+}
+.gm-native-range::-moz-range-thumb{
+  width:var(--gm-knob-width);height:var(--gm-knob-height);border:0;
 }
 .motion-slider[data-gm-disabled=true]{opacity:.56}
 .motion-slider .gm-native-range:disabled{cursor:not-allowed}
 .gm-track{
-  position:absolute;z-index:0;inset-inline:9px;top:50%;height:5px;border-radius:8px;
-  overflow:hidden;pointer-events:none;transform:translateY(-50%);
+  z-index:0;inset-inline:calc(var(--gm-knob-width) / 2);top:50%;height:var(--gm-rail-height);
+  overflow:hidden;transform:translateY(-50%);
   background:var(--gm-rail,var(--rail,var(--gm-rail-fallback)));
+  box-shadow:inset 0 1px 1px var(--gm-crease),0 1px var(--gm-soft);
 }
 .gm-fill{
-  position:absolute;inset:0;transform-origin:left center;transform:scaleX(var(--gm-fill,0));
-  border-radius:8px;background:var(--gm-accent,var(--accent,var(--gm-accent-fallback)));
+  inset:0;transform-origin:left center;transform:scaleX(var(--gm-fill,0));
+  background:var(--gm-accent,var(--accent,var(--gm-accent-fallback)));
 }
 .gm-thumb,.gm-fluid-thumb{
-  display:block;position:absolute;z-index:2;left:0;top:50%;width:18px;height:18px;pointer-events:none;
-  border-radius:50%;border:1px solid var(--gm-seam-fallback);
-  background:linear-gradient(155deg,var(--gm-shine-fallback),var(--gm-clear-fallback)),var(--gm-ink,var(--ink,var(--gm-ink-fallback)));
-  box-shadow:0 2px 6px var(--gm-depth-fallback);transform-origin:center;
+  z-index:2;top:50%;transform-origin:center;
+  background:linear-gradient(158deg,var(--gm-specular),var(--gm-soft) 64%),color-mix(in srgb,var(--gm-porcelain) calc(97% - var(--gm-pressure,0) * 68%), transparent);
+  box-shadow:0 2px 5px var(--gm-depth-fallback),0 1px 1px var(--gm-contact),inset 0 1px 0 var(--gm-glint-white),inset 0 -1px 1px var(--gm-lip);
 }
-.gm-toggle{position:relative;overflow:visible}
+.gm-thumb{
+  width:var(--gm-knob-width);height:var(--gm-knob-height);
+  inset-inline-start:calc((100% - var(--gm-knob-width)) * var(--gm-progress,0));
+}
+.gm-toggle{position:relative;isolation:isolate;overflow:visible}
 .gm-toggle>i,.gm-toggle>.toggle-thumb{visibility:hidden}
+.gm-switch-rail{
+  z-index:0;inset:0;
+  --off:var(--gm-rail,var(--rail,var(--gm-rail-fallback)));
+  --on:var(--gm-accent,var(--accent,var(--gm-accent-fallback)));
+  background:var(--off);
+  background:color-mix(in srgb,var(--on) var(--gm-on,0%),var(--off));
+  box-shadow:inset 0 1px 3px var(--gm-contact),inset 0 0 0 1px var(--gm-border),0 1px var(--gm-soft);
+}
 .gm-toggle .gm-fluid-thumb{left:3px;height:calc(100% - 6px);width:auto;aspect-ratio:1}
-.gm-toggle[aria-checked=true] .gm-fluid-thumb{
-  background:linear-gradient(145deg,var(--gm-shine-fallback),var(--gm-clear-fallback)),var(--gm-accent,var(--accent,var(--gm-accent-fallback)));
+.gm-toggle:disabled{cursor:not-allowed;color:var(--gm-rail,var(--gm-rail-fallback));background:transparent}
+.gm-toggle:disabled .gm-fluid-thumb,.gm-toggle:disabled .gm-switch-rail{
+  filter:grayscale(1);box-shadow:none;
+}
+@supports not (background:color-mix(in srgb,red,blue)) {
+  .gm-toggle[aria-checked=true] .gm-switch-rail{background:var(--on)}
 }
 @media (forced-colors:active){
-  .gm-indicator,.gm-track,.gm-thumb,.gm-fluid-thumb{border:1px solid ButtonText}
+  .gm-indicator,.gm-track,.gm-thumb,.gm-fluid-thumb,.gm-switch-rail{outline:1px solid ButtonText}
+  .gm-fill,.gm-toggle[aria-checked=true] .gm-switch-rail{forced-color-adjust:none;background:Highlight}
   .gm-tabs [aria-pressed=true],.gm-tabs [aria-selected=true]{outline:1px solid Highlight}
 }

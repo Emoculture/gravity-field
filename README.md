@@ -16,7 +16,7 @@ Version 0.2 replaces the two-lens constraint with a shared canvas for multiple U
 
 Нужны только анимации? Импортируйте `gravity-field/motion`. Этот модуль не загружает WebGL или GLSL. В разделе **Движение** выберите форму сигнала, задайте частоту и амплитуду, затем нажмите **Запустить**. В [отдельном примере](examples/motion/index.html) видно, как пружина догоняет цель.
 
-For motion without a renderer, import `gravity-field/motion`. The [standalone example](examples/motion/index.html) plots the target and spring response. For animated tabs, sliders, switches, layout and dialogs use `gravity-field/motion-controls` with its stylesheet. Thumb optics are a separate, optional adapter.
+For motion without a renderer, import `gravity-field/motion`. The [standalone example](examples/motion/index.html) plots the target and spring response. For animated tabs, sliders, switches, layout and dialogs use `gravity-field/motion-controls` with its stylesheet. Optics for the selected tab capsule, slider thumbs and switches are a separate, optional adapter; without it, motion and native semantics still work.
 
 ```js
 import { createMotion } from 'gravity-field/motion';

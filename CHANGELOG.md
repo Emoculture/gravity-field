@@ -31,3 +31,9 @@
 ## 0.1.0 · Magnetic glass
 
 Первая сцена с двумя линзами, пружинами, волнами и упрощённой отрисовкой без WebGL2. / Original two-lens playground with springs, ripples and a software fallback.
+
+### 0.2 follow-up · UI Refinement
+
+**RU.** Четыре формы волны объединены общей стеклянной дорожкой. Активная капсула перемещается на пружине, деформируется по инерции и преломляет фон. Бегунок ползунка увеличивается и становится прозрачнее при захвате, а заполнение дорожки остаётся под его центром. Обновлённые тумблеры используют тот же визуальный язык. Клавиатурное и сенсорное управление сохранены.
+
+**EN.** The four waveforms share one glass rail. A spring drives the refractive active capsule, with deformation following its motion. Range thumbs grow and become clearer while held; the fill stays aligned to the thumb center. Switches use the same material vocabulary. Keyboard and touch interaction are preserved.

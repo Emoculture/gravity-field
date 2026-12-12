@@ -66,3 +66,9 @@ The [browser harness](../tests/browser.mjs) intercepts a local test origin and s
 Additional package checks: the updated tarball exposed 12 importable ESM entries. Strict NodeNext TypeScript consumer and React TSX checks passed. The packed Motion example ran at 360 × 740 with pause/resume, four signals, frequency, viscosity and reduced motion. No npm publish.
 
 These are functional checks, not a new speed benchmark. In particular, the FPS table above predates the Motion extension. Motion screenshots and any fixed-step visual recording illustrate behavior, not a guaranteed frame rate.
+
+## 0.2 follow-up · Optical controls
+
+**RU.** В Chromium 158 со SwiftShader прошли три дополнительные проверки. При захвате мышью ширина бегунка менялась с 31 до 42,77 CSS-пикселя, после отпускания вернулась к 31,02. В эмуляции касания при ширине экрана 390 пикселей: 31 → 42,78 → 31,01. В обоих случаях ползунок переместился с 60% до 15%. На всех 12 проверенных позициях каждой перетяжки граница цветной полосы совпадала с центром бегунка с погрешностью менее 1,1 пикселя. Это эмуляция, а не тест физического телефона.
+
+**EN.** Run the three new [control probes](../tests/controls-probes.mjs) with `GF_TEST=controls npm run test:motion`. Desktop mouse movement covered 221.88 CSS px; the emulated 390 × 844 touch gesture covered 122.77 px. Native Home, End and Left followed the track, and End selected the last waveform. The probes read nonempty WebGL2-backed output pixels from the presentation canvases of the three navigators, the gallery switch and slider, and all four Motion sliders. The gallery tab's pixels changed on theme switch. Under reduced motion, the slider stayed operable without the elastic enlargement or visible optical canvas. These are geometry and output checks, not a physical refraction accuracy test. The video uses scripted browser pointer input, a pointer marker and fixed simulation steps. Its frame rate describes the encoding, not device performance.

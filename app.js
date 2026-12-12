@@ -39,7 +39,6 @@ const exportDialog = bloomDialog($('export-modal'),$('export'));
 // The engine already interpolates measured scene geometry. FLIP only the
 // surrounding controls so they don't distort viewport-space measurements.
 const viewportLayout = animateLayout(document.querySelector('main'),'aside, .readout');
-const opticsLayer = bindMotionOptics({root:document.querySelector('main'),engine});
 function read() {
   const [attraction, viscosity, elasticity, refraction] = parameters.map(k => $(k).valueAsNumber / 100);
   return { material, theme, quality:$('quality').value, physics:{attraction, viscosity, elasticity}, optics:{refraction} };
@@ -127,10 +126,10 @@ const chamberResize = new ResizeObserver(() => {
 chamberResize.observe(field);
 
 // The component gallery keeps native keyboard, form and dialog semantics.
-navigation(engine, $('demo-nav'), {group:2});
+navigation(engine, $('demo-nav'), {group:2,shape:'capsule'});
 card(engine, $('demo-card'), {group:3});
-switchControl(engine, $('demo-switch'), {group:4});
-slider(engine, $('demo-track'), {group:5});
+switchControl(engine, $('demo-switch'), {group:4,shape:'capsule'});
+slider(engine, $('demo-track'), {group:5,shape:'capsule'});
 button(engine, $('demo-menu'), {group:6});
 menu(engine, $('demo-options'), {group:6});
 button(engine, $('demo-open'), {group:7});
@@ -255,7 +254,7 @@ $('demo-close').onclick = () => demoDialog.close();
 $('demo-modal').onclose = () => {modalEngine?.destroy();modalEngine = null;};
 // Gravity Motion is consumed independently of WebGL. The chart plots the
 // unfiltered drive. Only the moving lens is a MaterialEngine attachment.
-navigation(engine,$('motion-nav'),{group:8});
+navigation(engine,$('motion-nav'),{group:8,shape:'capsule'});
 container(engine,$('motion-lens'),{shape:'circle',group:9,direct:true});
 const motionInputs = [...$('motion-editor').querySelectorAll('input')];
 let wave = 'sine', running = false, inViewport = true, lastPhase = 0;
@@ -347,6 +346,10 @@ const viewTabs = magneticTabs($('view-nav'),{onChange(view) {
   engine.invalidate();
   hint();
 }});
+
+// Discover all three indicators, including the header, after the controls
+// have mounted. One common optical pass samples the track below each lens.
+const opticsLayer = bindMotionOptics({root:document.body,engine});
 
 // Only local RMS values reach the simulation. Stop capture on hide or teardown.
 let audio = null, audioFrame = 0, request = 0;

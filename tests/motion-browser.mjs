@@ -1,4 +1,5 @@
 // Optional Playwright regression tests. Run from the checkout with npm run test:motion.
+import { desktopControls, touchControls, reducedControls } from './controls-probes.mjs';
 import { strict as assert } from 'node:assert';
 import { createRequire } from 'node:module';
 import { readFile, mkdir } from 'node:fs/promises';
@@ -204,16 +205,22 @@ async function tabs(page,nav) {
   await page.evaluate(()=>document.activeElement.blur());
   await page.waitForTimeout(500);
 }
+async function settled(page,selector) {
+  // A fixed timeout can observe a single CPU-rendered frame while another
+  // SwiftShader process is running. Wait for a paint and the spring to sleep.
+  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  await page.waitForFunction(sel=>document.querySelector(sel)?.dataset.gmMoving==='false',selector);
+}
 async function gallery(page) {
   await page.click('#show-components');
   await tabs(page,'#demo-nav');
   await capture(page,'motion-components');
   const range=page.locator('#demo-slider');
   await range.press('Home');
-  await page.waitForTimeout(600);
+  await settled(page,'#demo-track .gm-thumb');
   await track(page,'#demo-track .gm-thumb');
   await range.press('End');
-  await page.waitForTimeout(710);
+  await settled(page,'#demo-track .gm-thumb');
   const thumb=await stop(page);
   assert.equal(await range.inputValue(),'100');
   assert.ok(intermediate(thumb) && moved(thumb)>40,'range thumb must animate end-to-end');
@@ -221,7 +228,7 @@ async function gallery(page) {
   const initial=await toggle.getAttribute('aria-checked');
   await track(page,'#demo-switch .gm-fluid-thumb');
   await toggle.press('Space');
-  await page.waitForTimeout(600);
+  await settled(page,'#demo-switch .gm-fluid-thumb');
   const knob=await stop(page);
   assert.notEqual(await toggle.getAttribute('aria-checked'),initial);
   assert.ok(intermediate(knob) && moved(knob)>5,'switch travel: '+knob.map(r=>+r[0].toFixed(2)).join(', '));
@@ -345,5 +352,8 @@ try {
   await run('editor',editor);
   await run('reduced',reduced,{reduced:true});
   for(const width of [390,320]) await run('mobile-'+width,mobile,{width});
+  await run('controls-desktop',page=>desktopControls(page,capture));
+  await run('controls-touch',page=>touchControls(page,capture),{width:390});
+  await run('controls-reduced',reducedControls,{reduced:true});
   assert.deepEqual(failures,[]);
 } finally { await browser.close(); }

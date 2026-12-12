@@ -277,15 +277,15 @@ function disposeControls() {
 - `animateLayout(root, selector)` measures descendants and animates the change between layouts. Call `refresh()` after reordering. `setMotionQuality(root, quality)` controls descendant bindings; `balanced` and `ultra` map to `full`. This does not change independent `createMotion` controllers.
 - Call `destroy()` on each binding before removing the associated DOM.
 
-### Optional thumb optics / Оптика ползунков
+### Optional control optics / Оптика компонентов
 
 ```js
 import { bindMotionOptics } from 'gravity-field/motion-optics';
 
-// Call after elasticSlider and fluidToggle.
+// Call after magneticTabs, elasticSlider and fluidToggle.
 const optics = bindMotionOptics({ root: controls });
 optics.refresh();
 // On teardown, call optics.destroy() before disposeControls().
 ```
 
-This adapter **does** load the renderer. It discovers generated thumbs on mount, or accepts `controls: [{ control, thumb }]` explicitly. Pass `engine` for controls within an existing material stage. It samples the stage layers and reconstructs the rails into a small texture atlas rather than capturing the DOM. One shared renderer processes the group; each thumb has a small presentation canvas. Rebind if the set of controls changes. Without this optional adapter the bindings keep their native interaction and spring motion.
+This adapter **does** load the renderer. It discovers generated tab capsules and thumbs on mount, or accepts `controls: [{ control, thumb }]` explicitly. Pass `engine` for controls within an existing material stage. It samples the stage layers and reconstructs the rails into a small texture atlas rather than capturing the DOM. One shared renderer processes the group; each optical surface has a small presentation canvas. Rebind if the set of controls changes. Without this optional adapter the bindings keep their native interaction and spring motion.
