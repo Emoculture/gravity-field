@@ -1,0 +1,22 @@
+/* Gravity Field window baseline. The embedding app can override its tokens. */
+:root {
+  --gravity-window-fill:#232621;
+  --gravity-window-ink:#f4f1e8;
+  --gravity-window-edge:#ffffff47;
+  --gravity-window-coating:#1719138c;
+  --gravity-window-focus:#e7ad89;
+}
+:root[data-theme="light"] {
+  --gravity-window-fill:#f0ede3;
+  --gravity-window-ink:#242722;
+  --gravity-window-edge:#5246334f;
+  --gravity-window-coating:#fffaf0a0;
+  --gravity-window-focus:#a34524;
+}
+[data-gravity-window] {box-sizing:border-box;overflow:hidden;background:var(--gravity-window-fill);color:var(--gravity-window-ink);border:1px solid var(--gravity-window-edge);border-radius:22px}
+[data-gravity-window][data-gf-drawn] {background:var(--gravity-window-coating)}
+[data-gravity-window][hidden] {display:none!important}
+[data-gravity-title] {cursor:grab}
+[data-gravity-resize] {position:absolute;inset:auto 0 0 auto;inline-size:30px;block-size:30px;cursor:nwse-resize}
+[data-gravity-window-held] [data-gravity-title] {cursor:grabbing}
+[data-gravity-title]:focus-visible,[data-gravity-resize]:focus-visible {outline:2px solid var(--gravity-window-focus);outline-offset:-3px}

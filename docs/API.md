@@ -146,14 +146,16 @@ A changed image, video frame or canvas content requires a fresh revision. `inval
 
 | Requested | Max DPR | Target cadence | Visible surfaces |
 | --- | ---: | ---: | ---: |
-| `ultra` | 2 | 60 | 32 |
-| `balanced` | 1.35 | 60 | 28 |
+| `ultra` | 2 | display cadence | 32 |
+| `balanced` | 1.35 | display cadence | 28 |
 | `eco` | 0.8 | 30 | 16 |
 | `static` | 0.65 | on change | 16 |
 
 These are budgets, not measured FPS or minimum quality guarantees. Pixel caps can reduce the effective resolution. Auto starts at Balanced, drops to Eco under sustained slow frames and retries Balanced after recovery. Reduced motion forces Static, disabling drag physics and waves; provide keyboard controls or direct position setters where placement is essential. The Canvas 2D fallback draws simplified highlights, not the full GLSL fusion and dispersion.
 
 `field.stats` exposes `fps` (active samples, 0 at rest), `mode` / `renderer`, `quality`, `requestedQuality`, `visible`, `frames`, `active`, `omitted` and `rendererStats`. Renderer mode is `webgl2`, `canvas2d` or `static`. The root mirrors the mode and effective budget in `data-gf-renderer` and `data-gf-quality`. Over-budget controls retain their native DOM; use the `data-gf-drawn` attribute to apply transparent styles selectively. Inactive, hidden and offscreen stages do not need a continuous requestAnimationFrame loop. A shared active canvas still composites stationary neighbors.
+
+The library's JavaScript animation bindings share a demand-driven frame clock per Window (geometry before the stage renderer, optical overlays after it). Web Animations remain browser-managed. `field.invalidate(subtree)` can remeasure only an affected subtree; an argument-free call invalidates the whole stage. `frameMs` and `p95Ms` are submission intervals, `cpuMs` is measured engine-side work including calls into the graphics API, and `resolutionScale` is relative to that mode's resolution budget. The browser does not expose total system CPU load, dedicated GPU load or exact VRAM use through this API. When available `rendererStats.gpuMs` is the latest valid, asynchronous WebGL draw sample, not the end-to-end frame time.
 
 ## Use the solver or renderer alone
 

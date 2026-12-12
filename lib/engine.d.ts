@@ -17,6 +17,14 @@ export interface SurfaceOptions {
 }
 export interface EngineStats {
   fps: number;
+  /** Elapsed time since previous active submission; 0 when waking. */
+  frameMs?: number;
+  /** Rolling 95th percentile of up to 60 active intervals, in milliseconds. */
+  p95Ms?: number;
+  /** CPU-side wall time inside the engine, including submission, not GPU time. */
+  cpuMs?: number;
+  /** Auto's current linear scale relative to the balanced budget (manual: 1). */
+  resolutionScale?: number;
   mode: RendererMode;
   renderer: RendererMode;
   rendererStats: RendererStats | null;
@@ -56,8 +64,12 @@ export declare class MaterialEngine {
   update(id: string, options: Omit<SurfaceOptions, "id" | "onDetach">): boolean;
   pulse(x: number, y: number, strength?: number): void;
   setAudioLevel(level: number): void;
+  /** 0 restores the current preset, 1 applies denser work optics and damping.
+   * Returns false for a missing/detached surface or non-finite value. */
+  setSurfaceActivity(elementOrId: string | HTMLElement, amount: number): boolean;
   setBackdrop(source?: CanvasImageSource | null, revision?: number): void;
-  invalidate(): void;
+  /** For isolated layout changes, remeasure only this subtree. Omit for reflow. */
+  invalidate(subtree?: Element): void;
   reset(): void;
   destroy(): void;
 }

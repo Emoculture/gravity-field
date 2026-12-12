@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 · Interactive Physics · Unreleased
+
+**RU**
+
+- [Интерактивный рабочий стол](desktop/index.html) с генератором импульсов, журналом и настройками. Окна можно передвигать и растягивать мышью, касанием или с клавиатуры.
+- Девять независимых компонентов: магнитная панель, переключатель, раскрывающееся меню, полоса прокрутки, карточки, уведомления, окна, контекстное меню и подсказки.
+- `MotionWorld` рассчитывает движение и изменение размеров без DOM и WebGL. Можно менять массу, притяжение, отталкивание, вязкость, упругость и инерцию. Для движения без колебаний есть `reducedMotion`.
+- [Пример со своей текстурой](examples/interactive/index.html) и [руководство](docs/INTERACTIVE.md), включая границы применения в WebView2.
+
+**EN**
+
+- A browser desktop with movable, resizable windows, a pulse generator, event log and live settings.
+- Nine independent bindings for a dock, switch, menu, scrollbar, cards, notifications, windows, context menu and tooltips.
+- Renderer-free `MotionWorld` with coupled springs, bounded motion, per-body mass, group isolation, impulses and reduced motion.
+- An explicit canvas-texture example and integration notes. Existing 0.2 entry points are still available.
+
 ## 0.2.0 · Material Engine
 
 **RU**
@@ -37,3 +53,15 @@
 **RU.** Четыре формы волны объединены общей стеклянной дорожкой. Активная капсула перемещается на пружине, деформируется по инерции и преломляет фон. Бегунок ползунка увеличивается и становится прозрачнее при захвате, а заполнение дорожки остаётся под его центром. Обновлённые тумблеры используют тот же визуальный язык. Клавиатурное и сенсорное управление сохранены.
 
 **EN.** The four waveforms share one glass rail. A spring drives the refractive active capsule, with deformation following its motion. Range thumbs grow and become clearer while held; the fill stays aligned to the thumb center. Switches use the same material vocabulary. Keyboard and touch interaction are preserved.
+
+### 0.3 preview · Gravity Idle
+
+**RU.** Генератор получил внутреннюю прокрутку и видимую нижнюю панель с «Повтором» и «Импульсом», в том числе в коротком горизонтальном окне. При вводе окно темнеет и уменьшает деформацию; через 30 секунд покоя оно за 2,5 секунды возвращает свойства выбранного материала. Таймеры независимы, время и плотность меняются в настройках.
+
+**EN.** The generator body scrolls independently while Repeat and Pulse stay inside the window. Each window has its own interaction deadline and a Gravity Motion transition into or out of the selected material's working state. The original Glass, Ferrofluid or Elastic Gel preset is never replaced. Idle delay and working density are adjustable.
+
+### 0.3 preview · Performance & Fluid Motion
+
+**RU.** Один JavaScript-кадр на окно браузера, без отдельного цикла в покое. Геометрия обновляется локально; оптика ограничивает работу областью стеклянных поверхностей. Balanced и Ultra больше не упираются в программный лимит 60 Гц. Диагностика показывает интервалы кадров, работу движка и доступные GPU-метрики. Реальные измерения и ограничения в [отчёте](docs/PERFORMANCE.md).
+
+**EN.** The stage, motion bindings and optical overlay share one demand-driven JavaScript frame queue. The renderer avoids unrelated geometry and glass-free pixels, and reports GPU timing only when supported. Balanced and Ultra follow the host display cadence without a hard 60 Hz cap. See the [benchmark report](docs/PERFORMANCE.md) for what was and was not verified.

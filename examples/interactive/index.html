@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Текстура и материал · Gravity Field</title>
+<link rel="stylesheet" href="../../motion-controls.css">
+<link rel="stylesheet" href="../../interactive-visuals.css">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 18px;
+    color: #faf4e9; background: #101210; font: 16px/1.5 system-ui, sans-serif }
+  main { width: min(100%, 560px); min-width: 0 }
+  h1 { font-size: clamp(26px, 6vw, 42px); letter-spacing: -.05em; margin: 8px 0 }
+  p { color: #b7b9af; font-size: 15px; margin: 0 0 24px }
+  small { font: 12px monospace; color: #d7edb5; letter-spacing: .1em }
+  #scene { position: relative; display: grid; justify-items: center; align-content: center;
+    gap: 28px; min-height: 320px; border-radius: 28px; overflow: hidden; border: 1px solid #ffffff24 }
+  #scene > :not(canvas) { position: relative; z-index: 3 }
+  button { font: 600 18px/1 system-ui; color: inherit; background: transparent; border: none; cursor: pointer }
+  button:focus-visible { outline: 2px solid #fcf8de; outline-offset: 3px }
+  #style { font: italic 36px/1 Georgia, serif; text-shadow: 0 1px 5px #000 }
+  #dock { display: flex; gap: 16px; padding: 0; background: none }
+  #dock button { width: 52px; height: 52px; border-radius: 18px; border: 1px solid #fff4 }
+  #dock [aria-pressed=true] { border-color: #ffe2af; color: #ffe2af }
+  #dock svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.6 }
+  .row { display: flex; gap: 14px; align-items: center; font-size: 14px }
+</style>
+<main>
+  <small>GRAVITY FIELD / 03</small>
+  <h1>Текстура и материал</h1>
+  <p>Выбери материал. Отключи полосы, чтобы сравнить свой фон со встроенным.</p>
+  <section id="scene" aria-label="Образцы материалов">
+    <output id="style" aria-live="polite">Glass</output>
+    <div id="dock" aria-label="Материал">
+      <button data-value="glass" aria-pressed="true" aria-label="Glass" data-gf-tooltip="Glass">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M7 12a5 5 0 0 1 5-5"/></svg>
+      </button>
+      <button data-value="ferrofluid" aria-pressed="false" aria-label="Ferrofluid" data-gf-tooltip="Ferrofluid">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 5 9l4 4 3-10 3 10 4-4 2 9Z"/></svg>
+      </button>
+      <button data-value="elastic-gel" aria-pressed="false" aria-label="Elastic Gel" data-gf-tooltip="Elastic Gel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-13 7 13 10 0s7 13 10 0M2 18c3-13 7 13 10 0s7 13 10 0"/></svg>
+      </button>
+    </div>
+    <div class="row"><span id="label">Полосы</span>
+      <button id="pattern" role="switch" aria-checked="true" aria-labelledby="label"></button>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { MaterialEngine } from '../../lib/engine.js';
+  import { createMagneticDock, createLiquidSwitch, createGravityTooltip } from '../../lib/interactive-visuals.js';
+  import { bindMotionOptics } from '../../lib/motion-optics.js';
+
+  const root = document.querySelector('#scene');
+  // Draw only the texture we own. No DOM capture or external image required.
+  const texture = document.createElement('canvas');
+  texture.width = 960;
+  texture.height = 640;
+  const brush = texture.getContext('2d');
+  const gradient = brush.createLinearGradient(0, 0, 960, 640);
+  gradient.addColorStop(0, '#9d5134');
+  gradient.addColorStop(.5, '#251e1a');
+  gradient.addColorStop(1, '#48634d');
+  brush.fillStyle = gradient;
+  brush.fillRect(0, 0, 960, 640);
+  brush.strokeStyle = '#fff4cf66';
+  brush.lineWidth = 2;
+  for (let x = -640; x < 1280; x += 22) {
+    brush.beginPath();
+    brush.moveTo(x, 0);
+    brush.bezierCurveTo(x + 340, 140, x - 100, 440, x + 240, 640);
+    brush.stroke();
+  }
+
+  const engine = new MaterialEngine({ root, backdrop: texture });
+  const dock = createMagneticDock(document.querySelector('#dock'), {
+    engine,
+    onSelect(id, button) {
+      engine.setMaterial(id);
+      document.querySelector('#style').value = button.getAttribute('aria-label');
+      engine.pulse(root.clientWidth / 2, root.clientHeight / 2);
+    }
+  });
+  const toggle = createLiquidSwitch(document.querySelector('#pattern'), {
+    engine,
+    onChange(checked) { engine.setBackdrop(checked ? texture : null); }
+  });
+  const hints = createGravityTooltip(root, { engine });
+  const caps = bindMotionOptics({ root, engine });
+
+  // In a routed app, call unmount() before removing the scene.
+  function unmount() {
+    caps.destroy();
+    hints.destroy();
+    toggle.destroy();
+    dock.destroy();
+    engine.destroy();
+  }
+  window.addEventListener('pagehide', event => { if (!event.persisted) unmount(); });
+</script>
+</html>

@@ -8,6 +8,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
 const assets = [
   'index.html', 'app.js', 'field.css', 'mark.svg', 'README.md',
+  'desktop/index.html', 'desktop/desktop.js', 'desktop/desktop.css',
   ...pkg.files
 ];
 for (const name of new Set(assets)) {
@@ -15,8 +16,10 @@ for (const name of new Set(assets)) {
   await mkdir(dirname(target), { recursive: true });
   await copyFile(join(root, name), target);
 }
-try {
-  await copyFile(join(root, 'docs/TEST-REPORT.md'), join(root, 'dist/docs/TEST-REPORT.md'));
-} catch (error) {
-  if (error.code !== 'ENOENT') throw error;
+for (const report of ['TEST-REPORT.md', 'TEST-03.md', 'TEST-IDLE.md', 'PERFORMANCE.md']) {
+  try {
+    await copyFile(join(root, 'docs', report), join(root, 'dist', 'docs', report));
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
 }

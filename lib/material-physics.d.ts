@@ -7,6 +7,8 @@ export interface PhysicsOptions {
 }
 export interface PhysicsShape extends Bounds {
   id: string;
+  /** 0 = base response (default), 1 = denser, damped work material. */
+  workActivity?: number;
   radius: number;
   rotation?: number;
   vertices?: Point[];

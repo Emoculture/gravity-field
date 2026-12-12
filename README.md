@@ -6,6 +6,18 @@
 
 [Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [Motion](examples/motion/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
 
+## 0.3.0 · Interactive Physics · в разработке / preview
+
+[Онлайн-рабочий стол / Live desktop (приватный)](https://gravity-field-lab.emoculture144.chatgpt.site/desktop/) · [Исходники демо / Desktop source](desktop/index.html) · [Интеграция и API / Guide](docs/INTERACTIVE.md) · [Минимальный пример / Example](examples/interactive/index.html) · [Проверки 0.3 / Verification](docs/TEST-03.md)
+
+Откройте **Настройки** в нижней панели, увеличьте массу и перетащите окно за заголовок. Сравните, как оно тормозит при разной вязкости. Затем выберите другую карточку материала и нажмите **Импульс**. Это браузерная сцена, а не доступ к окнам вашей ОС.
+
+Try nine standalone bindings on a simulated desktop: **Magnetic Dock**, **Liquid Switch**, **Morphing Menu**, **Elastic Scrollbar**, **Gravity Cards**, **Liquid Notifications**, **Gravity Windows**, **Liquid Context Menu** and **Gravity Tooltip**. The new `MotionWorld` solver also runs without a browser or renderer. This is a development branch, not an npm or GitHub release.
+
+**Gravity Idle:** окно темнеет при работе, а в покое плавно возвращает выбранный материал. Настройки таймера и плотности доступны на рабочем столе. Окно генератора прокручивается внутри, а «Повтор» и «Импульс» остаются в нижней панели. [Интеграция](docs/INTERACTIVE.md#gravity-idle) · [Проверки](docs/TEST-IDLE.md)
+
+На рабочем столе кнопка **Диагностика** показывает частоту подачи кадров, интервал и p95, работу движка на CPU и время GPU при наличии браузерного таймера. Это не общесистемные показатели. [Замеры до и после](docs/PERFORMANCE.md).
+
 ## 0.2.0 · Material Engine
 
 Вместо специальной сцены с двумя линзами теперь можно подключать элементы своей страницы к общему холсту. У **Glass** хорошо видна оптика, у **Ferrofluid** шире перемычка и сильнее притяжение, а **Elastic Gel** дольше колеблется после отпускания. Сменить материал можно во время движения.
@@ -34,6 +46,8 @@ const bob = createMotion(document.querySelector('#indicator'), {
 ```sh
 npm start
 # http://127.0.0.1:4173/
+# http://127.0.0.1:4173/desktop/
+# http://127.0.0.1:4173/examples/interactive/
 # http://127.0.0.1:4173/examples/vanilla/
 # http://127.0.0.1:4173/examples/motion/
 ```
@@ -49,7 +63,7 @@ On the Russian-language lab, open **Поле** (Field), choose Ferrofluid, then 
 Пакет локальный, не опубликован в npm. Из корня репозитория запустите `npm pack`, затем установите архив в своём проекте. / This package is local and unpublished. Run `npm pack` here, then install the tarball in the consuming app:
 
 ```sh
-npm install /path/to/gravity-field-0.2.0.tgz
+npm install /path/to/gravity-field-0.3.0.tgz
 ```
 
 ```html
@@ -94,6 +108,7 @@ npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 npm run test:browser
 npm run test:motion
+npm run test:desktop
 ```
 
 Проверки Node не измеряют скорость GPU. Показываемый FPS относится к отрисованным кадрам; в покое отрисовка останавливается. / Node tests do not benchmark the GPU. The lab reports rendered frames while active; at rest the loop sleeps.

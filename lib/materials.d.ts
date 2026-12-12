@@ -17,7 +17,12 @@ export interface Material extends Optics {
   viscosity: number;
   elasticity: number;
 }
-export interface QualityBudget { dpr: number; fps: number; maxShapes: number }
+export interface QualityBudget {
+  dpr: number;
+  /** 0 = uncapped on active frames. Static renders only on invalidation. */
+  fps: number;
+  maxShapes: number;
+}
 export declare const MATERIALS: Readonly<Record<MaterialId, Readonly<Material>>>;
 export declare const QUALITIES: Readonly<Record<RenderQuality, Readonly<QualityBudget>>>;
 export declare function materialAt(id?: MaterialId, overrides?: Partial<Omit<Material, 'label'>>): Material;

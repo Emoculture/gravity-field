@@ -3,6 +3,8 @@ import type { Bounds, Point } from './material-physics.js';
 export type RendererMode = 'webgl2' | 'canvas2d' | 'static';
 export interface RenderShape extends Bounds {
   radius: number;
+  /** 0 = unmodified preset (default), 1 = dense work optics. */
+  workActivity?: number;
   rotation?: number;
   group?: number;
   vertices?: Point[];
@@ -35,6 +37,18 @@ export interface RendererStats {
   waves: number;
   omitted: number;
   pixels: number;
+  /** Latest GL frame: non-overlapping draws, scissored pixels and primary
+   * SDF candidates. Excludes the conditional secondary shadow lookup. */
+  drawCalls: number;
+  shadedPixels: number;
+  fieldTests: number;
+  /** Cumulative polygon texture updates; independent of backdrop uploads. */
+  geometryUploads: number;
+  /** Last completed, non-disjoint elapsed-query result (GL draws only).
+   * Null if unavailable. No timer polling while the field is asleep. */
+  gpuMs: number | null;
+  gpuTimer: boolean;
+  gpuSamples: number;
 }
 export declare class MaterialRenderer {
   constructor(canvas: HTMLCanvasElement, options?: RendererOptions);

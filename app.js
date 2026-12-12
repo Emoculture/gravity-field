@@ -1,3 +1,4 @@
+import { requestFrame, cancelFrame } from './lib/frame-clock.js';
 import { createMotion, sampleWave, normalizeMotion } from './lib/motion.js';
 import { magneticTabs, elasticSlider, fluidToggle, growingMenu, bloomDialog, animateLayout, setMotionQuality } from './lib/motion-controls.js';
 import { bindMotionOptics } from './lib/motion-optics.js';
@@ -355,7 +356,7 @@ const opticsLayer = bindMotionOptics({root:document.body,engine});
 let audio = null, audioFrame = 0, request = 0;
 function audioStop(note = '') {
   request++;
-  cancelAnimationFrame(audioFrame);
+  cancelFrame(window,audioFrame);
   audio?.stream?.getTracks().forEach(t => t.stop());
   audio?.context?.close().catch(()=>{});
   audio = null;
@@ -389,7 +390,7 @@ $('mic').onclick = async () => {
       let energy = 0;
       for (const x of samples) energy += x*x;
       engine.setAudioLevel(Math.min(1,Math.sqrt(energy/samples.length)*6));
-      audioFrame=requestAnimationFrame(update);
+      audioFrame=requestFrame(window,update);
     };
     $('mic').setAttribute('aria-checked',true);
     $('mic-note').textContent = 'Уровень звука обрабатывается локально';

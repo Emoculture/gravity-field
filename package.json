@@ -1,48 +1,159 @@
 {
   "name": "gravity-field",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Magnetic UI materials for DOM elements. WebGL2 optics, spring physics, no runtime dependencies.",
   "license": "UNLICENSED",
-  "repository": { "type": "git", "url": "https://github.com/Emoculture/gravity-field.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Emoculture/gravity-field.git"
+  },
   "type": "module",
-  "sideEffects": ["./components.css", "./motion-controls.css"],
+  "sideEffects": [
+    "./components.css",
+    "./motion-controls.css",
+    "./interactive-windows.css",
+    "./interactive-visuals.css",
+    "./interactive-overlays.css"
+  ],
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "exports": {
-    ".": { "types": "./lib/index.d.ts", "import": "./lib/index.js" },
-    "./engine": { "types": "./lib/engine.d.ts", "import": "./lib/engine.js" },
-    "./physics": { "types": "./lib/material-physics.d.ts", "import": "./lib/material-physics.js" },
-    "./materials": { "types": "./lib/materials.d.ts", "import": "./lib/materials.js" },
-    "./renderer": { "types": "./lib/material-renderer.d.ts", "import": "./lib/material-renderer.js" },
-    "./components": { "types": "./lib/components.d.ts", "import": "./lib/components.js" },
-    "./motion": { "types": "./lib/motion.d.ts", "import": "./lib/motion.js" },
-    "./motion-controls": { "types": "./lib/motion-controls.d.ts", "import": "./lib/motion-controls.js" },
-    "./motion-optics": { "types": "./lib/motion-optics.d.ts", "import": "./lib/motion-optics.js" },
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./engine": {
+      "types": "./lib/engine.d.ts",
+      "import": "./lib/engine.js"
+    },
+    "./physics": {
+      "types": "./lib/material-physics.d.ts",
+      "import": "./lib/material-physics.js"
+    },
+    "./materials": {
+      "types": "./lib/materials.d.ts",
+      "import": "./lib/materials.js"
+    },
+    "./renderer": {
+      "types": "./lib/material-renderer.d.ts",
+      "import": "./lib/material-renderer.js"
+    },
+    "./components": {
+      "types": "./lib/components.d.ts",
+      "import": "./lib/components.js"
+    },
+    "./motion": {
+      "types": "./lib/motion.d.ts",
+      "import": "./lib/motion.js"
+    },
+    "./motion-controls": {
+      "types": "./lib/motion-controls.d.ts",
+      "import": "./lib/motion-controls.js"
+    },
+    "./motion-optics": {
+      "types": "./lib/motion-optics.d.ts",
+      "import": "./lib/motion-optics.js"
+    },
     "./motion-controls.css": "./motion-controls.css",
-    "./legacy/physics": { "types": "./lib/physics.d.ts", "import": "./lib/physics.js" },
-    "./legacy/renderer": { "types": "./lib/renderer.d.ts", "import": "./lib/renderer.js" },
-    "./shaders": { "types": "./lib/liquid-glass.d.ts", "import": "./lib/liquid-glass.js" },
+    "./legacy/physics": {
+      "types": "./lib/physics.d.ts",
+      "import": "./lib/physics.js"
+    },
+    "./legacy/renderer": {
+      "types": "./lib/renderer.d.ts",
+      "import": "./lib/renderer.js"
+    },
+    "./shaders": {
+      "types": "./lib/liquid-glass.d.ts",
+      "import": "./lib/liquid-glass.js"
+    },
     "./components.css": "./components.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./interactive-physics": {
+      "types": "./lib/interactive-physics.d.ts",
+      "import": "./lib/interactive-physics.js"
+    },
+    "./interactive-windows": {
+      "types": "./lib/interactive-windows.d.ts",
+      "import": "./lib/interactive-windows.js"
+    },
+    "./interactive-visuals": {
+      "types": "./lib/interactive-visuals.d.ts",
+      "import": "./lib/interactive-visuals.js"
+    },
+    "./interactive-overlays": {
+      "types": "./lib/interactive-overlays.d.ts",
+      "import": "./lib/interactive-overlays.js"
+    },
+    "./interactive-windows.css": "./interactive-windows.css",
+    "./interactive-visuals.css": "./interactive-visuals.css",
+    "./interactive-overlays.css": "./interactive-overlays.css",
+    "./gravity-idle": {
+      "types": "./lib/gravity-idle.d.ts",
+      "import": "./lib/gravity-idle.js"
+    }
   },
   "files": [
-    "lib/motion.d.ts", "lib/motion-controls.d.ts", "lib/motion-optics.d.ts",
-    "lib/motion.js", "lib/motion-controls.js", "lib/motion-optics.js",
-    "motion-controls.css", "examples/motion/index.html",
-    "lib/index.d.ts", "lib/engine.d.ts", "lib/components.d.ts", "lib/materials.d.ts",
-    "lib/material-physics.d.ts", "lib/material-renderer.d.ts", "lib/physics.d.ts",
-    "lib/renderer.d.ts", "lib/liquid-glass.d.ts",
-    "lib/index.js", "lib/engine.js", "lib/components.js", "lib/materials.js",
-    "lib/material-physics.js", "lib/material-renderer.js", "lib/material-renderer-shader.js", "lib/physics.js", "lib/renderer.js",
-    "lib/liquid-glass.js", "components.css", "docs/API.md", "examples/vanilla/index.html",
-    "examples/react/MaterialPanel.tsx", "third-party/BilalGursen-LiquidGlass-LICENSE.txt", "CHANGELOG.md"
+    "lib/motion.d.ts",
+    "lib/motion-controls.d.ts",
+    "lib/motion-optics.d.ts",
+    "lib/motion.js",
+    "lib/motion-controls.js",
+    "lib/motion-optics.js",
+    "motion-controls.css",
+    "examples/motion/index.html",
+    "lib/index.d.ts",
+    "lib/engine.d.ts",
+    "lib/components.d.ts",
+    "lib/materials.d.ts",
+    "lib/material-physics.d.ts",
+    "lib/material-renderer.d.ts",
+    "lib/physics.d.ts",
+    "lib/renderer.d.ts",
+    "lib/liquid-glass.d.ts",
+    "lib/index.js",
+    "lib/engine.js",
+    "lib/components.js",
+    "lib/materials.js",
+    "lib/material-physics.js",
+    "lib/material-renderer.js",
+    "lib/material-renderer-shader.js",
+    "lib/physics.js",
+    "lib/renderer.js",
+    "lib/liquid-glass.js",
+    "components.css",
+    "docs/API.md",
+    "examples/vanilla/index.html",
+    "examples/react/MaterialPanel.tsx",
+    "third-party/BilalGursen-LiquidGlass-LICENSE.txt",
+    "CHANGELOG.md",
+    "lib/interactive-physics.js",
+    "lib/interactive-physics.d.ts",
+    "lib/interactive-windows.js",
+    "lib/interactive-windows.d.ts",
+    "lib/interactive-visuals.js",
+    "lib/interactive-visuals.d.ts",
+    "lib/interactive-overlays.js",
+    "lib/interactive-overlays.d.ts",
+    "interactive-windows.css",
+    "interactive-visuals.css",
+    "interactive-overlays.css",
+    "docs/INTERACTIVE.md",
+    "examples/interactive/index.html",
+    "lib/gravity-idle.js",
+    "lib/gravity-idle.d.ts",
+    "lib/frame-clock.js",
+    "lib/frame-clock.d.ts"
   ],
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
     "test": "node --test",
     "test:motion": "node tests/motion-browser.mjs",
     "test:browser": "node tests/browser.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "test:desktop": "node tests/desktop-browser.mjs",
+    "test:idle": "node tests/idle-browser.mjs",
+    "test:perf": "node tests/perf-browser.mjs"
   }
 }
