@@ -1,3 +1,5 @@
+import type { OpticalPhysics } from './optical-physics.js';
+import type { GravityFusionOptions } from './gravity-fusion.js';
 import type { Material, Optics, MaterialId, Quality, RenderQuality, Theme } from './materials.js';
 import type { PhysicsOptions, Point } from './material-physics.js';
 import type { RendererMode, RendererStats } from './material-renderer.js';
@@ -42,7 +44,9 @@ export interface EngineOptions {
   material?: MaterialId;
   quality?: Quality;
   theme?: Theme;
-  physics?: PhysicsOptions;
+  physics?: PhysicsOptions & { mass?: number };
+  opticalPhysics?: OpticalPhysics;
+  fusion?: false | GravityFusionOptions;
   onStats?: (stats: EngineStats) => void;
 }
 export declare class MaterialEngine {
@@ -58,7 +62,11 @@ export declare class MaterialEngine {
   setMaterial(id: MaterialId): void;
   setQuality(id: Quality): void;
   setTheme(id: Theme): void;
-  setPhysics(options: PhysicsOptions): void;
+  setPhysics(options: PhysicsOptions & { mass?: number }): void;
+  setOpticalPhysics(options: OpticalPhysics): void;
+  setFusion(options: false | GravityFusionOptions): void;
+  setAudioFeatures(features: {amplitude:number;peak?:number;bass?:number;mid?:number;treble?:number} | null,
+    options?: {sensitivity?:number}): void;
   setOptics(options: Partial<Optics>): void;
   move(id: string, offset: Point): void;
   update(id: string, options: Omit<SurfaceOptions, "id" | "onDetach">): boolean;

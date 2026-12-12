@@ -1,14 +1,25 @@
 // The deployment is an allow-list, not a copy of the development workspace.
 // Keep the original shader source and its notice together on every distribution.
-import { copyFile, mkdir, readFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+async function listStudio(dir='studio') {
+  const files=[];
+  for(const entry of await readdir(join(root,dir),{withFileTypes:true})){
+    if(entry.name.startsWith('.') || /(?:^|[-.])test(?:s|[.-]|$)|(?:^|[-.])browser[.-]/i.test(entry.name))continue;
+    const path=join(dir,entry.name);
+    if(entry.isDirectory())files.push(...await listStudio(path));
+    else if(entry.isFile()&&/\.(?:html|css|js|svg|woff2|png|md)$/i.test(entry.name))files.push(path);
+  }
+  return files;
+}
 const assets = [
   'index.html', 'app.js', 'field.css', 'mark.svg', 'README.md',
   'desktop/index.html', 'desktop/desktop.js', 'desktop/desktop.css',
+  ...await listStudio(),
   ...pkg.files
 ];
 for (const name of new Set(assets)) {

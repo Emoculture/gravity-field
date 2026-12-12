@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Morph · Gravity Field</title>
+<style>
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · idea: contour animator · vibe: copper on charcoal · nav: segmented · signature: interruptible contour over caustic braid · states: active/quiet · axes: dark/grotesk-medium/warm · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: button label near chevron on narrow devices */
+  :root { --body:system-ui,sans-serif; --mono:ui-monospace,monospace; color-scheme: dark; --ink: #fff7eb; --dim: #c1bdb5; --copper: #ffb57d; --line: #ffffff29; --page: #131514; --paper: #202321; --accent: #a7e4dc }
+  * { box-sizing: border-box }
+  html, body { overflow-x: clip }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 18px; background: var(--page); color: var(--ink); font: 16px/1.45 var(--body) }
+  main { width: min(100%, 630px); min-width: 0 }
+  header, footer, nav { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+  h1 { overflow-wrap: break-word; min-width: 0; font-size: clamp(24px, 6vw, 36px); letter-spacing: -.05em; font-weight: 580; margin: 0 }
+  a { color: var(--copper); font-size: 15px; text-underline-offset: 4px }
+  p, footer { font-size: 14px; color: var(--dim) }
+  p { margin: 5px 0 18px }
+  nav { gap: 4px; padding: 4px; background: var(--paper); border-radius: 14px }
+  button { display: block; cursor: pointer; color: inherit; background: transparent; padding: 0; font: inherit; border: 0; touch-action: manipulation }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px }
+  nav button { flex: 1; border-radius: 11px; font-size: clamp(13px,3vw,15px); min-height: 42px; color: var(--dim) }
+  nav button:hover { color: var(--ink) }
+  nav [aria-pressed=true] { color: var(--copper); box-shadow: inset 0 0 0 1px var(--line); background: var(--page) }
+  #stage { margin: 12px 0; width: 100%; border-radius: 20px; overflow: hidden; border: 1px solid var(--line) }
+  svg { width: 100%; display: block; pointer-events: none; fill: var(--ink); font: 600 12px var(--body) }
+  svg .muted { fill: var(--dim); font-size: 10px; font-weight: 400 }
+  svg .detail { fill: var(--accent); font: 11px var(--mono) }
+  .content { opacity: 0; transition: opacity .12s ease }
+  .content.show { opacity: 1 }
+  footer { flex-wrap: wrap }
+  #action { color: var(--copper) }
+  @media (prefers-reduced-motion: reduce) { .content { transition: none } }
+</style>
+<main>
+  <header><h1>Gravity Morph</h1><a href="../../studio/">Студия</a></header>
+  <p>Нажми на сцену. Повторный клик развернёт движение, даже если форма ещё меняется.</p>
+  <noscript>Для интерактивного примера включи JavaScript.</noscript>
+  <nav aria-label="Образец">
+    <button data-pair="buttonMenu" aria-pressed="true">Меню</button>
+    <button data-pair="cardWindow" aria-pressed="false">Окно</button>
+    <button data-pair="notificationPanel" aria-pressed="false">Панель</button>
+    <button data-pair="free" aria-pressed="false">Контур</button>
+  </nav>
+  <button id="stage" aria-pressed="false" aria-label="Раскрыть форму">
+    <svg viewBox="0 0 320 220" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2="1" y2=".6">
+          <stop stop-color="#122925"/><stop offset=".48" stop-color="#255057"/><stop offset=".58" stop-color="#a86040"/><stop offset=".83" stop-color="#502622"/><stop offset="1" stop-color="#291917"/>
+        </linearGradient>
+        <linearGradient id="surface" x2=".6" y2="1">
+          <stop stop-color="#3d4344"/><stop offset=".5" stop-color="#182321"/><stop offset="1" stop-color="#1d1714"/>
+        </linearGradient>
+        <linearGradient id="rim" x2="1" y2=".8">
+          <stop stop-color="#dffff5"/><stop offset=".38" stop-color="#95b9ac"/><stop offset=".55" stop-color="#db9278"/><stop offset="1" stop-color="#ffdfae"/>
+        </linearGradient>
+        <clipPath id="crop"><use href="#contour"/></clipPath>
+        <g id="wave" fill="none" stroke="#aff7e7" stroke-width="1.5" stroke-linecap="round">
+          <path d="M0 26 Q20 -16 35 20 T62 26 T92 22 T114 24"/>
+        </g>
+      </defs>
+      <rect width="320" height="220" fill="url(#sky)"/>
+      <g id="lines" fill="none" stroke="#ffe2c1" opacity=".58" stroke-width=".45"/>
+      <path id="contour" d="M118 84H202A26 26 0 0 1 202 136H118A26 26 0 0 1 118 84Z" fill="url(#surface)" fill-opacity=".92" stroke="url(#rim)" stroke-width="1.1" stroke-linejoin="round"/>
+      <g clip-path="url(#crop)">
+        <g class="content show" id="buttonMenu0">
+          <text x="109" y="114">Инструменты</text>
+          <path d="M205 108l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.5"/>
+        </g>
+        <g class="content" id="buttonMenu1">
+          <text x="60" y="45" class="muted">Инструменты</text>
+          <path d="M60 59h200M60 107h200M60 154h200" stroke="#fff" opacity=".14"/>
+          <path d="M65 83h16m-8-8v16m-6-14 12 12m0-12-12 12M65 131q8-11 16 0M65 136q8-11 16 0M65 180l8-8 8 8-8 8Z" fill="none" stroke="#ffb57d" stroke-width="1.6"/>
+          <text x="98" y="87">Свет</text><text x="98" y="135">Волны</text><text x="98" y="183">Преломление</text>
+          <g class="detail" text-anchor="end"><text x="255" y="87">01</text><text x="255" y="135">02</text><text x="255" y="183">03</text></g>
+        </g>
+        <g class="content" id="cardWindow0">
+          <text x="42" y="97">Резонанс</text><use href="#wave" x="41" y="112"/>
+        </g>
+        <g class="content" id="cardWindow1">
+          <text x="30" y="38">Резонанс</text><text x="292" y="38" class="detail" text-anchor="end">3,2 Гц</text>
+          <path d="M30 64h260M30 110h260M30 155h260" opacity=".2" stroke="#fff"/>
+          <use href="#wave" transform="translate(30 69) scale(2.26 1.94)"/>
+          <text x="30" y="190" class="muted">Осциллограмма</text><text x="292" y="190" text-anchor="end" class="muted">1 секунда</text>
+        </g>
+        <g class="content" id="notificationPanel0">
+          <circle cx="87" cy="45" r="4" fill="#ffb57d"/><text x="100" y="49">Материал сохранён</text>
+          <text x="286" y="49" text-anchor="end" class="muted">сейчас</text>
+        </g>
+        <g class="content" id="notificationPanel1">
+          <text x="40" y="43">Уведомления</text>
+          <path d="M41 69v109" stroke="#ffb57d" opacity=".5"/>
+          <g fill="#ffb57d"><circle cx="41" cy="74" r="3.5"/><circle cx="41" cy="122" r="3.5"/><circle cx="41" cy="170" r="3.5"/></g>
+          <text x="56" y="78">Материал сохранён</text><text x="56" y="126">Новый источник света</text><text x="56" y="174">Проект открыт</text>
+          <g class="muted" text-anchor="end"><text x="282" y="78">сейчас</text><text x="282" y="126">1 мин</text><text x="282" y="174">3 мин</text></g>
+        </g>
+        <g class="content" id="free0"><text x="160" y="114" text-anchor="middle" class="detail">12</text></g>
+        <g class="content" id="free1"><text x="160" y="114" text-anchor="middle" class="detail">72</text></g>
+      </g>
+      <g id="nodes" fill="#fff7eb"/>
+    </svg>
+  </button>
+  <footer><span id="pair"></span><span id="action"></span></footer>
+</main>
+<script type="module">
+  import { createMorph, MORPH_PAIRS } from '../../lib/gravity-morph.js';
+  const $=s=>document.querySelector(s), ns='http://www.w3.org/2000/svg';
+  function add(parent,name,attributes) {
+    const element=document.createElementNS(ns,name);
+    for(const key in attributes)element.setAttribute(key,attributes[key]);
+    parent.append(element);
+    return element;
+  }
+  for(let i=0;i<60;i++) add($('#lines'),'path',{d:`M${-230+i*6} 230C${100+i*2} 245 ${75+i*3} -20 ${185+i*6} -10`});
+  const markers=Array.from({length:24},()=>add($('#nodes'),'circle',{r:1.55}));
+  const polar=(count,radius)=>Array.from({length:count},(_,i)=>{
+    const a=2*Math.PI*i/count, r=radius(a,i);
+    return [160+1.15*r*Math.cos(a),110+r*Math.sin(a)];
+  });
+  const pairs={...MORPH_PAIRS,free:[polar(12,(_,i)=>i%2?40:92),polar(72,t=>80+15*Math.cos(t*3))]};
+  const labels={buttonMenu:'Кнопка → меню',cardWindow:'Карточка → окно',notificationPanel:'Уведомление → панель',free:'Звезда → лепестки'};
+  const stage=$('#stage'), nodes=$('#nodes');
+  let key='buttonMenu', open=false, shown=null;
+  function paint({points,bounds,active}) {
+    stage.dataset.moving=String(active);
+    if(key==='free') markers.forEach((dot,i)=>{
+      dot.setAttribute('cx',points[i*4][0]);dot.setAttribute('cy',points[i*4][1]);
+    });
+    const target=pairs[key][+open];
+    const visible=!active || (key!=='free' &&
+      Math.abs(bounds.height-target.height)<12 && Math.abs(bounds.x-target.x)<12);
+    if(visible && !shown) {
+      shown=$('#'+key+(+open));shown.classList.add('show');
+    }
+  }
+  const morph=createMorph($('#contour'),pairs[key][0],{samples:96, onFrame:paint});
+  function display() {
+    $('#pair').textContent=labels[key];
+    $('#action').textContent=open?'Обратно':'Преобразовать';
+    stage.setAttribute('aria-pressed',String(open));
+    stage.setAttribute('aria-label',labels[key]);
+    nodes.style.display=key==='free'?'':'none';
+  }
+  function change() {
+    shown?.classList.remove('show'); shown=null;
+    display();
+    morph.to(pairs[key][+open]);
+  }
+  display();
+  for(const button of document.querySelectorAll('nav button')) button.onclick=()=>{
+    if(key===button.dataset.pair)return;
+    $('nav [aria-pressed=true]').setAttribute('aria-pressed','false');
+    key=button.dataset.pair;open=false;
+    button.setAttribute('aria-pressed','true');change();
+  };
+  stage.onclick=()=>{open=!open;change();};
+  window.addEventListener('pagehide',e=>{if(!e.persisted)morph.destroy();});
+</script>
+</html>

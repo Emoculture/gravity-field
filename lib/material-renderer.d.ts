@@ -1,5 +1,6 @@
-import type { Optics, RenderQuality, Theme } from './materials.js';
+import type { MaterialId, Optics, RenderQuality, Theme } from './materials.js';
 import type { Bounds, Point } from './material-physics.js';
+import type { OpticalPhysics } from './optical-physics.js';
 export type RendererMode = 'webgl2' | 'canvas2d' | 'static';
 export interface RenderShape extends Bounds {
   radius: number;
@@ -19,6 +20,8 @@ export interface Frame {
   backdrop?: CanvasImageSource | null;
   backdropRevision?: number;
   material: Optics;
+  materialId?: MaterialId;
+  opticalPhysics?: OpticalPhysics;
   pointer?: { x: number; y: number } | null;
   waves?: { x: number; y: number; age: number; strength: number }[];
   time: number;

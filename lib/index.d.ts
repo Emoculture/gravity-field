@@ -11,3 +11,7 @@ export * from './interactive-windows.js';
 export * from './interactive-visuals.js';
 export * from './interactive-overlays.js';
 export * from './gravity-idle.js';
+export * from './gravity-fusion.js';
+export * from './optical-physics.js';
+export * from './gravity-morph.js';
+export * from './gravity-audio.js';
