@@ -6,3 +6,7 @@ export * from './components.js';
 export * from './motion.js';
 export * from './motion-controls.js';
 export * from './motion-optics.js';
+export * from './interactive-physics.js';
+export * from './interactive-windows.js';
+export * from './interactive-visuals.js';
+export * from './interactive-overlays.js';

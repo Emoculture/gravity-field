@@ -1,0 +1,81 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · idea: magnetic workstation · vibe: copper on graphite · nav: dock · signature: shared droplet overlays · states: active/quiet · axes: dark/grotesk-heavy/warm · v2.0.0 */
+/* Overlay coatings remain readable even when the shared renderer sleeps. */
+:root {
+  --gf-overlay-base:#282b27; --gf-overlay-glass:#20241ee6; --gf-overlay-ink:#fff9ed;
+  --gf-overlay-rail:#aeb8a75c; --gf-overlay-line:#ffffff3d; --gf-overlay-shadow:#02050438;
+  --gf-overlay-accent:#ffba8d; --gf-overlay-hover:#fff2da16;
+}
+:root[data-theme="light"], [data-theme="light"] {
+  --gf-overlay-base:#f5f3ed; --gf-overlay-glass:#fffaf0ea; --gf-overlay-ink:#222620;
+  --gf-overlay-rail:#7468544f; --gf-overlay-line:#66533652; --gf-overlay-shadow:#39291a23;
+  --gf-overlay-accent:#914315; --gf-overlay-hover:#60442216;
+}
+.gf-popover,.gf-notice {
+  box-sizing:border-box; color:var(--gf-overlay-ink); background:var(--gf-overlay-base);
+  border:none; box-shadow:inset 0 0 0 1px var(--gf-overlay-line),0 12px 30px var(--gf-overlay-shadow);
+  overflow-wrap:anywhere; font-size:14px; line-height:1.38;
+}
+.gf-popover[data-gf-drawn],.gf-notice[data-gf-drawn] {background:var(--gf-overlay-glass)}
+.gf-popover {
+  position:absolute; z-index:2000; inset:auto; display:grid; gap:4px; width:220px;
+  padding:8px; border-radius:20px; overflow:auto; overscroll-behavior:contain;
+}
+.gf-popover[hidden] {display:none!important}
+.gf-popover[data-gf-opening] {overflow:hidden;pointer-events:none}
+.gf-popover[data-gf-opening]>* {opacity:0}
+.gf-popover button,.gf-notice button {
+  display:flex; align-items:center; gap:8px; justify-content:flex-start;
+  box-sizing:border-box; font:inherit; border:0; border-radius:13px;
+  color:inherit; background:transparent; min-height:40px; padding:8px 12px;
+  text-align:start; cursor:pointer;
+}
+.gf-popover button:disabled,.gf-popover button[aria-disabled=true] {color:color-mix(in srgb,var(--gf-overlay-ink) 55%,transparent);cursor:not-allowed}
+.gf-popover button:focus-visible,.gf-notice button:focus-visible,.gf-scroll-rail:focus-visible {
+  outline:2px solid var(--gf-overlay-accent); outline-offset:-2px;
+}
+.gf-popover button:hover,.gf-notice button:hover,.gf-popover button:focus-visible {
+  background:var(--gf-overlay-hover);
+}
+.gf-popover button:enabled:not([aria-disabled=true]):active,.gf-notice button:active {
+  background:var(--gf-overlay-accent);color:var(--gf-overlay-base);
+}
+.gf-notices {
+  position:absolute; top:var(--gf-notice-top,78px); right:var(--gf-notice-right,16px);
+  display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+  width:min(340px,calc(100% - 32px)); z-index:1800; pointer-events:none;
+}
+.gf-notice {
+  width:100%; min-width:0; position:relative; border-radius:22px; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:12px 8px 12px 16px; pointer-events:auto; touch-action:pan-y;
+}
+.gf-notice button {flex:none; justify-content:center; padding:0; width:40px; border-radius:50%; font-size:22px}
+.gf-notice div {min-width:0}
+.gf-notice strong,.gf-notice span {display:block}
+.gf-notice strong {color:var(--gf-overlay-accent);font-weight:620;margin-bottom:2px}
+.gf-notice.gf-droplet {width:38px;height:38px;padding:0;pointer-events:none}
+.gf-notice.gf-droplet>* {opacity:0}
+.gf-scroll-source {overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.gf-scroll-source::-webkit-scrollbar {display:none}
+.gf-scroll-rail {
+  position:relative; align-self:stretch; width:22px; min-height:0; border-radius:16px;
+  touch-action:none; cursor:grab; user-select:none;
+}
+.gf-scroll-rail::before {
+  content:""; position:absolute; inset:0 auto 0 50%; width:4px;
+  margin-left:-2px; border-radius:8px; background:var(--gf-overlay-rail);
+}
+.gf-scroll-rail[data-gf-held] {cursor:grabbing}
+.gf-scroll-rail[aria-disabled=true] {visibility:hidden; cursor:default}
+.gf-scroll-thumb {
+  position:absolute; top:0; width:8px; border-radius:20px;
+  background:var(--gf-overlay-accent); box-shadow:0 1px 5px var(--gf-overlay-shadow);
+}
+.gf-scroll-thumb[data-gf-drawn] {
+  background:color-mix(in srgb,var(--gf-overlay-accent) 76%,transparent);
+  box-shadow:inset 0 0 0 1px var(--gf-overlay-line),0 1px 5px var(--gf-overlay-shadow);
+}
+@media (forced-colors:active) {
+  .gf-scroll-thumb,.gf-scroll-thumb[data-gf-drawn] {forced-color-adjust:none;background:Highlight}
+  .gf-notice,.gf-popover {border:1px solid CanvasText}
+}

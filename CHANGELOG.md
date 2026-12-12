@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 · Interactive Physics · Unreleased
+
+**RU**
+
+- [Интерактивный рабочий стол](desktop/index.html) с генератором импульсов, журналом и настройками. Окна можно передвигать и растягивать мышью, касанием или с клавиатуры.
+- Девять независимых компонентов: магнитная панель, переключатель, раскрывающееся меню, полоса прокрутки, карточки, уведомления, окна, контекстное меню и подсказки.
+- `MotionWorld` рассчитывает движение и изменение размеров без DOM и WebGL. Можно менять массу, притяжение, отталкивание, вязкость, упругость и инерцию. Для движения без колебаний есть `reducedMotion`.
+- [Пример со своей текстурой](examples/interactive/index.html) и [руководство](docs/INTERACTIVE.md), включая границы применения в WebView2.
+
+**EN**
+
+- A browser desktop with movable, resizable windows, a pulse generator, event log and live settings.
+- Nine independent bindings for a dock, switch, menu, scrollbar, cards, notifications, windows, context menu and tooltips.
+- Renderer-free `MotionWorld` with coupled springs, bounded motion, per-body mass, group isolation, impulses and reduced motion.
+- An explicit canvas-texture example and integration notes. Existing 0.2 entry points are still available.
+
 ## 0.2.0 · Material Engine
 
 **RU**

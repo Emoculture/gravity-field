@@ -1,0 +1,78 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: custom · idea: magnetic optics bench · vibe: warm graphite · nav: inline · signature: sprung glass dock · states: live/sleep · axes: dark/grotesk-heavy/warm · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: tooltip contrast on variable backdrops */
+:root {
+  --gf-v-panel:#272a28; --gf-v-line:#8885; --gf-v-accent:#eab389;
+  --gf-v-ink:#fff4ea; --gf-v-glint:#ffffff2b;
+}
+/* Pair with motion-controls.css for the liquid switch. All layout defaults
+   stay low-specificity; override tokens or replace them per installation. */
+:where(.gf-magnetic-dock, .gf-gravity-cards, .gf-liquid-switch, .gf-gravity-tooltip) {
+  --gf-visual-fill: var(--gf-panel, var(--panel, var(--gf-v-panel)));
+  --gf-visual-line: var(--gf-line, var(--line, var(--gf-v-line)));
+  --gf-visual-accent: var(--gf-accent, var(--accent, var(--gf-v-accent)));
+  --gf-visual-ink: var(--gf-ink, var(--ink, var(--gf-v-ink)));
+  box-sizing: border-box;
+  color: var(--gf-visual-ink);
+  z-index: 3;
+}
+:where(.gf-magnetic-dock) {
+  position: relative; display:flex; align-items:center; justify-content:center;
+  gap:12px; padding:8px;
+}
+:where(.gf-magnetic-dock > button, .gf-gravity-cards [data-gf-card], .gf-gravity-tooltip) {
+  position: relative; box-sizing:border-box; border-radius:16px;
+  background:var(--gf-visual-fill); border:1px solid var(--gf-visual-line);
+  color:inherit;
+}
+:where(.gf-magnetic-dock > button) {
+  font:inherit; width:46px; height:46px; padding:0; cursor:pointer;
+  display:grid;place-items:center; touch-action:manipulation;
+}
+:where(.gf-magnetic-dock > button) > :is(img,svg,span,i) {
+  scale:var(--gf-magnification,1); transform-origin:center;
+  pointer-events:none;
+}
+:where(.gf-magnetic-dock > button[aria-pressed=true]) {color:var(--gf-visual-accent)}
+:where(.gf-magnetic-dock > button[aria-pressed=true])::after {
+  content:""; position:absolute; bottom:3px; left:calc(50% - 3px);
+  width:6px; height:2px; border-radius:2px; background:currentColor;
+}
+:where(.gf-liquid-switch) {
+  display:block; padding:0; width:64px; height:36px; border-radius:999px;
+  border:0; background:transparent; touch-action:pan-y; cursor:pointer;
+}
+.gf-liquid-switch .gm-switch-rail {opacity:.78}
+.gf-liquid-switch .gm-fluid-thumb {overflow:hidden}
+:where(.gf-gravity-cards) {
+  display:flex; gap:16px; justify-content:center; align-items:center;
+  min-height:180px; position:relative;
+}
+:where(.gf-gravity-cards [data-gf-card]) {
+  padding:16px; cursor:grab; user-select:none;
+}
+:where(.gf-gravity-cards [data-gf-card][data-gf-dragging]) {cursor:grabbing}
+:where(.gf-gravity-cards [data-gf-card])::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(ellipse at var(--gf-shine-x,50%) var(--gf-shine-y,-90%), var(--gf-v-glint),transparent 71%);
+}
+.gf-gravity-tooltip {
+  position:absolute; z-index:2147483640; max-width: min(32ch,calc(100% - 8px));
+  padding:8px 16px; border-radius:999px; overflow-wrap:anywhere; text-align:center;
+  color:var(--gf-visual-ink); font-size:.8rem; font-weight:550; line-height:1.3;
+}
+.gf-gravity-tooltip[hidden] {display:none!important}
+:where([data-gf-renderer=webgl2],[data-gf-renderer=canvas2d])
+  :where(.gf-magnetic-dock > button,.gf-gravity-cards [data-gf-card],.gf-gravity-tooltip)[data-gf-drawn] {
+  background:transparent; border-color:transparent;
+}
+:where(.gf-magnetic-dock > button,.gf-gravity-cards [data-gf-card],.gf-liquid-switch):focus-visible {
+  outline:2px solid var(--gf-visual-accent); outline-offset:3px;
+}
+:where(.gf-liquid-switch,.gf-magnetic-dock > button):active {border-color:var(--gf-visual-accent)}
+:where(.gf-liquid-switch,.gf-magnetic-dock > button):disabled {cursor:not-allowed;opacity:.6}
+@media (forced-colors:active) {
+  .gf-gravity-tooltip,.gf-magnetic-dock > button,.gf-gravity-cards [data-gf-card] {
+    background:Canvas!important; border:1px solid CanvasText!important; color:CanvasText;
+  }
+  .gf-magnetic-dock > button[aria-pressed=true] {outline:2px solid Highlight}
+}
