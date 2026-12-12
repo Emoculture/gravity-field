@@ -1,12 +1,12 @@
 import {tr} from './common.js';
-import {GRAVITY_FEATURES} from '../lib/gravity-entitlements.js';
+import {editionRows} from '../studio/editions.js';
 
 const html=`<section id="stage" style="height:280px;display:grid;place-items:center">
   <button style="background:none;color:white;border:0;padding:16px 36px">
     Pulse
   </button>
 </section>`;
-const module=`import { createGravity } from 'gravity-field/sdk';
+const module=`import { createGravity } from '@gravity-field/free/sdk';
 
 const root = document.querySelector('#stage');
 const field = createGravity({ root, quality: 'auto' });
@@ -16,7 +16,7 @@ const surface = field.attach(root.querySelector('button'), {
 surface.move(16, 0);
 
 // On unmount: field.destroy();`;
-const react=`import { useGravity, useGravitySurface } from 'gravity-field/sdk/react';
+const react=`import { useGravity, useGravitySurface } from '@gravity-field/free/sdk/react';
 
 export default function Sample() {
   const { rootRef, gravity } = useGravity({ quality: 'auto' });
@@ -30,13 +30,6 @@ export default function Sample() {
     </section>
   );
 }`;
-const features={
-  glass:tr('Стекло','Glass'),components:tr('Базовые компоненты','Core components'),motion:'Motion',idle:'Idle',ripple:'Ripple',sdk:'SDK',
-  themes:tr('Темы','Themes'),studio:tr('Базовая Studio','Basic Studio'),fusion:'Fusion',depth:'Depth',advancedLight:tr('Расширенное освещение','Advanced lighting'),
-  advancedMorph:'Advanced Morph',audio:'Audio',desktop:'Desktop',particles:'Particles',fullStudio:tr('Полная Studio','Full Studio'),
-  customMaterials:tr('Свои материалы','Custom materials'),advancedInspector:tr('Расширенный инспектор','Advanced inspector')
-};
-const plan=tier=>Object.entries(GRAVITY_FEATURES).filter(([,v])=>v===tier).map(([k])=>features[k]??k).join(', ')+'.';
 export const chapters=[
   {id:'start',title:tr('Быстрый старт','Quick Start'),name:'Gravity Field SDK',
     intro:tr('Подключите стекло к HTML-элементу. Перетащите линзу и посмотрите, как она преломляет линии на холсте.','Attach glass to an HTML element. Drag a lens to refract the lines on the canvas.'),
@@ -56,8 +49,8 @@ export const chapters=[
       ['p',tr('В HTML в корне проекта подключите ES-модуль через script type="module". Сохраните соседние каталоги sdk и lib.','From an HTML file at the project root, use a script with type="module". Keep the sdk and lib directories together.')],
       ['code','ESM',"import { createGravity } from './sdk/index.js';"],
       ['h',tr('В другом проекте','In another app')],
-      ['p',tr('Соберите локальный архив, затем укажите его фактический путь в проекте-потребителе. Публичная установка не требуется.','Pack the checkout and install the resulting file in your app. Replace the path with the actual archive name. No public install is needed.')],
-      ['code','Shell','npm pack\n# In your app:\nnpm install /path/to/gravity-field-0.5.0.tgz'],
+      ['p',tr('Соберите Free в отдельной папке и упакуйте именно её. Не используйте архив корня приватного репозитория как Free.','Build and pack Free into a separate directory. Do not use a tarball from the private repository root as the Free edition.')],
+      ['code','Shell','out="$(mktemp -d)"\nnpm run build:free -- "$out/free"\n(cd "$out/free" && npm pack --ignore-scripts)\n# Install the generated archive in your app.'],
       ['p',tr('React-адаптер использует React из вашего приложения. Для обычного JavaScript он не нужен.','The React adapter uses the host application’s React. Vanilla JavaScript needs no React installation.')]
     ]},
   {id:'api',title:tr('Справочник API','API Reference'),
@@ -150,9 +143,10 @@ build\GravityDesktop.exe`],
   {id:'plans',title:tr('Free и Pro','Free vs Pro'),
     intro:tr('Это предварительное разделение функций. На сайте нет платежей, покупки или выдачи лицензий.','This is a proposed feature split. The site does not take payments, sell or issue licenses.'),
     blocks:[
-      ['dl',[['Free',plan('free')],['Pro',plan('pro')]]],
+      ['dl',editionRows[tr('ru','en')].map(([label,free,pro])=>[label,'Free: '+free+' / Pro: '+pro])],
+      ['p',tr('Free подготовлена под MIT, в том числе для коммерческих приложений. Условия Pro пока черновые и не меняют права на ранее лицензированный код.','Free is prepared under MIT, including use in commercial apps. Pro terms are drafts and do not alter rights already granted.')],
       ['h',tr('Как устроен просмотр','How preview works')],
-      ['p',tr('Демонстрации показывают возможности библиотеки. Режим предпросмотра позволяет изучать Pro, но не подтверждает лицензию. В реальном приложении сервер должен независимо проверять доступ к защищённым операциям.','Demos showcase the library. Preview mode lets you explore Pro without granting a license. A real application must authorize protected operations independently on a trusted server.')],
+      ['p',tr('Демонстрации показывают возможности библиотеки. Режим предпросмотра позволяет изучать Pro, но не подтверждает лицензию. При наличии доверенного издателя приложение сможет проверить пакет офлайн. Локальный режим не заменяет авторизацию на сервере.','Demos showcase the library. Preview mode lets you explore Pro without granting a license. A configured trusted issuer enables offline verification. Local activation does not replace server authorization.')],
       ['link','../studio/',tr('Открыть Studio','Open Studio')]
     ]},
   {id:'playground',title:tr('Песочница','Playground'),name:tr('Интерактивная песочница','Interactive Playground'),play:true,

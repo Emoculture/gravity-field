@@ -1,0 +1,1 @@
+{"name":"@gravity-field/sdk-workspace","private":true,"type":"module","description":"Vanilla and React SDK manifest, shared by both staged editions","exports":{".":"./edition.mjs"}}

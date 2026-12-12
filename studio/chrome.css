@@ -145,3 +145,12 @@ main.studio-native[data-sides=reversed] {
   background:var(--chrome-overlay);color:var(--chrome-ink);border:1px solid var(--chrome-highlight);
   border-radius:12px;padding:8px 12px;font:13px var(--body);box-shadow:0 6px 20px var(--overlay);
 }
+
+/* Editions as a compact comparison ledger, not advertising cards. */
+#studio-tools-body .edition-panel {min-inline-size:0;display:grid;gap:12px}
+#studio-tools-body .edition-status {color:var(--chrome-ink);padding:12px;border-inline-start:2px solid var(--chrome-key);background:var(--chrome-glass);overflow-wrap:anywhere}
+#studio-tools-body .edition-panel table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;line-height:1.4}
+#studio-tools-body .edition-panel :is(th,td) {text-align:start;vertical-align:top;padding:8px 4px;border-bottom:1px solid var(--chrome-edge);overflow-wrap:anywhere}
+#studio-tools-body .edition-panel caption {font-weight:600;text-align:start;padding-block:0 8px}
+#studio-tools-body .edition-panel a:focus-visible {outline:2px solid var(--chrome-key);outline-offset:3px}
+#studio-tools-body .edition-panel .pane-row span {font-size:12px;color:var(--gray);flex-basis:100%}

@@ -71,7 +71,7 @@ function update(){
       :['  <button data-sample style="background:none;color:white;border:0;width:180px;height:'+(shape==='rect'?145:65)+'px">Pulse</button>']),
     '</div>'].join('\n');
   $('snippet').textContent=[
-    "import { createGravity } from 'gravity-field/sdk';","const root = document.querySelector('#field');",
+    "import { createGravity } from '@gravity-field/free/sdk';","const root = document.querySelector('#field');",
     'const settings = '+JSON.stringify(settings,null,2)+';', 'const field = createGravity({ root, ...settings });',
     "for (const el of root.querySelectorAll('[data-sample]')) {",'  field.attach(el, '+JSON.stringify(options)+');','}',
     '// On unmount: field.destroy();'].join('\n');

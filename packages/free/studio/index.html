@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravity Field · Free Studio</title>
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./motion-controls.css">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="index">GF / 06</span><strong>Gravity Field</strong>
+      <span class="stamp">Free Studio</span>
+      <button id="theme" type="button" aria-pressed="false">Светлая тема</button>
+    </header>
+    <div class="workspace">
+      <section id="stage" aria-label="Предпросмотр материала">
+        <p class="meta">Предпросмотр</p>
+        <article class="plate" id="sample" data-gravity-window="sample">
+          <span class="index">GF / F01</span><h1>Живое<br>стекло.</h1>
+          <p>Передвинь карточку или пусти волну.</p>
+        </article>
+      </section>
+      <aside aria-label="Настройки материала">
+        <p class="meta">Настройки поверхности</p><h2>Материал</h2>
+        <label for="refraction">Преломление <output id="value" for="refraction">0.72</output></label>
+        <input id="refraction" type="range" min="0" max="1.5" step="0.01" value=".72">
+        <label for="light">Свет <output id="light-value" for="light">1.00</output></label>
+        <input id="light" type="range" min="0" max="2" step="0.05" value="1">
+        <label for="render-quality">Качество</label>
+        <select id="render-quality"><option value="auto">Авто</option><option value="eco">Eco</option><option value="static">Статика</option></select>
+        <div class="actions">
+          <button type="button" id="ripple">Пустить волну</button>
+          <button type="button" id="shape" aria-pressed="false">Капсула</button>
+        </div>
+        <details><summary>JSON пресета</summary><pre id="preset"></pre></details>
+        <p id="status" role="status">Локальная сборка · запись и передача данных отключены</p>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>

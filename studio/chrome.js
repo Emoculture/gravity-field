@@ -11,13 +11,14 @@ import {measureDisplayCadence} from '../lib/gravity-telemetry.js';
 import {elasticSlider,magneticTabs,bloomDialog,setMotionQuality} from '../lib/motion-controls.js';
 import {bindMotionOptics} from '../lib/motion-optics.js';
 import {requestFrame,cancelFrame} from '../lib/frame-clock.js';
+import {mountLicensePanel} from './license-panel.js';
 
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(v,hi));
 const names={'polar':'Полярная','midnight':'Полночь','ember':'Янтарь','aurora':'Аврора'};
 const $=id=>document.getElementById(id);
 const themeKey=id=>typeof id==='string'&&Object.hasOwn(GRAVITY_THEMES,id);
 
-export function setupStudioChrome({preview,notify,initialTheme}) {
+export function setupStudioChrome({preview,notify,initialTheme,licenseVerifier=null}) {
   const shell=document.querySelector('main'), stage=$('stage'), root=document.documentElement;
   const header=shell.querySelector('header'),left=$('studio-library'),right=$('studio-properties'),panels=[left,right];
   const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d',{alpha:false});
@@ -25,7 +26,7 @@ export function setupStudioChrome({preview,notify,initialTheme}) {
   const media=matchMedia('(prefers-reduced-motion: reduce)'),forced=matchMedia('(forced-colors: active)');
   const disposers=[];
   const chrome=new MaterialEngine({root:shell,theme:root.dataset.theme,backdrop:canvas,quality:'eco'});
-  let currentMaterial='glass', plateFrame=0,dead=false,inspector=null,probe=null,layoutKey='';
+  let currentMaterial='glass', plateFrame=0,dead=false,inspector=null,licensePanel=null,probe=null,layoutKey='';
   chrome.canvas.className='chrome-glass';chrome.substrate.className='chrome-underlay';
   const themeManager=createGravityThemes(shell,{engine:chrome,theme:themeKey(initialTheme)?initialTheme:root.dataset.theme==='light'?'polar':'midnight'});
   const notifyStack=createLiquidNotifications(shell,{engine:chrome,duration:3200,limit:2,group:-1});
@@ -167,6 +168,7 @@ export function setupStudioChrome({preview,notify,initialTheme}) {
   function clearDialog(){
     probe?.abort();probe=null;
     inspector?.destroy();inspector=null;
+    licensePanel?.destroy();licensePanel=null;
     dialogBody.replaceChildren();
   }
   function openTools(name,run){
@@ -261,6 +263,11 @@ export function setupStudioChrome({preview,notify,initialTheme}) {
     if(value==='shell-theme')openTools('Материал редактора',editor);
     if(value==='telemetry')openTools('Диагностика кадров',telemetry);
     if(value==='inspector')openTools('Gravity Inspector',inspectorTool);
+    if(value==='license')openTools('Версии и лицензия',()=>{
+      licensePanel=mountLicensePanel(dialogBody,{verifier:licenseVerifier,onPreview:()=>{
+        entitlements.setPreview(true);refreshRig();bloom.close();notify('Предпросмотр Pro включён. Лицензия не активирована.');
+      }});
+    });
     if(value==='layouts')flip();
   }});
   const context=createLiquidContextMenu(stage,$('studio-context'),{engine:chrome,onSelect:value=>{

@@ -1,0 +1,1 @@
+{"name":"@gravity-field/free-workspace","private":true,"type":"module","description":"Source manifest and standalone Free Studio; build to produce the Free SDK package","exports":{".":"./edition.mjs"}}

@@ -1,0 +1,1 @@
+{"name":"@gravity-field/pro-workspace","private":true,"type":"module","description":"Extension manifest for a single shared renderer and Pro worker modules","exports":{".":"./edition.mjs"}}

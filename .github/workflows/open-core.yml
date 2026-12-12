@@ -1,0 +1,26 @@
+name: Open Core verification
+on:
+  push:
+    branches:
+      - feature/open-core-licensing-0.6
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm test
+      - run: npm run build
+      - name: Verify independent builds and clean export
+        shell: bash
+        run: |
+          scratch="$(mktemp -d)"
+          node scripts/open-core-build.mjs free "$scratch/free"
+          node scripts/open-core-build.mjs pro "$scratch/pro"
+          node scripts/open-core-export.mjs "$scratch/public"
