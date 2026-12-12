@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Inspect optical surfaces and hit bounds in an interactive Gravity Field developer harness."><title>Gravity Field 0.5: Inspector</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./inspector.css"><link rel="stylesheet" href="./lab.css">
+</head><body>
+<main>
+<header class="gfi-mast"><a href="../">Gravity Field</a><a href="../studio/">Gravity Studio</a></header>
+<h1>Inspect the field.</h1>
+<p class="gfi-intro">Compare the light with the part that actually responds to your finger.</p>
+<div class="gfi-workbench">
+<section aria-label="Interactive optics specimen" class="gfi-specimen">
+<div class="gfi-stage">
+<button class="gfi-lens gfi-lens-a" type="button" aria-label="Drag lens A">Lens A</button>
+<button class="gfi-lens gfi-lens-b" type="button" aria-label="Drag lens B">Lens B</button>
+</div>
+<p class="gfi-hint">Drag the lenses together to inspect a decorative bridge, not a clickable surface.</p>
+<div class="gfi-legend"><span>Optical geometry</span><span>Hit bounds</span></div>
+<div class="gfi-tactile">
+<label>Slider <input type="range" min="0" max="100" value="60"></label>
+<button type="button" role="switch" aria-checked="false" class="gfi-switch">Switch</button>
+<button type="button" class="gfi-press">Tap</button>
+<label class="gfi-allow"><input type="checkbox" class="gfi-enable" data-gravity-haptic="off"> Haptic feedback</label>
+<small class="gfi-status">Off by default. Not all devices support vibration.</small>
+</div>
+</section>
+<div class="gfi-host"></div>
+</div>
+<noscript><p>JavaScript enables the live optics and diagnostic meters.</p></noscript>
+</main><script type="module" src="./lab.js"></script>
+</body></html>

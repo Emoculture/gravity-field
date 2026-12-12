@@ -6,21 +6,21 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-async function listStudio(dir='studio') {
+async function listAssets(dir) {
   const files=[];
   for(const entry of await readdir(join(root,dir),{withFileTypes:true})){
     if(entry.name.startsWith('.') || /(?:^|[-.])test(?:s|[.-]|$)|(?:^|[-.])browser[.-]/i.test(entry.name))continue;
     const path=join(dir,entry.name);
-    if(entry.isDirectory())files.push(...await listStudio(path));
-    else if(entry.isFile()&&/\.(?:html|css|js|svg|woff2|png|md)$/i.test(entry.name))files.push(path);
+    if(entry.isDirectory())files.push(...await listAssets(path));
+    else if(entry.isFile()&&/\.(?:html|css|js|mjs|cjs|tsx?|cs|json|svg|woff2|png|md)$/i.test(entry.name))files.push(path);
   }
   return files;
 }
 const assets = [
   'index.html', 'app.js', 'field.css', 'mark.svg', 'README.md',
   'desktop/index.html', 'desktop/desktop.js', 'desktop/desktop.css',
-  ...await listStudio(),
-  ...pkg.files
+  ...(await Promise.all(['studio','portal','marketplace','developer'].map(listAssets))).flat(),
+  ...(await Promise.all(pkg.files.map(item=>item==='examples/sdk'?listAssets(item):[item]))).flat()
 ];
 for (const name of new Set(assets)) {
   const target = join(root, 'dist', name);

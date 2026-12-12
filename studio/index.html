@@ -7,6 +7,11 @@
   <title>Gravity Studio: редактор материалов</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="../motion-controls.css">
+  <link rel="stylesheet" href="../interactive-visuals.css">
+  <link rel="stylesheet" href="../interactive-overlays.css">
+  <link rel="stylesheet" href="../developer/inspector.css">
+  <link rel="stylesheet" href="chrome.css">
   <script type="module" src="studio.js"></script>
 </head>
 <body>
@@ -31,11 +36,16 @@
   </svg>
   <main>
     <header>
-      <h1><svg aria-hidden="true"><use href="#orbit"/></svg>Gravity Studio<small>0.4</small></h1>
+      <h1><svg aria-hidden="true"><use href="#orbit"/></svg>Gravity Studio<small>0.5</small></h1>
       <div class="history">
         <button id="undo" aria-label="Отменить" title="Отменить (Ctrl+Z)" disabled><svg><use href="#undo-icon"/></svg></button>
         <button id="redo" aria-label="Повторить" title="Повторить (Ctrl+Shift+Z)" disabled><svg><use href="#undo-icon"/></svg></button>
       </div>
+      <nav id="studio-tabs" aria-label="Разделы редактора">
+        <button type="button" data-motion-tab="work" aria-pressed="true" aria-controls="studio-workspace">Холст</button>
+        <button type="button" data-motion-tab="library" aria-pressed="false" aria-controls="studio-library">Материалы</button>
+        <button type="button" data-motion-tab="properties" aria-pressed="false" aria-controls="studio-properties">Свойства</button>
+      </nav>
       <div class="actions">
         <button id="theme" title="Светлая тема" aria-label="Светлая тема"><svg><use href="#sun"/></svg></button>
         <button id="import" title="Импорт JSON" aria-label="Импорт JSON"><svg><use href="#upload"/></svg><span>Импорт</span></button>
@@ -43,7 +53,7 @@
         <button id="export" class="primary"><svg aria-hidden="true"><use href="#download"/></svg>Экспорт</button>
       </div>
     </header>
-    <section class="library" aria-label="Библиотека">
+    <section class="library" id="studio-library" aria-label="Библиотека">
       <div class="panel-heading"><h2>Материалы</h2><button id="save" aria-label="Сохранить материал" title="Сохранить материал"><svg><use href="#add"/></svg></button></div>
       <div id="presets"></div>
       <div class="custom">
@@ -57,12 +67,13 @@
         <div id="lighting"></div>
         <label class="check"><input id="follow" type="checkbox">За курсором</label>
       </section>
-      <footer><a href="../desktop/">Рабочий стол</a><a href="../">Лаборатория</a></footer>
+      <footer><a href="../portal/">Документация</a><a href="../marketplace/">Каталог</a><a href="../desktop/">Рабочий стол</a></footer>
     </section>
-    <section class="workspace" aria-label="Предпросмотр">
+    <section class="workspace" id="studio-workspace" aria-label="Предпросмотр">
       <div class="info">
         <strong id="material">Glass</strong>
         <output id="stats" aria-live="off"></output>
+        <button id="studio-more" type="button" aria-haspopup="menu" aria-label="Инструменты редактора">Редактор</button>
         <select id="quality" aria-label="Качество">
           <option value="auto">Авто</option><option value="ultra">Ultra</option><option value="balanced">Balanced</option><option value="eco">Eco</option><option value="static">Static</option>
         </select>
@@ -88,7 +99,12 @@
           <button id="add-key" title="Добавить ключ" aria-label="Добавить ключ"><svg><use href="#add"/></svg>Ключ</button>
           <button id="remove-key" title="Удалить ключ" aria-label="Удалить ключ"><svg><use href="#close"/></svg></button>
         </div>
-        <div class="graph">
+        <div class="timeline-zoom" aria-label="Масштаб шкалы">
+          <button type="button" id="tl-minus" aria-label="Уменьшить масштаб">−</button>
+          <button type="button" id="tl-fit" aria-label="Показать всю шкалу">100%</button>
+          <button type="button" id="tl-plus" aria-label="Увеличить масштаб">+</button>
+        </div>
+        <div class="graph" id="tl-graph">
           <svg id="curve" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path class="area"/><path class="line"/></svg>
           <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция анимации">
           <div id="keys"></div>
@@ -96,7 +112,7 @@
         <label class="proximity">Сближение<input id="approach" type="range" min="0" max="100"><output id="distance"></output></label>
       </section>
     </section>
-    <aside aria-label="Свойства">
+    <aside id="studio-properties" aria-label="Свойства">
       <div class="panel-heading"><h2>Свойства</h2><button id="revert" title="Сбросить материал" aria-label="Сбросить материал"><svg><use href="#reset-icon"/></svg></button></div>
       <section class="inspector"><h3>Физика</h3><div id="physics"></div>
         <label class="check"><input id="fusion" type="checkbox">Слияние линз</label>
@@ -114,7 +130,22 @@
         <meter id="meter" min="0" max="1" value="0" aria-label="Уровень звука"></meter>
       </details>
     </aside>
+    <div id="studio-menu" class="studio-menu" hidden>
+      <button type="button" data-value="shell-theme">Материал редактора…</button>
+      <button type="button" data-value="telemetry">Измерить частоту…</button>
+      <button type="button" data-value="inspector">Gravity Inspector…</button>
+      <button type="button" data-value="layouts">Поменять панели местами</button>
+    </div>
+    <div id="studio-context" class="studio-menu" hidden>
+      <button type="button" data-value="wave">Пустить волну</button>
+      <button type="button" data-value="reset">Сбросить положение</button>
+    </div>
+    <div id="studio-notices"></div>
   </main>
+  <dialog id="studio-tools-dialog" aria-label="Инструменты редактора">
+    <div class="panel-heading"><h2 id="studio-tools-title">Редактор</h2><button id="studio-tools-close" type="button" aria-label="Закрыть">×</button></div>
+    <div id="studio-tools-body"></div>
+  </dialog>
   <dialog id="save-dialog" aria-labelledby="save-title">
     <form id="store"><div class="panel-heading"><h2 id="save-title">Сохранить в браузере</h2><button type="button" class="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
       <label>Название<input id="name" type="text" required maxlength="44" autocomplete="off"></label>

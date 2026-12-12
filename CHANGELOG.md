@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 · Developer Experience · Unreleased
+
+- **RU:** SDK и примеры для Vanilla JS/TS, React, Electron, Tauri и WebView2. Темы с независимым оформлением поверхностей; Inspector, опциональные частицы и тактильная отдача.
+- **EN:** adds the standalone SDK, host examples, scoped themes, Inspector, opt-in particles and haptics, and distinct RAF/engine/render diagnostics.
+- Studio uses its own optical panels, elastic sliders and magnetic controls. Themes for editor and preview are independent. RU/EN portal, local marketplace and a non-billing Free/Pro capability contract. Windows 11 probe has a cross-built x64 test executable; native run pending.
+- No changes to QuietMix. No npm publication, billing or GitHub release.
+
 ## 0.4.0 · Optical Physics · Unreleased
 
 - **RU:** добавлены Gravity Fusion, Depth, Light, Ripple, Morph и Audio. Эффекты можно включать отдельно. Прежние импорты и Gravity Idle сохранены. Gravity Studio редактирует оптику и физику в реальном времени. Нативный Gravity Desktop доступен как отдельный экспериментальный прототип; аудиодвижок QuietMix не изменялся.

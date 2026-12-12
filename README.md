@@ -6,6 +6,22 @@
 
 [Онлайн-лаборатория (приватная)](https://gravity-field-lab.emoculture144.chatgpt.site/) · [Тесты и производительность](docs/TEST-REPORT.md) · [API](docs/API.md) · [Vanilla JS](examples/vanilla/index.html) · [Motion](examples/motion/index.html) · [React / TSX](examples/react/MaterialPanel.tsx) · [Changelog](CHANGELOG.md)
 
+## 0.5.0 · Developer Experience · ветка разработки / development branch
+
+Gravity Studio теперь использует Gravity Field не только на холсте. Свой материал
+редактора применяется к панелям и инструментам независимо от линз. Панели можно
+поменять местами и настроить их ширину, шкалу — увеличить и прокрутить, ключевые
+кадры — двигать мышью, касанием или клавиатурой.
+
+The SDK can be imported without the demo. This branch adds scoped themes,
+Inspector, opt-in particles and haptics, and a local-only feature/marketplace
+prototype. The older pages and public imports remain compatible.
+
+- [Портал / bilingual developer portal](portal/index.html) · [SDK](docs/SDK.md)
+- [Studio](studio/index.html) · [Локальный каталог / local catalog](marketplace/index.html)
+- [Gravity Desktop: Windows test build](docs/DESKTOP-05.md) · [Приёмка / verification](docs/TEST-05.md)
+- [Third-party notices / лицензии](docs/LICENSES-05.md) · [Free & Pro](docs/TIERS.md)
+
 ## 0.4.0 · Optical Physics · ветка разработки / development branch
 
 Gravity Studio позволяет собрать собственный материал: меняйте слои стекла, освещение, натяжение перемычки, движение и отклик на звук, затем сохраните пресет или экспортируйте его. Внешний вид и физика настраиваются отдельно. Аудиоанализ по умолчанию выключен; старая лаборатория и браузерный рабочий стол остаются доступны.
@@ -57,6 +73,7 @@ npm start
 # http://127.0.0.1:4173/
 # http://127.0.0.1:4173/desktop/
 # http://127.0.0.1:4173/studio/
+# http://127.0.0.1:4173/portal/
 # http://127.0.0.1:4173/examples/interactive/
 # http://127.0.0.1:4173/examples/vanilla/
 # http://127.0.0.1:4173/examples/motion/
@@ -73,7 +90,7 @@ On the Russian-language lab, open **Поле** (Field), choose Ferrofluid, then 
 Пакет локальный, не опубликован в npm. Из корня репозитория запустите `npm pack`, затем установите архив в своём проекте. / This package is local and unpublished. Run `npm pack` here, then install the tarball in the consuming app:
 
 ```sh
-npm install /path/to/gravity-field-0.4.0.tgz
+npm install /path/to/gravity-field-0.5.0.tgz
 ```
 
 ```html

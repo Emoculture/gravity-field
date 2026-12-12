@@ -1,8 +1,11 @@
 import {MaterialEngine} from '../lib/engine.js';
 import {MATERIALS} from '../lib/materials.js';
 import {createGravityAudio} from '../lib/gravity-audio.js';
+import {Spring} from '../lib/motion.js';
 import {createMorph} from '../lib/gravity-morph.js';
 import {requestFrame,cancelFrame} from '../lib/frame-clock.js';
+import {setupStudioChrome} from './chrome.js';
+import {timelineViewport} from './timeline-viewport.js';
 import {paintPlate,swatch} from './plate.js';
 import {makePreset,readPreset,approach,scales,sections,configOf,generate} from './presets.js';
 
@@ -12,13 +15,16 @@ const stage=$('stage'),motion=matchMedia('(prefers-reduced-motion: reduce)');
 let preset=makePreset(), light=0, layer=0, cursor=0, frame=0, last=0;
 const storageKey='gravity.studio.04';
 const previous=[],next=[];
-let library=[],messageTimer;
+let library=[],messageTimer,chrome=null;
+const mounts=new AbortController();
+const appLife={signal:mounts.signal};
 const reduced=()=>motion.matches||$('quality').value==='static';
 const pressed=(button,value)=>button.setAttribute('aria-pressed',String(value));
 const label=(button,value)=>{button.title=value;button.setAttribute('aria-label',value)};
 const icon=(button,id)=>button.querySelector('use').setAttribute('href','#'+id);
 const num=value=>String(value).replace('.',',');
 function notify(text){
+  if(chrome){chrome.notify(text);return;}
   $('notice').textContent=text;$('notice').hidden=false;
   clearTimeout(messageTimer);messageTimer=setTimeout(()=>$('notice').hidden=true,3200);
 }
@@ -34,7 +40,7 @@ function highlight(id,index){[...$(id).children].forEach((el,i)=>pressed(el,i===
 const canvas=document.createElement('canvas');
 export const engine=new MaterialEngine({root:stage,theme:root.dataset.theme,backdrop:canvas,onStats:s=>{
   const mode=s.renderer==='webgl2'?'WebGL2':s.renderer==='canvas2d'?'Canvas':'Static';
-  const info=s.active&&s.fps>0?Math.round(s.fps)+' FPS':s.quality;
+  const info=s.active&&s.renderHz>0?Math.round(s.renderHz)+' кадров холста/с':s.quality;
   $('stats').textContent=mode+' / '+info;
   $('stats').title='Режим: '+s.quality+'; p95: '+num(Math.round(s.p95Ms||0))+' мс';
 }});
@@ -89,15 +95,15 @@ $('theme').onclick=()=>{
   root.dataset.theme=bright?'light':'dark';
   label($('theme'),bright?'Тёмная тема':'Светлая тема');
   icon($('theme'),bright?'moon':'sun');
-  engine.setTheme(root.dataset.theme);refreshPlate();swatches();
+  engine.setTheme(root.dataset.theme);chrome?.changeTheme(root.dataset.theme);refreshPlate();swatches();
 };
 function quality(){
-  stop();engine.setQuality($('quality').value);morph.set({reducedMotion:reduced()});
+  stop();engine.setQuality($('quality').value);chrome?.quality($('quality').value);morph.set({reducedMotion:reduced()});
   $('playback').disabled=reduced();$('ripple').disabled=reduced()||!preset.rippleEnabled;
   $('hint').textContent=reduced()?'Статичный режим. Перематывайте вручную.':'Перемещайте линзы мышью или стрелками';
 }
 $('quality').onchange=quality;
-motion.addEventListener('change',quality);
+motion.addEventListener('change',quality,appLife);
 function ripple(){
   const field=stage.getBoundingClientRect(),lens=$('lens').getBoundingClientRect();
   engine.pulse(lens.x-field.x+lens.width/2,lens.y-field.y+lens.height/2,1);
@@ -149,6 +155,7 @@ document.addEventListener('keydown',e=>{
 function slider(el,value){
   el.value=value;
   el.style.setProperty('--pct',(value-el.min)/(el.max-el.min)*100+'%');
+  chrome?.refreshRange(el);
 }
 function track(input,apply){
   let before;
@@ -214,19 +221,94 @@ function redraw(){
   $('material').textContent=preset.name;$('duration').value=preset.duration;
   engine.reset();graph();seek(cursor);
 }
-function graph(){
+const trackArea=$('tl-graph'), keysEl=$('keys');
+const view=timelineViewport(trackArea,({start,span,zoom})=>{
+  const seek=$('seek');
+  seek.min=Math.round(start);seek.max=Math.min(1000,Math.round(start+span));
+  seek.value=cursor;
+  $('tl-fit').textContent=Math.round(zoom*100)+'%';
+  $('tl-minus').disabled=zoom<1.005;$('tl-plus').disabled=zoom>5.995;
+  $('curve').setAttribute('viewBox',`${start*.6} 0 ${span*.6} 60`);
+  positionKeys();
+},{settle:reduced});
+const zoomAnchor=()=>Math.min(1,Math.max(0,(cursor-view.get().start)/view.get().span));
+$('tl-minus').onclick=()=>view.zoomBy(.8,zoomAnchor());
+$('tl-plus').onclick=()=>view.zoomBy(1.25,zoomAnchor());
+$('tl-fit').onclick=()=>view.reset();
+let keyDrag=null, suppressClick=false;
+function paintPath(){
   const path=[];
   for(let t=0;t<=1000;t+=5)path.push((t?'L':'M')+t*.6+' '+(55-approach(preset.keys,t)*.5));
   const graph=path.join(' ');
   $('curve').querySelector('.line').setAttribute('d',graph);
   $('curve').querySelector('.area').setAttribute('d',graph+'L600 60H0Z');
-  $('keys').replaceChildren(...preset.keys.map(([time,level])=>{
-    const button=document.createElement('button');
-    label(button,'Ключ '+num(time*preset.duration/1000)+' с, '+level+'%');
-    button.style.left=time/10+'%';button.style.top=(55-level*.5)/.6+'%';
-    button.onclick=()=>{stop();seek(time)};return button;
-  }));
 }
+function positionKeys(){
+  const {start,span}=view.get(),w=trackArea.clientWidth,h=trackArea.clientHeight;
+  [...keysEl.children].forEach((button,i)=>{
+    const point=preset.keys[i];if(!point)return;
+    const [time,level]=point,x=(time-start)/span;
+    button.hidden=x<-.001||x>1.001;
+    button.style.transform=`translate(${x*w}px,${(55-level*.5)/60*h}px) translate(-50%,-50%)`;
+    label(button,'Ключ '+num(time*preset.duration/1000)+' с, '+level+'%');
+  });
+}
+function editAt(i,nextTime,value){
+  const pt=preset.keys[i];
+  if(i>0&&i<preset.keys.length-1)
+    pt[0]=Math.max(preset.keys[i-1][0]+1,Math.min(preset.keys[i+1][0]-1,Math.round(nextTime)));
+  pt[1]=Math.max(0,Math.min(100,Math.round(value)));
+  positionKeys();paintPath();seek(pt[0]);
+}
+function graph(){
+  paintPath();
+  const buttons=preset.keys.map(([time,level],i)=>{
+    const button=document.createElement('button');button.type='button';
+    const mark=document.createElement('span');mark.className='tl-key-shape';mark.setAttribute('aria-hidden','true');
+    button.append(mark);
+    button.onclick=()=>{
+      if(suppressClick){suppressClick=false;return;}
+      stop();seek(preset.keys[i][0]);
+    };
+    button.addEventListener('keydown',e=>{
+      const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,-1],ArrowUp:[0,1]}[e.key];if(!move)return;
+      e.preventDefault();stop();
+      const p=preset.keys[i],scale=e.shiftKey?10:1;
+      edit(()=>editAt(i,p[0]+move[0]*2*scale,p[1]+move[1]*scale));
+    });
+    button.addEventListener('pointerdown',e=>{
+      if(e.button!==0)return;
+      stop();suppressClick=false;
+      keyDrag={id:e.pointerId,x:e.clientX,y:e.clientY,i,before:JSON.stringify(preset),moved:false};
+      button.setPointerCapture?.(e.pointerId);
+    });
+    button.addEventListener('pointermove',e=>{
+      if(keyDrag?.id!==e.pointerId)return;
+      if(!keyDrag.moved&&Math.hypot(e.clientX-keyDrag.x,e.clientY-keyDrag.y)<3)return;
+      const r=trackArea.getBoundingClientRect(),v=view.get();
+      keyDrag.moved=true;button.dataset.moving='';
+      editAt(i,v.start+(e.clientX-r.left)/r.width*v.span, (55-(e.clientY-r.top)/r.height*60)*2);
+    });
+    function release(e){
+      if(keyDrag?.id!==e.pointerId)return;
+      if(keyDrag.moved){
+        suppressClick=true;changed(keyDrag.before);
+        if(!reduced()&&typeof mark.animate==='function'){
+          const spring=new Spring(.73);spring.target=1;
+          const frames=[{transform:'rotate(45deg) scale(.73)'}];
+          for(let n=0;n<20;n++)frames.push({transform:'rotate(45deg) scale('+spring.step(1/48,.89,.34)+')'});
+          frames.push({transform:'rotate(45deg) scale(1)'});
+          mark.animate(frames,{duration:460,easing:'linear'});
+        }
+      }
+      keyDrag=null;delete button.dataset.moving;
+    }
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(ev,release);
+    return button;
+  });
+  keysEl.replaceChildren(...buttons);positionKeys();
+}
+const timelineResize=new ResizeObserver(()=>view.refresh());timelineResize.observe(trackArea);
 function seek(time){
   cursor=Math.round(time);
   $('seek').value=cursor;
@@ -390,11 +472,25 @@ music.onplay=async()=>{
   }catch{music.pause();notify('Аудиоанализ недоступен')}
 };
 music.onpause=()=>{if(audio.mode==='node')audio.stop()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){quiet();stop()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){quiet();stop()}},appLife);
+let disposed=false;
 window.addEventListener('pagehide',e=>{
+  if(disposed)return;
   quiet();stop();
   if(e.persisted)return;
+  disposed=true;
   audio.destroy();context?.close();if(localURL)URL.revokeObjectURL(localURL);
+  clearTimeout(messageTimer);mounts.abort();timelineResize.disconnect();view.destroy();chrome?.destroy();
   resize.disconnect();morph.destroy();engine.destroy();
 });
 swatches();quality();redraw();refreshPlate();
+const inputParams=new URLSearchParams(location.search);
+chrome=setupStudioChrome({preview:engine,notify,initialTheme:inputParams.get('theme')});
+const catalogPreset=inputParams.get('preset');
+if(catalogPreset&&/^[a-z0-9-]{1,48}$/.test(catalogPreset)){
+  import('../marketplace/catalog.js').then(({getPreset})=>{
+    const item=getPreset(catalogPreset);
+    if(item){use(readPreset(item));notify('Материал из каталога загружен');}
+    else notify('Материал не найден');
+  }).catch(()=>notify('Каталог недоступен'));
+}

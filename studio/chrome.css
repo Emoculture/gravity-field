@@ -1,0 +1,147 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom · idea: engraved optical workbench · vibe: warm graphite against cyan glass · nav: compact capsule · signature: shared glass surfaces over aligned spectral traces · states: work/idle · axes: adaptive/grotesk-medium/metallic · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: crowded professional controls on narrow displays; panels stack, tap targets grow. */
+:root {
+  --d-chrome-ink:#f7f5ef; --d-chrome-base:#171d1e; --d-chrome-raised:#292c28; --d-chrome-cream:#ecae7c;
+  --d-chrome-coat:#111b1bd1; --d-chrome-highlight:#c4e7d747; --d-chrome-grid:#bdded419; --d-chrome-edge:#dbefe632;
+  --d-chrome-sample:#0a181b; --d-chrome-glass:#10242488; --d-chrome-dark:#091416; --d-chrome-warm:#f2955a;
+  --d-chrome-teal:#53aeb3; --d-chrome-key:#ffc794; --d-chrome-overlay:#121a1cec; --l-chrome-ink:#252d27;
+  --l-chrome-base:#ecebe2; --l-chrome-raised:#fcfaf2; --l-chrome-cream:#8f491f; --l-chrome-coat:#fffaf0db;
+  --l-chrome-highlight:#fffbeeef; --l-chrome-grid:#213b381a; --l-chrome-edge:#1d44342c; --l-chrome-sample:#e8e4d7;
+  --l-chrome-glass:#e8f4eb9e; --l-chrome-dark:#f4efe4; --l-chrome-warm:#b75528; --l-chrome-teal:#357674;
+  --l-chrome-key:#9f4f28; --l-chrome-overlay:#fcf7e8ef;
+}
+:root,.studio-native[data-gf-theme=dark] {
+  --chrome-ink:var(--d-chrome-ink); --chrome-base:var(--d-chrome-base); --chrome-raised:var(--d-chrome-raised); --chrome-cream:var(--d-chrome-cream); --chrome-coat:var(--d-chrome-coat); --chrome-highlight:var(--d-chrome-highlight); --chrome-grid:var(--d-chrome-grid); --chrome-edge:var(--d-chrome-edge); --chrome-sample:var(--d-chrome-sample); --chrome-glass:var(--d-chrome-glass); --chrome-dark:var(--d-chrome-dark); --chrome-warm:var(--d-chrome-warm); --chrome-teal:var(--d-chrome-teal); --chrome-key:var(--d-chrome-key); --chrome-overlay:var(--d-chrome-overlay);
+}
+:root[data-theme=light],.studio-native[data-gf-theme=light] {
+  --chrome-ink:var(--l-chrome-ink); --chrome-base:var(--l-chrome-base); --chrome-raised:var(--l-chrome-raised); --chrome-cream:var(--l-chrome-cream); --chrome-coat:var(--l-chrome-coat); --chrome-highlight:var(--l-chrome-highlight); --chrome-grid:var(--l-chrome-grid); --chrome-edge:var(--l-chrome-edge); --chrome-sample:var(--l-chrome-sample); --chrome-glass:var(--l-chrome-glass); --chrome-dark:var(--l-chrome-dark); --chrome-warm:var(--l-chrome-warm); --chrome-teal:var(--l-chrome-teal); --chrome-key:var(--l-chrome-key); --chrome-overlay:var(--l-chrome-overlay);
+}
+main.studio-native {
+  --gm-panel:var(--chrome-raised);--gm-ink:var(--chrome-ink);
+  --gm-accent:var(--gf-accent,var(--chrome-cream));
+  position:relative; isolation:isolate; background:var(--chrome-base); color:var(--gf-ink,var(--chrome-ink));
+  grid-template-areas:"head head head" "library work properties";
+  grid-template-columns:var(--studio-left,var(--left)) minmax(0,1fr) var(--studio-right,var(--right));
+  border:1px solid var(--chrome-edge);
+  transition:background-color .42s,color .42s;
+}
+main.studio-native[data-sides=reversed] {
+  grid-template-areas:"head head head" "properties work library";
+  grid-template-columns:var(--studio-right,var(--right)) minmax(0,1fr) var(--studio-left,var(--left));
+}
+.chrome-underlay,.chrome-glass {
+  pointer-events:none;position:absolute;inset:0;
+}
+.studio-native>header {grid-area:head;min-width:0;background:var(--chrome-coat);border-color:var(--chrome-edge);gap:16px}
+.studio-native .library {grid-area:library}
+.studio-native .workspace {grid-area:work}
+.studio-native #studio-properties {grid-area:properties}
+.studio-native :is(.library,#studio-properties,.timeline,.info) {
+  min-width:0;background:var(--chrome-coat);
+  border-color:var(--chrome-edge);
+}
+.studio-native :is(.library,#studio-properties)[data-gf-theme] {color:var(--gf-ink,var(--chrome-ink));background:color-mix(in srgb,var(--gf-canvas) 78%,transparent)}
+.studio-native :is(.library,#studio-properties,.timeline,.info)[data-gf-drawn],
+.studio-native>header[data-gf-drawn] {
+  background:color-mix(in srgb,var(--chrome-coat) 70%,var(--gf-wash,transparent));
+}
+.studio-native .workspace {position:relative;z-index:2;grid-template-rows:48px minmax(0,1fr) auto}
+.studio-native #stage {outline:1px solid var(--chrome-highlight);outline-offset:-1px}
+.studio-native .panel-heading {min-height:32px}
+.studio-native h2 {min-width:0;overflow-wrap:break-word}
+#studio-tabs {display:flex;align-items:center;gap:4px;flex-shrink:0;padding:4px;background:var(--chrome-glass);border-radius:999px;border:1px solid var(--chrome-edge)}
+#studio-tabs button {border:0;border-radius:999px;background:transparent;min-height:30px;font-size:12px;padding:0 8px}
+#studio-tabs .gm-indicator {top:4px;box-shadow:inset 0 1px var(--chrome-highlight),inset 0 0 0 1px var(--chrome-edge)}
+.studio-native .actions.gf-magnetic-dock {background:none;border:0;box-shadow:none;padding:0;gap:4px}
+.studio-native .actions.gf-magnetic-dock :is(button,input) {min-height:32px}
+.studio-native .actions.gf-magnetic-dock button.primary {padding-inline:12px;width:auto;border-radius:9px}
+.studio-native #studio-more {border-color:var(--chrome-edge);background:var(--chrome-glass);font-size:12px;min-height:28px}
+.studio-native #stats {letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+.studio-native .param {margin-top:8px;gap:4px}
+.studio-native .param .motion-slider {grid-column:1/-1}
+.studio-native .motion-slider {height:24px;--gm-knob-width:22px;--gm-knob-height:14px;--gm-rail-height:4px;}
+.studio-native .proximity .motion-slider {flex:1}
+.studio-native .inspector summary {border-radius:7px;padding:4px 4px}
+.studio-native .inspector[open]>summary {color:var(--gf-accent,var(--active))}
+.studio-native details[open]>*:not(summary) {animation:studio-unfold .23s both}
+@keyframes studio-unfold {from {opacity:0;transform:translateY(-5px)} to {opacity:1;transform:translateY(0)}}
+.studio-native .timeline {position:relative; padding:12px 16px 16px}
+.timeline-zoom {display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+.timeline-zoom button {min-height:25px;border-color:var(--chrome-edge);background:var(--chrome-overlay);padding:0 8px;font:12px var(--mono)}
+.studio-native .graph {height:54px;margin-top:4px;overflow:clip;touch-action:pan-y}
+.studio-native #seek {touch-action:pan-y}
+.studio-native #keys button {touch-action:none}
+.studio-native #keys button[data-moving]::before {box-shadow:0 0 9px var(--chrome-key);scale:var(--studio-key-scale,.95) 1.08}
+.studio-native #keys button:not([data-moving])::before {transition:background-color .2s,box-shadow .25s,scale .25s}
+.studio-native #keys button[aria-pressed=true]::before {scale:1.12}
+.studio-native .gf-notices {--gf-notice-top:73px}
+.studio-native .studio-menu {--gf-overlay-base:var(--chrome-overlay);--gf-overlay-glass:var(--chrome-overlay)}
+.studio-native .panel-grip,.studio-native .panel-drag {height:28px;min-height:28px;font-size:13px;touch-action:none}
+.studio-native .panel-grip {min-width:28px;cursor:col-resize;margin-left:4px}
+.studio-native .panel-drag {min-width:28px;cursor:grab}
+.pane-layout-actions {display:flex;white-space:nowrap;margin-left:auto}
+.studio-native .panel-drag[aria-pressed=true] {outline:1px dashed var(--chrome-cream);outline-offset:2px}
+#studio-tools-dialog {min-width:min(420px,90vw);border-color:var(--chrome-edge);background:var(--chrome-overlay)}
+#studio-tools-body {display:grid;gap:12px;margin-top:12px}
+#studio-tools-body .pane-row {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#studio-tools-body :is(select,button) {min-width:34px}
+#studio-tools-body input[type=color] {min-width:36px;border:1px solid var(--chrome-edge);border-radius:4px}
+#studio-tools-body p {color:var(--gray);font-size:13px}
+#studio-tools-body output {display:block;white-space:pre-line;font:13px/1.5 var(--mono)}
+#studio-tools-body textarea {height:110px}
+@media(min-width:1051px) {
+  .studio-native .library,.studio-native #studio-properties {min-height:0}
+}
+@media(max-width:1050px) {
+  main.studio-native, main.studio-native[data-sides=reversed] {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"head head" "work work" "library properties";
+    grid-template-rows:auto auto 1fr;height:auto;min-height:100dvh;
+  }
+  .studio-native .workspace {grid-template-rows:44px clamp(345px,51dvh,590px) auto}
+  .studio-native .panel-grip,.studio-native .panel-drag {display:none}
+}
+@media(max-width:650px) {
+  main.studio-native, main.studio-native[data-sides=reversed] {display:flex;flex-direction:column}
+  .studio-native>header {min-height:58px;gap:4px;padding:8px 8px;justify-content:space-between}
+  .studio-native #studio-tabs {order:4;flex-basis:100%;justify-content:stretch;margin-top:4px}
+  .studio-native #studio-tabs button {flex:1;min-height:38px}
+  .studio-native .history {position:static;order:2}
+  .studio-native .history button {padding:4px;min-width:26px}
+  .studio-native .actions {order:3;gap:2px;margin-left:0}
+  .studio-native .actions button {padding:0 4px}
+  .studio-native .actions.gf-magnetic-dock button.primary {font-size:12px;padding-inline:8px}
+  .studio-native .workspace {grid-template-rows:44px clamp(300px,44dvh,445px) auto}
+  .studio-native #studio-library,.studio-native #studio-properties {overflow:visible}
+  .studio-native .info {padding:0 8px;gap:8px}
+  .studio-native .motion-slider {height:34px}
+  .studio-native .timeline-zoom {margin-top:4px}
+  .studio-native #stats {font-size:10px}
+}
+@media(max-width:386px) {
+  .studio-native h1 {font-size:16px}
+  .studio-native h1 svg {width:23px}
+  .studio-native .actions button svg {width:14px}
+  .studio-native #studio-menu {width:200px}
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active) {
+  .studio-native *, .studio-native *::before {transition:none!important;animation:none!important}
+}
+@media(forced-colors:active) {
+  .studio-native :is(.chrome-underlay,.chrome-glass){display:none}
+  .studio-native :is(.library,#studio-properties,header,.timeline,.info){background:Canvas;color:CanvasText}
+}
+.studio-native #keys button {left:0;top:0}
+.studio-native #keys button[hidden] {display:none}
+.studio-native #keys button::before {content:none}
+.studio-native .tl-key-shape {
+  display:block;width:9px;height:9px;border:2px solid var(--chrome-overlay);
+  background:var(--chrome-key);transform:rotate(45deg);
+}
+.studio-native #keys button[aria-pressed=true] .tl-key-shape {background:var(--chrome-ink);outline:1px solid var(--chrome-key);scale:1.12}
+.studio-native #keys button[data-moving] .tl-key-shape {scale:.85 1.15;box-shadow:0 0 9px var(--chrome-key)}
+.studio-panel-ghost {
+  position:fixed;inset:0 auto auto 0;z-index:2100;pointer-events:none;
+  background:var(--chrome-overlay);color:var(--chrome-ink);border:1px solid var(--chrome-highlight);
+  border-radius:12px;padding:8px 12px;font:13px var(--body);box-shadow:0 6px 20px var(--overlay);
+}

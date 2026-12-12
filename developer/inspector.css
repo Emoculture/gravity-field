@@ -1,0 +1,18 @@
+/* Hallmark Custom v2 | shape: instrument workbench | signature: measured stage, not imagined metrics | existing Gravity Field identity */
+:root{--gfi-ink:#eff2e7;--gfi-paper:#171a16;--gfi-panel:#21251e;--gfi-bound:#465045;--gfi-low:#b3beb0;--gfi-green:#b9f1a0;--gfi-blue:#8de5fa;--gfi-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--gfi-mono:ui-monospace,monospace}
+.gf-inspector{background:var(--gfi-panel);color:var(--gfi-ink);font-family:var(--gfi-font);padding:clamp(12px,3vw,24px);border:1px solid var(--gfi-bound);min-width:0}
+.gf-inspector header,.gf-inspector-settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gf-inspector header{justify-content:space-between}
+.gf-inspector h2{margin:0;font:700 1.24rem var(--gfi-font)}
+.gf-inspector button,.gf-inspector select{background:var(--gfi-paper);color:var(--gfi-ink);border:1px solid var(--gfi-bound);font:500 .92rem var(--gfi-font);padding:.5em .7em;border-radius:4px;max-width:100%}
+.gf-inspector button:focus-visible,.gf-inspector select:focus-visible,.gf-inspector summary:focus-visible,
+.gf-inspector input:focus-visible{outline:2px solid var(--gfi-green);outline-offset:3px}
+.gf-inspector-metrics{margin:16px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--gfi-bound);font-variant-numeric:tabular-nums}
+.gf-inspector-metrics div{padding:8px 4px 8px 0;border-bottom:1px solid var(--gfi-bound);min-width:0}
+.gf-inspector-metrics dt,.gf-inspector-detail,.gf-inspector-settings,.gf-inspector summary{color:var(--gfi-low);font-size:.875rem}
+.gf-inspector-metrics dd{color:var(--gfi-green);margin:4px 0 0;overflow-wrap:anywhere}
+.gf-inspector-settings label,.gf-inspector summary{cursor:pointer}
+.gf-inspector input{accent-color:var(--gfi-green)}
+.gf-inspector pre{font:400 .78rem/1.5 var(--gfi-mono);overflow:auto;max-height:230px;color:var(--gfi-ink)}
+.gf-inspector-outline{stroke:var(--gfi-green);stroke-width:1.75px}
+.gf-inspector-hitbox{stroke:var(--gfi-blue);stroke-width:1.5px}

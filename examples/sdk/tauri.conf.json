@@ -1,0 +1,16 @@
+{
+  "build": {
+    "frontendDist": "../gravity-ui"
+  },
+  "app": {
+    "windows": [{
+      "title": "Gravity SDK",
+      "url": "examples/sdk/index.html",
+      "width": 840,
+      "height": 560
+    }],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'"
+    }
+  }
+}
