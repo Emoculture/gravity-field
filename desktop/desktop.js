@@ -2,7 +2,7 @@ import {
   MaterialEngine, MATERIALS, createGravityWindows, createGravityCards, createGravityTooltip,
   createMagneticDock, createLiquidSwitch, createMorphingMenu, createLiquidContextMenu,
   createLiquidNotifications, createElasticScrollbar, sampleWave, createMotion, magneticTabs,
-  elasticSlider, setMotionQuality, bindMotionOptics, bloomDialog
+  elasticSlider, setMotionQuality, bindMotionOptics, bloomDialog, createGravityIdle
 } from '../lib/index.js';
 
 const $ = id => document.getElementById(id);
@@ -109,14 +109,17 @@ function titlebars(){
 
 function arrange(){
   const w=area.clientWidth,h=area.clientHeight, mobile=w<810||h<440;
+  const side=w>=520 && h<440;
+  deck.toggleAttribute('data-side',side);
   const margin=mobile?12:clamp(w*.06,24,90);
   const size=deck.querySelector('button').offsetWidth;
   const width=3*size+24;
   const gap=clamp(w*.048,28,92);
-  const mw=mobile?Math.min(w-24,564):Math.min(560,w-2*margin-width-gap);
-  const left=(w-(mobile?mw:mw+width+gap))/2;
-  const mh=Math.min(mobile?h-size*1.14-48:h-36, mobile?436:516);
-  const y=mobile?Math.max(8,(h-mh-size*1.14-24)/2):Math.max(8,(h-mh)/2-12);
+  const mw=side?Math.min(564,w-size-40):mobile?Math.min(w-24,564):Math.min(560,w-2*margin-width-gap);
+  const left=(w-(side?mw+16+size:mobile?mw:mw+width+gap))/2;
+  const cardHeight=Math.ceil(size*1.14);
+  const mh=side?h-16:mobile?Math.min(h-cardHeight-32,436):Math.min(h-36,516);
+  const y=side?8:mobile?Math.max(8,(h-mh-cardHeight-16)/2):Math.max(8,(h-mh)/2-12);
   const jh=mobile?Math.min(360,h-32):clamp(h-size*1.14-68,192,336);
   const jx=mobile?(w-Math.min(416,w-24))/2:left+mw+gap;
   const jy=mobile?24:(h-jh-size*1.14-28)/2;
@@ -128,8 +131,10 @@ function arrange(){
   seed('mixer',left,y,mw,Math.max(mh,160));
   seed('journal',jx,jy,mobile?Math.min(416,w-24):width,jh,mobile);
   seed('settings',(w-Math.min(400,w-24))/2,Math.max(8,(h-604)/2),Math.min(400,w-24),Math.min(h-16,604),true);
-  deck.style.setProperty('--start',(mobile?(w-width)/2:jx)+'px');
-  deck.style.setProperty('--row',(mobile?h-size*1.14-y:jy+jh+28)+'px');
+  const mini=Math.min(72,Math.floor((h-40)/3));
+  deck.style.setProperty('--mini',mini+'px');
+  deck.style.setProperty('--start',(side?left+mw+16:mobile?(w-width)/2:jx)+'px');
+  deck.style.setProperty('--row',(side?(h-3*mini-24)/2:mobile?y+mh+16:jy+jh+28)+'px');
 }
 
 const stamp = new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'});
@@ -164,8 +169,7 @@ export const engine=new MaterialEngine({root:stage,backdrop,quality,theme,materi
 const names={mixer:'Генератор',journal:'Журнал',settings:'Физика'};
 const actions={show:'открыто',close:'закрыто',minimize:'свёрнуто',maximize:'на весь экран',restore:'исходный размер',move:'перемещено',resize:'новый размер'};
 function windowChanged({id,action,mode}){
-  if(action!=='reset')win(id).toggleAttribute('data-coated', !win(id).hidden);
-  else win(id).removeAttribute('data-coated');
+  if(action!=='reset'&&!win(id).hidden)idle.activate(id);
   const button=win(id).querySelector('[data-gravity-window-action=maximize]');
   const max=mode==='maximized';
   button.innerHTML=icon(max?'restore':'max');
@@ -178,6 +182,7 @@ function windowChanged({id,action,mode}){
   engine.invalidate();
 }
 export let windows=createGravityWindows(area,{engine,...worldOptions(),onChange:windowChanged});
+export const idle=createGravityIdle(area,{engine});
 export const cards=createGravityCards(deck,{engine,...worldOptions()});
 export const scrollbar=createElasticScrollbar($('log-list'),$('log-rail'),{engine});
 export const notifications=createLiquidNotifications(stage,{engine});
@@ -258,6 +263,25 @@ for(const [key,name] of Object.entries(fields)){
   listen(input,'input',()=>{config[key]=input.valueAsNumber/100;updateKnob(key);applyPhysics();});
   listen(input,'change',()=>entry(name+': '+out.value));
 }
+const idleFields=document.createElement('fieldset');
+idleFields.id='idle-settings';
+const idleHeading=document.createElement('legend');idleHeading.textContent='Gravity Idle';
+idleFields.append(idleHeading);
+for(const [id,title,min,max,initial,suffix,apply] of [
+  ['idle-time','Бездействие',5,180,30,' с',value=>idle.set({idleMs:value*1000})],
+  ['idle-intensity','Плотность при работе',0,100,65,'%',value=>idle.set({intensity:value/100})]
+]){
+  const label=document.createElement('label');
+  label.htmlFor=id;label.textContent=title;
+  const out=document.createElement('output');out.htmlFor.add(id);label.append(out);
+  const wrapper=document.createElement('span');wrapper.className='motion-slider';
+  const input=document.createElement('input');input.type='range';input.id=id;
+  Object.assign(input,{min,max,value:initial});
+  out.value=initial+suffix;wrapper.append(input);idleFields.append(label,wrapper);
+  listen(input,'input',()=>{out.value=input.value+suffix;apply(input.valueAsNumber);});
+  listen(input,'change',()=>entry(title+': '+out.value));
+}
+$('settings-body').insertBefore(idleFields,$('settings-body').querySelector('.transport'));
 for(const input of document.querySelectorAll('.motion-slider input'))rolls.set(input.id,elasticSlider(input));
 const optics=bindMotionOptics({root:stage,engine});
 function updateKnob(key) {
@@ -273,6 +297,7 @@ function applyPhysics(){
 }
 function applyMode(){
   engine.setQuality(quality);setMotionQuality(stage,still()?'static':quality);
+  idle.set({reducedMotion:still()});
   if(still())repeat.set(false);
   $('switch').disabled=still();
   $('switch').title=still()?'Повтор недоступен без анимации':'Повторять импульс';
@@ -307,6 +332,10 @@ listen($('quality'),'change',e=>{quality=e.target.value;applyMode();entry('Ка�
 listen(media,'change',applyMode);
 listen($('defaults'),'click',()=>{
   Object.assign(config,defaults);
+  idle.set({idleMs:30000,intensity:.65});
+  for(const [id,value,suffix] of [['idle-time',30,' с'],['idle-intensity',65,'%']]){
+    $(id).value=value;$('idle-settings').querySelector('output[for='+id+']').value=value+suffix;rolls.get(id).refresh();
+  }
   for(const k of Object.keys(fields))updateKnob(k);
   selectMaterial(material);entry('Восстановлены параметры материала');
 });
@@ -326,7 +355,7 @@ function command(key,source){
     wallpaper();engine.setTheme(theme);engine.setBackdrop(backdrop);previews();signal();optics.refresh();
   }
   if(key==='reset'){
-    windows.reset();cards.reset();notifications.clear();
+    windows.reset();idle.reset();cards.reset();notifications.clear();
     entry('Окна и образцы на исходных местах');
   }
   if(key==='toast'){
@@ -343,13 +372,13 @@ applyMode();
 
 function snapshot(){
   return {material,theme,quality,physics:surfacePhysics(),optics:{refraction:config.refraction},world:worldOptions(),
-    oscillator:{waveform,frequency:1,amplitude:Math.round(amplitude*100)},windows:windows.snapshot()};
+    oscillator:{waveform,frequency:1,amplitude:Math.round(amplitude*100)},idle:idle.settings(),windows:windows.snapshot()};
 }
 function showExport(source){
   const json=JSON.stringify(snapshot(),null,2);
   $('copy-status').textContent='';
   $('snippet').textContent=[
-    "import { MaterialEngine, createGravityWindows, createGravityCards, createMotion } from 'gravity-field';",
+    "import { MaterialEngine, createGravityWindows, createGravityCards, createMotion, createGravityIdle } from 'gravity-field';",
     "import 'gravity-field/interactive-windows.css';",
     "import 'gravity-field/interactive-visuals.css';",
     "",
@@ -368,6 +397,7 @@ function showExport(source){
     "  el.hidden = ['closed','minimized'].includes(state.mode);",
     "}",
     "const panels = createGravityWindows(workspace, {engine, ...options.world});",
+    "const idle = createGravityIdle(workspace, {engine, ...options.idle});",
     "const deck = createGravityCards(root.querySelector('#deck'), {engine, ...options.world});",
     "for (const s of options.windows) if (s.mode === 'maximized') panels.maximize(s.id);",
     "// Необязательно: [data-gravity-oscillator] на свободном дочернем узле.",
@@ -376,7 +406,7 @@ function showExport(source){
     "  ...options.oscillator, ...options.physics, quality: options.world.quality,",
     "  amplitude: 0.01 * options.oscillator.amplitude * Math.min(100, root.clientHeight / 4)",
     "});",
-    "// При размонтировании: motion?.destroy(); deck.destroy(); panels.destroy(); engine.destroy();"
+    "// При размонтировании: motion?.destroy(); deck.destroy(); idle.destroy(); panels.destroy(); engine.destroy();"
   ].join('\n');
   $('download').onclick=()=>{
     const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
@@ -398,23 +428,25 @@ listen($('exit'),'click',()=>dialog.close());
 
 // Re-seed only across responsive layout breaks, not for every pointer drag
 // or when a mobile browser hides its address bar.
-let width=area.clientWidth, short=area.clientHeight<440, painted=stage.clientWidth+':'+stage.clientHeight;
+let width=area.clientWidth, height=area.clientHeight, short=height<440, painted=stage.clientWidth+':'+stage.clientHeight;
 const resizeObserver=new ResizeObserver(()=>{
   const size=stage.clientWidth+':'+stage.clientHeight;
   if(size===painted)return;
   painted=size;
   wallpaper();engine.setBackdrop(backdrop);
-  if(width!==area.clientWidth||short!==(area.clientHeight<440)){
-    width=area.clientWidth;short=area.clientHeight<440;
+  if(width!==area.clientWidth||short!==(area.clientHeight<440)||
+      ((area.clientWidth<720||short)&&Math.abs(area.clientHeight-height)>24)){
+    width=area.clientWidth;height=area.clientHeight;short=height<440;
     windows.destroy();arrange();
     // Discard stale desktop anchors before clamping offsets to phone bounds.
     cards.refresh();cards.world.clear();cards.reset();
     windows=createGravityWindows(area,{engine,...worldOptions(),onChange:windowChanged});
+    idle.refresh();
   }
 });
 resizeObserver.observe(stage);
 export function destroy(){
   ctrl.abort();chartObserver.disconnect();resizeObserver.disconnect();motion.destroy();
-  for(const item of [optics,tooltips,dock,contextMenu,menu,notifications,scrollbar,cards,repeat,tabs,...rolls.values(),dialog,windows,engine])item.destroy();
+  for(const item of [optics,tooltips,dock,contextMenu,menu,notifications,scrollbar,cards,repeat,tabs,...rolls.values(),dialog,idle,windows,engine])item.destroy();
 }
 listen(window,'pagehide',e=>{if(!e.persisted)destroy();});

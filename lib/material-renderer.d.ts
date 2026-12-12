@@ -3,6 +3,8 @@ import type { Bounds, Point } from './material-physics.js';
 export type RendererMode = 'webgl2' | 'canvas2d' | 'static';
 export interface RenderShape extends Bounds {
   radius: number;
+  /** 0 = unmodified preset (default), 1 = dense work optics. */
+  workActivity?: number;
   rotation?: number;
   group?: number;
   vertices?: Point[];

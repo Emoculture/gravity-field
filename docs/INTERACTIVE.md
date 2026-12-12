@@ -184,3 +184,11 @@ Use a shared `MaterialEngine` per stage, not one per button. The optional `bindM
 4. Test hardware and fallback modes on the intended Windows runtime. Check keyboard focus, touch, scaling, minimize/restore, reduced motion and resource cleanup. Host transparency does not turn the native desktop into a WebGL texture.
 
 **По-русски:** для WebView2 подключайте отдельную папку со сборкой через виртуальный HTTPS-хост. Видимое за нативным окном содержимое не становится текстурой автоматически. Для анимированного фона передавайте новый кадр через `setBackdrop`. Нативная сборка и проверка на Windows в этот пример не входят.
+
+## Gravity Idle
+
+`createGravityIdle(workspace, { engine, idleMs: 30000, intensity: .65, durationMs: 2500 })` mounts independently of the desktop. It tracks descendants with `data-gravity-window` and expects those windows to be attached to a Material Engine when you want GLSL optics. Call `idle.activate(id)` for application-owned window actions not originating from pointer, keyboard, input or scroll in the window. After reattaching surfaces call `idle.refresh()`; destroy the idle binding before destroying the engine.
+
+`engine.setSurfaceActivity(elementOrId, amount)` applies a local working-state modifier: 0 is the selected material as configured (including custom optics), 1 adds work density and damping. Never change the preset ID to implement an idle transition. The controller schedules the earliest outstanding deadline and draws only across transitions. Reduced motion still respects the deadline, but switches properties without animation. Hidden windows reset to the selected material.
+
+`idle.set({ idleMs, intensity, durationMs, reducedMotion })` updates settings; `idle.settings()` returns the serializable values and `idle.snapshot()` describes each tracked window. In the demo, open **Настройки → Gravity Idle** or export the settings to JSON. Delay can be 5–180 seconds in the demo; the default return transition is 2.5 seconds.

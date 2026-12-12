@@ -8,7 +8,7 @@
   --surface:#151813f5;--rim:#fff8e924;--accent:#ffc092;--accent-ink:#321e0c;
   --silver:#e5eee7;--sage:#d1e8ac;--amber:#ffaf74;--cool:#b4dce4;--haze:#fff8e918;
   --shadow:#080a0842;--track:#dedccc42;--nav-fill:#9e734f8c;--dock-bg:#10120f8a;
-  --coral:#ffc1ab;--chart:#9ed6c4;--backdrop:#05080678;
+  --coral:#ffc1ab;--chart:#9ed6c4;--backdrop:#05080678;--work-coat:#080e0be9;
   --gm-accent:var(--accent);--gm-panel:var(--nav-fill);--gm-ink:var(--ink);--gm-rail:var(--track);
   --header:76px;--footer:122px;--inset:clamp(16px,4vw,64px);
 }
@@ -18,7 +18,7 @@
   --surface:#fffaf0f5;--rim:#302e1c32;--accent:#9d3e1a;--accent-ink:#fff8ef;
   --silver:#293e3b;--sage:#324c16;--amber:#99370d;--cool:#1d5560;--haze:#2d24170e;
   --shadow:#4d2b151f;--track:#665e5142;--nav-fill:#edb18175;--dock-bg:#fffaf191;
-  --coral:#8b2f15;--chart:#227563;--backdrop:#332b206e;
+  --coral:#8b2f15;--chart:#227563;--backdrop:#332b206e;--work-coat:#d4ccbbef;
 }
 * {box-sizing:border-box}
 html,body {overflow-x:clip;margin:0}
@@ -69,6 +69,9 @@ h1 small {font:13px var(--body);font-variant-numeric:tabular-nums;letter-spacing
   border-radius:22px;box-shadow:inset 0 1px var(--edge),0 16px 36px var(--shadow);
 }
 [data-gravity-window][data-gf-drawn],#deck [data-gf-card][data-gf-drawn] {background:var(--veil)}
+[data-gravity-window] {background:color-mix(in srgb,var(--work-coat) calc(var(--gravity-work,0) * 70%),var(--surface))}
+[data-gravity-window][data-gf-drawn] {background:color-mix(in srgb,var(--work-coat) calc(var(--gravity-work,0) * 60%),var(--veil))}
+
 [data-gravity-window] {display:grid;grid-template-rows:52px minmax(0,1fr);overflow:clip;container-type:size}
 [data-gravity-window]:focus-within {box-shadow:inset 0 0 0 1px var(--edge),0 20px 52px var(--shadow)}
 [data-gravity-title] {gap:8px;cursor:grab;user-select:none;padding-inline:20px 12px;border-bottom:1px solid var(--rim)}
@@ -81,7 +84,20 @@ h1 small {font:13px var(--body);font-variant-numeric:tabular-nums;letter-spacing
 [data-gravity-window-mode=maximized] [data-gravity-resize] {display:none}
 [data-gravity-title]:focus-visible,[data-gravity-resize]:focus-visible,#log-list:focus-visible {outline-offset:-4px}
 .body {min-height:0;overflow:auto;overscroll-behavior:contain;padding:20px 28px 28px;scrollbar-width:thin}
-.tone {display:flex;flex-direction:column}
+/* The plot and controls scroll, but transport never shares their overflow.
+   Even a manually resized 220 × 142 window keeps both actions operable. */
+[data-gravity-window=mixer] {grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+[data-gravity-window=mixer] [data-gravity-title] {height:52px}
+.body.tone {
+  display:flex;flex-direction:column;min-width:0;padding-bottom:0;
+  overflow-x:clip;overflow-y:auto;scroll-padding-block:8px;
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;
+}
+.tone:focus-visible {outline-offset:-3px}
+.tone+.transport {
+  margin:0;padding:12px 28px 28px;flex-wrap:nowrap;min-width:0;
+}
+.tone+.transport span,.tone+.transport #pulse {flex:none;white-space:nowrap}
 .tone>* {flex:none}
 .readout,.transport,label,dialog header {justify-content:space-between;gap:8px}
 .readout h3 {font-size:clamp(28px,8cqw,52px);line-height:1.1;font-weight:500;letter-spacing:-.05em}
@@ -151,10 +167,12 @@ dialog #exit {width:40px;padding:0}
   .primary:hover {background:var(--coral)}
 }
 @container(max-width:500px) {
+  .tone+.transport {padding:8px 28px 20px 20px}
   #waveforms button {flex-direction:column;gap:4px;font-size:12px;min-height:44px;padding-inline:4px}
   .body {padding:16px 20px 24px}
 }
 @container(max-width:380px) {
+  .tone+.transport {padding:8px 24px 16px 16px}
   [data-gravity-title] {padding-inline:12px 8px;gap:4px}
   .body {padding:12px 16px 20px}
   #waveforms button {font-size:11px;padding-inline:0}
@@ -164,15 +182,36 @@ dialog #exit {width:40px;padding:0}
   #signal {margin-block:12px}
 }
 @container(max-width:305px) {
+  .tone+.transport {padding:8px 24px 12px 12px}
+  .tone+.transport span {font-size:13px;gap:4px}
+  .tone+.transport #pulse {font-size:13px;padding-inline:8px}
+  .tone+.transport #switch {width:48px;height:32px;padding:0}
+  .tone #waveforms button {padding:0}
   #waveforms button span,[data-gravity-title]>svg,.primary svg {display:none}
   .transport {flex-wrap:wrap}
   #waveforms button {min-height:36px}
   .body {padding:12px}
 }
+@container(max-width:245px) {
+  .tone+.transport {padding-inline:8px 24px;gap:4px}
+  .tone+.transport #pulse,.tone+.transport span {font-size:12px}
+  .tone+.transport #switch {width:44px}
+}
 @container(max-height:400px) {
+  [data-gravity-window=mixer] [data-gravity-title] {height:44px}
+  .body.tone {padding-top:8px}
+  .tone+.transport {padding-block:4px 12px}
+  .tone .readout h3 {font-size:28px}
   .tone label {margin-top:8px}
   .transport {margin-top:4px}
   #signal {margin-block:8px;min-height:48px}
+}
+@container(max-height:245px) {
+  [data-gravity-window=mixer] [data-gravity-title] {height:40px}
+  .tone+.transport {padding-block:4px 8px}
+  .tone+.transport #pulse {min-height:36px}
+  .tone #waveforms button {min-height:36px}
+  .body.tone {scroll-padding-block:0}
 }
 @media(max-width:930px) {
   #metrics {display:none}
@@ -194,20 +233,35 @@ dialog #exit {width:40px;padding:0}
   dialog {padding:16px}
   dialog button {font-size:13px;padding:0 8px}
 }
+/* Short landscape: place the samples on a side rail, not underneath
+   the generator. Geometry is measured in CSS pixels by the shared world. */
+#deck[data-side] {--card:clamp(128px,22vw,160px)}
+#deck[data-side] [data-gf-card] {
+  flex-direction:row;padding:0 8px;gap:4px;left:var(--start);
+  height:var(--mini);top:calc(var(--row) + (var(--mini) + var(--gap))*var(--i));
+  font-size:12px;white-space:nowrap;border-radius:20px;
+}
+#deck[data-side] canvas {width:40%;flex:none}
 @media(max-height:560px) {
+  #desktop {min-height:320px}
   :root {--header:52px;--footer:72px}
   #dock {bottom:8px;padding:8px;gap:8px}
   #dock button {width:40px;height:40px;border-radius:16px}
   #dock svg {width:20px;height:20px}
 }
+@media(max-width:519px) {
+  #desktop {min-height:396px}
+}
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
 }
-/* One atlas renders behind the DOM. Keep stacked foreground text legible. */
-#workspace [data-gravity-window]:is([data-coated],[data-gravity-window-held],[data-gravity-window-mode=maximized],[data-gravity-window=settings]) {background:var(--surface)}
 #settings-body {padding:8px 20px 20px}
 #settings-body label {padding-top:4px}
 #settings-body .motion-slider {height:32px}
 #settings-body #ranges {margin-top:8px}
 #settings-body .transport {margin-top:8px}
 #desktop .gf-gravity-tooltip {background:var(--surface)}
+
+#idle-settings {margin:12px 0 0;padding:4px 0 0;min-inline-size:0;border:0;border-block-start:1px solid var(--rim)}
+#idle-settings legend {padding:0 8px 0 0;color:var(--muted);font-size:13px;font-weight:650}
+#log-list {overflow-anchor:none}

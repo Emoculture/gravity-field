@@ -54,7 +54,7 @@
     <div id="workspace">
       <section data-gravity-window="mixer" aria-label="Генератор импульсов">
         <div data-gravity-title aria-label="Переместить генератор"><svg aria-hidden="true"><use href="#wave"/></svg><h2>Генератор</h2></div>
-        <div class="body tone">
+        <div class="body tone" role="region" aria-label="Сигнал и амплитуда" tabindex="0">
           <div class="readout"><h3 id="material">Glass</h3><span id="cycle">1 Гц</span></div>
           <canvas id="signal" aria-label="Форма и амплитуда сигнала"></canvas>
           <nav id="waveforms" aria-label="Форма сигнала">
@@ -65,10 +65,10 @@
           </nav>
           <label for="amplitude">Амплитуда <output for="amplitude">60%</output></label>
           <span class="motion-slider"><input id="amplitude" type="range" min="0" max="100" value="60"></span>
-          <div class="transport">
-            <span><button id="switch" type="button" role="switch" aria-checked="false" aria-label="Повтор сигнала"></button>Повтор</span>
-            <button id="pulse" class="primary"><svg aria-hidden="true"><use href="#diamond"/></svg>Импульс</button>
-          </div>
+        </div>
+        <div class="transport">
+          <span><button id="switch" type="button" role="switch" aria-checked="false" aria-label="Повтор сигнала"></button>Повтор</span>
+          <button id="pulse" class="primary"><svg aria-hidden="true"><use href="#diamond"/></svg>Импульс</button>
         </div>
       </section>
       <section data-gravity-window="journal" aria-label="Журнал">

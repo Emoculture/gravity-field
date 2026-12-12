@@ -10,3 +10,4 @@ export * from './interactive-physics.js';
 export * from './interactive-windows.js';
 export * from './interactive-visuals.js';
 export * from './interactive-overlays.js';
+export * from './gravity-idle.js';

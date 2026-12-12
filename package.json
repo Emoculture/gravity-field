@@ -88,7 +88,11 @@
     },
     "./interactive-windows.css": "./interactive-windows.css",
     "./interactive-visuals.css": "./interactive-visuals.css",
-    "./interactive-overlays.css": "./interactive-overlays.css"
+    "./interactive-overlays.css": "./interactive-overlays.css",
+    "./gravity-idle": {
+      "types": "./lib/gravity-idle.d.ts",
+      "import": "./lib/gravity-idle.js"
+    }
   },
   "files": [
     "lib/motion.d.ts",
@@ -136,7 +140,9 @@
     "interactive-visuals.css",
     "interactive-overlays.css",
     "docs/INTERACTIVE.md",
-    "examples/interactive/index.html"
+    "examples/interactive/index.html",
+    "lib/gravity-idle.js",
+    "lib/gravity-idle.d.ts"
   ],
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 127.0.0.1",
@@ -144,6 +150,7 @@
     "test:motion": "node tests/motion-browser.mjs",
     "test:browser": "node tests/browser.mjs",
     "build": "node scripts/build.mjs",
-    "test:desktop": "node tests/desktop-browser.mjs"
+    "test:desktop": "node tests/desktop-browser.mjs",
+    "test:idle": "node tests/idle-browser.mjs"
   }
 }

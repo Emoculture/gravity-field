@@ -26,3 +26,8 @@ try {
 } catch (error) {
   if (error.code !== 'ENOENT') throw error;
 }
+try {
+  await copyFile(join(root, 'docs/TEST-IDLE.md'), join(root, 'dist/docs/TEST-IDLE.md'));
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}

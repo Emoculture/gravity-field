@@ -14,6 +14,8 @@
 
 Try nine standalone bindings on a simulated desktop: **Magnetic Dock**, **Liquid Switch**, **Morphing Menu**, **Elastic Scrollbar**, **Gravity Cards**, **Liquid Notifications**, **Gravity Windows**, **Liquid Context Menu** and **Gravity Tooltip**. The new `MotionWorld` solver also runs without a browser or renderer. This is a development branch, not an npm or GitHub release.
 
+**Gravity Idle:** окно темнеет при работе, а в покое плавно возвращает выбранный материал. Настройки таймера и плотности доступны на рабочем столе. Окно генератора прокручивается внутри, а «Повтор» и «Импульс» остаются в нижней панели. [Интеграция](docs/INTERACTIVE.md#gravity-idle) · [Проверки](docs/TEST-IDLE.md)
+
 ## 0.2.0 · Material Engine
 
 Вместо специальной сцены с двумя линзами теперь можно подключать элементы своей страницы к общему холсту. У **Glass** хорошо видна оптика, у **Ferrofluid** шире перемычка и сильнее притяжение, а **Elastic Gel** дольше колеблется после отпускания. Сменить материал можно во время движения.

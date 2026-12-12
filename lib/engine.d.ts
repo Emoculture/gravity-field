@@ -56,6 +56,9 @@ export declare class MaterialEngine {
   update(id: string, options: Omit<SurfaceOptions, "id" | "onDetach">): boolean;
   pulse(x: number, y: number, strength?: number): void;
   setAudioLevel(level: number): void;
+  /** 0 restores the current preset, 1 applies denser work optics and damping.
+   * Returns false for a missing/detached surface or non-finite value. */
+  setSurfaceActivity(elementOrId: string | HTMLElement, amount: number): boolean;
   setBackdrop(source?: CanvasImageSource | null, revision?: number): void;
   invalidate(): void;
   reset(): void;

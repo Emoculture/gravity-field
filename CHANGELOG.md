@@ -53,3 +53,9 @@
 **RU.** Четыре формы волны объединены общей стеклянной дорожкой. Активная капсула перемещается на пружине, деформируется по инерции и преломляет фон. Бегунок ползунка увеличивается и становится прозрачнее при захвате, а заполнение дорожки остаётся под его центром. Обновлённые тумблеры используют тот же визуальный язык. Клавиатурное и сенсорное управление сохранены.
 
 **EN.** The four waveforms share one glass rail. A spring drives the refractive active capsule, with deformation following its motion. Range thumbs grow and become clearer while held; the fill stays aligned to the thumb center. Switches use the same material vocabulary. Keyboard and touch interaction are preserved.
+
+### 0.3 preview · Gravity Idle
+
+**RU.** Генератор получил внутреннюю прокрутку и видимую нижнюю панель с «Повтором» и «Импульсом», в том числе в коротком горизонтальном окне. При вводе окно темнеет и уменьшает деформацию; через 30 секунд покоя оно за 2,5 секунды возвращает свойства выбранного материала. Таймеры независимы, время и плотность меняются в настройках.
+
+**EN.** The generator body scrolls independently while Repeat and Pulse stay inside the window. Each window has its own interaction deadline and a Gravity Motion transition into or out of the selected material's working state. The original Glass, Ferrofluid or Elastic Gel preset is never replaced. Idle delay and working density are adjustable.
